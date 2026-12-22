@@ -244,7 +244,7 @@ html.dark svg g[stroke="#E5E2DC"] {
   display: none;
 }
 
-/* Sliding entre sections controle en JS (1.9.7), plus de scroll-snap natif :
+/* Sliding entre sections controle en JS (1.9.7), plus de defilement natif a accrochage :
    le conteneur ne defile pas, la piste se translate. touch-action: pan-y
    laisse le scroll vertical natif aux panneaux et livre le geste horizontal
    aux handlers tactiles de l'app (fiable dans la WebView Android). */
