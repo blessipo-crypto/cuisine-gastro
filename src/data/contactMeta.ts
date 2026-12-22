@@ -1,7 +1,7 @@
 import { ContactStatus } from '../types/chef';
 
 /**
- * Coordonnées cliquables (1.5.3), contacts cœur revérifiés (1.5.4) : statut de contact, liens Michelin sortants
+ * Coordonnées cliquables (1.5.3), contacts cœur revérifiés (1.5.4), lot France 1.6.0 : statut de contact, liens Michelin sortants
  * et absences dites franchement, par fiche. Les URL Michelin sont des liens
  * vers les fiches officielles du Guide (contrôlées le 22/12/2026, 101/101
  * résolues) : aucune donnée du Guide n'est publiée ici.
@@ -87,8 +87,8 @@ export const CONTACT_META: Record<string, ChefContactInfo> = {
   'laurent-petit-julien-machet-annecy-courchevel': { contactStatus: 'ferme', michelinUrls: [], contactVerifiedAt: '2026-12-22', contactAbsence: { site: 'Pas de site officiel trouvé — vérifié le 22/12/2026.', phone: 'Pas de téléphone renseigné — vérifié le 22/12/2026.', michelin: 'Pas de fiche Michelin actuelle — fermeture annoncée en 2026, sortie du guide (vérifié le 22/12/2026).' } },
   'christophe-petit-chateau-gaillard-bordeaux-toulouse-michel-sarran': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/occitanie/aureville/restaurant/en-marge'] },
   'guillaume-gomez-christophe-pelle-et-nantes-ludovic-pouzelgues': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/pays-de-la-loire/nantes/restaurant/lulurouget'] },
-  'olivier-bellin-glazicks-plomodiern': { contactStatus: 'ferme', michelinUrls: [], contactAbsence: { michelin: 'Pas de fiche Michelin actuelle — table fermée définitivement en septembre 2026 (vérifié le 22/12/2026).' } },
-  'jeremie-le-calvez-pomme-api': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/bretagne/saint-pol-de-lon/restaurant/la-pomme-d-api'] },
+  'olivier-bellin-glazicks-plomodiern': { contactStatus: 'ferme', michelinUrls: [], contactVerifiedAt: '2026-12-22', contactAbsence: { michelin: 'Pas de fiche Michelin actuelle — table fermée définitivement en septembre 2026 (vérifié le 22/12/2026).' } },
+  'jeremie-le-calvez-pomme-api': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/bretagne/saint-pol-de-lon/restaurant/la-pomme-d-api'], contactVerifiedAt: '2026-12-22' },
   'sebastien-martinez-rosmadec-pont-aven': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/bretagne/pont-aven/restaurant/moulin-de-rosmadec'] },
   'mathieu-aumont-aux-pesked-saint-brieuc': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/bretagne/saint-brieuc/restaurant/aux-pesked'] },
   'nicolas-le-tirrand-ville-blanche-rospez': { contactStatus: 'historique', michelinUrls: [], contactVerifiedAt: '2026-12-22', contactAbsence: { site: 'Pas de site officiel trouvé — vérifié le 22/12/2026.', phone: 'Pas de téléphone renseigné — vérifié le 22/12/2026.', michelin: 'Pas de fiche Michelin actuelle — sans étoile, reprise à re-vérifier (vérifié le 22/12/2026).' } },
@@ -96,7 +96,8 @@ export const CONTACT_META: Record<string, ChefContactInfo> = {
   'thierry-seychelles-roscanvec-vannes': { contactStatus: 'actif', michelinUrls: [], contactVerifiedAt: '2026-12-22', contactAbsence: { michelin: 'Pas de fiche Michelin actuelle retrouvée — maison Selected sans étoile (vérifié le 22/12/2026).' } },
   'mickael-le-meur-pressoir-saint-ave': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/bretagne/saint-av/restaurant/le-pressoir'] },
   'herve-bourdon-grand-large-quiberon': { contactStatus: 'actif', michelinUrls: [], contactVerifiedAt: '2026-12-22', contactAbsence: { site: 'Pas de site officiel trouvé — vérifié le 22/12/2026.', phone: 'Pas de téléphone renseigné — vérifié le 22/12/2026.', michelin: 'Pas de fiche Michelin actuelle retrouvée — maison Selected sans étoile (vérifié le 22/12/2026).' } },
-  'mathieu-guibert-anne-de-bretagne': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/pays-de-la-loire/la-plaine-sur-mer/restaurant/anne-de-bretagne'] },
+  'mathieu-guibert-anne-de-bretagne': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/pays-de-la-loire/la-plaine-sur-mer/restaurant/anne-de-bretagne'], contactVerifiedAt: '2026-12-22' },
+  'nicolas-carro-hotel-de-carantec': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/bretagne/carantec/restaurant/nicolas-carro'], contactVerifiedAt: '2026-12-22' },
   'eric-guerin-mare-aux-oiseaux': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/pays-de-la-loire/saint-joachim/restaurant/la-mare-aux-oiseaux'] },
   'alexandre-bourdas-saquana-honfleur': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/normandie/honfleur/restaurant/saquana'], contactVerifiedAt: '2026-12-22' },
   'olivier-da-silva-odas-rouen': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/normandie/rouen/restaurant/l-odas'] },
