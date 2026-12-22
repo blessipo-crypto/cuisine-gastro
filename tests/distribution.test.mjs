@@ -27,3 +27,10 @@ test('scripts de publication présents', () => {
   assert.ok(existsSync(new URL('../scripts/Publier-DesEtoiles.ps1', import.meta.url)));
   assert.ok(existsSync(new URL('../scripts/Creer-Keystore-DesEtoiles.ps1', import.meta.url)));
 });
+
+test('scripts PowerShell 100 % ASCII (PowerShell 5.1 sans BOM)', () => {
+  for (const nom of ['Creer-Keystore-DesEtoiles.ps1', 'Publier-DesEtoiles.ps1']) {
+    const octets = readFileSync(new URL(`../scripts/${nom}`, import.meta.url));
+    assert.ok(octets.every((o) => o < 128), `${nom} contient un octet non ASCII`);
+  }
+});
