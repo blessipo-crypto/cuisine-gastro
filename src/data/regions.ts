@@ -140,6 +140,7 @@ export const WORLD_REGION_DEFINITIONS: RegionDefinition[] = [
   { name: 'Amérique du Sud', zone: 'Monde', subtitle: 'Pérou, Chili & Brésil' },
   { name: 'Océanie', zone: 'Monde', subtitle: 'Australie — Melbourne (Victoria)' },
   { name: 'Afrique australe', zone: 'Monde', subtitle: 'Afrique du Sud — Paternoster, côte ouest' },
+  { name: 'Moyen-Orient', zone: 'Monde', subtitle: 'Liban — Beyrouth' },
 ];
 
 const FRENCH_DEPT_TO_REGION: Record<string, string> = {
@@ -231,6 +232,8 @@ export function resolveChefRegion(chef: Pick<Chef, 'departmentCode' | 'country' 
       return 'Océanie';
     case 'Afrique du Sud':
       return 'Afrique australe';
+    case 'Liban':
+      return 'Moyen-Orient';
     default:
       return chef.country;
   }

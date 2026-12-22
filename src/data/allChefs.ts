@@ -10,12 +10,13 @@ import { LOT_MONDE2_MONOGRAPHIES } from './lotMonde2Monographies';
 import { LOT_REGIONS_MONOGRAPHIES } from './lotRegionsMonographies';
 import { LOT_MONDE_DECOUVERTE_MONOGRAPHIES } from './lotMondeDecouverteMonographies';
 import { LOT_HORS_MICHELIN_MONOGRAPHIES } from './lotHorsMichelinMonographies';
+import { LOT_LIBAN_MONOGRAPHIES } from './lotLibanMonographies';
 import { resolveChefRegion } from './regions';
 import { CONTACT_META } from './contactMeta';
 
 // Combine core monographs and expanded global Michelin-starred establishments without circular imports
 const seenIds = new Set<string>();
-export const ALL_CHEFS_DATA: Chef[] = [...CHEFS_DATA, ...LOT1_MONOGRAPHIES, ...LOT2_MONOGRAPHIES, ...LOT_FRANCE_MONOGRAPHIES, ...LOT_MONDE_MONOGRAPHIES, ...LOT_FRANCE2_MONOGRAPHIES, ...LOT_MONDE2_MONOGRAPHIES, ...LOT_REGIONS_MONOGRAPHIES, ...LOT_MONDE_DECOUVERTE_MONOGRAPHIES, ...LOT_HORS_MICHELIN_MONOGRAPHIES, ...WORLD_CHEFS_DATA]
+export const ALL_CHEFS_DATA: Chef[] = [...CHEFS_DATA, ...LOT1_MONOGRAPHIES, ...LOT2_MONOGRAPHIES, ...LOT_FRANCE_MONOGRAPHIES, ...LOT_MONDE_MONOGRAPHIES, ...LOT_FRANCE2_MONOGRAPHIES, ...LOT_MONDE2_MONOGRAPHIES, ...LOT_REGIONS_MONOGRAPHIES, ...LOT_MONDE_DECOUVERTE_MONOGRAPHIES, ...LOT_HORS_MICHELIN_MONOGRAPHIES, ...LOT_LIBAN_MONOGRAPHIES, ...WORLD_CHEFS_DATA]
   .filter((chef) => {
     if (seenIds.has(chef.id)) return false;
     seenIds.add(chef.id);
