@@ -11,24 +11,25 @@ const directory = read('../src/components/WorldDirectoryTable.tsx');
 const world = read('../src/data/worldRestaurants.ts');
 const chefs = read('../src/data/chefs.ts');
 const contactMeta = read('../src/data/chefContactMeta.ts');
+const lotFrance2 = read('../src/data/lotFrance2Monographies.ts');
 const types = read('../src/types/chef.ts');
 
 const entries = [...meta.matchAll(/^ {2}'([^']+)': \{ contactStatus: '([^']+)', michelinUrls: \[([^\]]*)\](.*)\},$/gm)];
 
-test('coordonnées 1.5.3 : modèle explicite, 110 fiches couvertes', () => {
+test('coordonnées : modèle explicite, 111 fiches couvertes (1.6.0)', () => {
   assert.match(types, /contactStatus\?: ContactStatus/);
   assert.match(types, /michelinUrls\?: string\[\]/);
   assert.match(types, /contactVerifiedAt\?: string/);
   assert.match(types, /contactAbsence\?:/);
-  assert.equal(entries.length, 110);
-  assert.equal(new Set(entries.map((e) => e[1])).size, 110);
+  assert.equal(entries.length, 111);
+  assert.equal(new Set(entries.map((e) => e[1])).size, 111);
 });
 
 test('URL Michelin ou absence datée, jamais un blanc', () => {
   const withUrls = entries.filter((e) => e[3].includes('guide.michelin.com'));
   const without = entries.filter((e) => !e[3].includes('guide.michelin.com'));
-  assert.equal(withUrls.length, 99);
-  assert.equal((meta.match(/https:\/\/guide\.michelin\.com\//g) ?? []).length, 101);
+  assert.equal(withUrls.length, 100);
+  assert.equal((meta.match(/https:\/\/guide\.michelin\.com\//g) ?? []).length, 102);
   assert.equal(without.length, 11);
   for (const e of without) {
     assert.match(e[4], /michelin: 'Pas de fiche Michelin actuelle/, e[1]);
@@ -46,7 +47,7 @@ test('statuts de contact : fermées, historique, sans établissement nommés', (
   ].sort());
   assert.deepEqual(byStatus('historique'), ['nicolas-le-tirrand-ville-blanche-rospez']);
   assert.deepEqual(byStatus('sans-etablissement'), ['edouard-loubet-capelongue-grizzly']);
-  assert.equal(byStatus('actif').length, 104);
+  assert.equal(byStatus('actif').length, 105);
 });
 
 test('aucune fermée/historique avec tel: cliquable, rangée partagée partout', () => {
@@ -74,15 +75,16 @@ test('absences franches et coordonnées non revérifiées dites', () => {
   ]) {
     assert.ok(actions.includes(phrase) || meta.includes(phrase), phrase);
   }
-  // 52 fiches aux coordonnées vérifiées/datées (26 lots/corrections + 26
-  // monographies d'origine revérifiées en 1.5.4), 58 restantes dites non revérifiées.
-  assert.equal((meta.match(/contactVerifiedAt: '2026-12-22'/g) ?? []).length, 52);
+  // 56 fiches aux coordonnées vérifiées/datées (52 en 1.5.4 + 4 du lot
+  // France 1.6.0), 55 restantes dites non revérifiées.
+  assert.equal((meta.match(/contactVerifiedAt: '2026-12-22'/g) ?? []).length, 56);
 });
 
-test('Bellin aligné : 0 étoile actuelle, badge fermé, compteurs inchangés', () => {
-  const bellin = world.slice(world.indexOf("id: 'olivier-bellin-glazicks-plomodiern'"));
+test('Bellin aligné : 0 étoile actuelle, badge fermé, monographie 1.6.0', () => {
+  const bellin = lotFrance2.slice(lotFrance2.indexOf("id: 'olivier-bellin-glazicks-plomodiern'"));
   assert.match(bellin.slice(0, 1200), /stars: 0,/);
-  assert.match(bellin.slice(0, 1600), /distinctionLabel: 'Fermé en 2026'/);
+  assert.match(bellin, /distinctionLabel: 'Fermé en 2026'/);
+  assert.ok(!world.includes('olivier-bellin-glazicks-plomodiern'));
 });
 
 test('contacts cœur 1.5.4 : 26 monographies d’origine vérifiées, corrections sourcées', () => {

@@ -12,17 +12,19 @@ const lot1 = read('../src/data/lot1Monographies.ts');
 const lot2 = read('../src/data/lot2Monographies.ts');
 const lotFrance = read('../src/data/lotFranceMonographies.ts');
 const lotMonde = read('../src/data/lotMondeMonographies.ts');
+const lotFrance2 = read('../src/data/lotFrance2Monographies.ts');
+const carroPhoto = read('../src/data/carroPhoto.ts');
 const villaPhotos = read('../src/data/villaMadiePhotos.ts');
 const modal = read('../src/components/ChefMonographModal.tsx');
 
 const countIds = (src) => (src.match(/^ {4}id: '/gm) ?? []).length;
 
-test('compteurs dynamiques après lot monde : 42 monographies, 68 à compléter, 110 chefs (scission Sühring/Gaggan)', () => {
-  const monographies = countIds(chefs) + countIds(lot1) + countIds(lot2) + countIds(lotFrance) + countIds(lotMonde);
+test('compteurs dynamiques après lot France 1.6.0 : 46 monographies, 65 à compléter, 111 chefs', () => {
+  const monographies = countIds(chefs) + countIds(lot1) + countIds(lot2) + countIds(lotFrance) + countIds(lotMonde) + countIds(lotFrance2);
   const aCompleter = countIds(world);
-  assert.equal(monographies, 42);
-  assert.equal(aCompleter, 68);
-  assert.equal(monographies + aCompleter, 110);
+  assert.equal(monographies, 46);
+  assert.equal(aCompleter, 65);
+  assert.equal(monographies + aCompleter, 111);
 });
 
 test('le statut de fiche est explicite et la recette optionnelle', () => {
@@ -78,9 +80,11 @@ test('Passédat et Loubet : parcours datés, statut actuel franc', () => {
   assert.match(lot1, /Le Grizzly/);
 });
 
-test('Bellin gardé, fermé en 2026, sans plat ni photo exposés', () => {
-  assert.ok(world.includes('Olivier Bellin'));
-  assert.match(world, /Fermé en 2026/);
+test('Bellin gardé, fermé en 2026, monographie de parcours datée (1.6.0)', () => {
+  assert.ok(!world.includes('olivier-bellin-glazicks-plomodiern'));
+  assert.ok(lotFrance2.includes('Olivier Bellin'));
+  assert.match(lotFrance2, /Table gastronomique fermée définitivement — septembre 2026/);
+  assert.match(lotFrance2, /stars: 0,/);
   const exposed = world.slice(world.indexOf('export const WORLD_CHEFS_DATA'));
   for (const banned of ['signatureRecipe', 'gallery', 'signatureDish']) {
     assert.ok(!exposed.includes(banned));
@@ -255,4 +259,37 @@ test('corrections 1.5.2 : 14 fiches, distinctions actuelles franches, sources da
   ]) {
     assert.ok(!all.includes(stale), `présent périmé encore présent : ${stale}`);
   }
+});
+
+test('lot France 1.6.0 : Carro créé, Guibert et Le Calvez promus, sources datées', () => {
+  for (const name of ['Nicolas Carro', 'Mathieu Guibert', 'Olivier Bellin', 'Jérémie Le Calvez']) {
+    assert.ok(lotFrance2.includes(name), `${name} doit être dans le lot France 1.6.0`);
+  }
+  assert.equal((lotFrance2.match(/ficheStatus: 'monographie'/g) ?? []).length, 4);
+  assert.equal((lotFrance2.match(/verifiedAt: CHECKED/g) ?? []).length, 4);
+  assert.equal((lotFrance2.match(/illustrationLabel: 'Illustration'/g) ?? []).length, 3);
+  assert.equal((lotFrance2.match(/Illustration IA originale/g) ?? []).length, 3);
+  const urls = lotFrance2.match(/url: 'https:\/\/[^']+'/g) ?? [];
+  assert.ok(urls.length >= 12, 'au moins 3 sources par fiche');
+  assert.ok(!lotFrance2.includes("url: ''"));
+  assert.equal((lotFrance2.match(/Reconstruction technique/g) ?? []).length, 4);
+  assert.equal((lotFrance2.match(/dishTechniques: \[/g) ?? []).length, 4);
+  for (const id of ['mathieu-guibert-anne-de-bretagne', 'jeremie-le-calvez-pomme-api', 'olivier-bellin-glazicks-plomodiern']) {
+    assert.ok(!world.includes(id), `${id} ne doit plus être à compléter`);
+    assert.ok(lotFrance2.includes(id));
+  }
+  // honnêteté : attributions et absences dites
+  assert.match(lotFrance2, /pas de signature unique officiel/i);
+  assert.match(lotFrance2, /obtenues sous Philippe Vételé/);
+  assert.match(lotFrance2, /signature » selon une critique de 2023/);
+  assert.ok(!lotFrance2.includes('binchotan, rien') === false || lotFrance2.includes('on n’écrira pas binchotan'));
+});
+
+test('Carro : photo de Phil créditée, artichaut pas signature, EXIF supprimé', () => {
+  assert.ok(lotFrance2.includes("illustrationLabel: 'Photo : Phil'"));
+  assert.ok(lotFrance2.includes('Photo personnelle de Phil'));
+  assert.match(lotFrance2, /Artichaut entier dressé, poisson grillé, fenouil et basilic pourpre/);
+  assert.match(lotFrance2, /ce n’est pas le plat signature sourcé/);
+  assert.ok(carroPhoto.includes('EXIF supprimé'));
+  assert.ok(!/GPS|exif:/.test(carroPhoto.replace('EXIF supprimé', '')));
 });

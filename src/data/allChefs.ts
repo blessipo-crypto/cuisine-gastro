@@ -5,12 +5,13 @@ import { LOT1_MONOGRAPHIES } from './lot1Monographies';
 import { LOT2_MONOGRAPHIES } from './lot2Monographies';
 import { LOT_FRANCE_MONOGRAPHIES } from './lotFranceMonographies';
 import { LOT_MONDE_MONOGRAPHIES } from './lotMondeMonographies';
+import { LOT_FRANCE2_MONOGRAPHIES } from './lotFrance2Monographies';
 import { resolveChefRegion } from './regions';
 import { CONTACT_META } from './contactMeta';
 
 // Combine core monographs and expanded global Michelin-starred establishments without circular imports
 const seenIds = new Set<string>();
-export const ALL_CHEFS_DATA: Chef[] = [...CHEFS_DATA, ...LOT1_MONOGRAPHIES, ...LOT2_MONOGRAPHIES, ...LOT_FRANCE_MONOGRAPHIES, ...LOT_MONDE_MONOGRAPHIES, ...WORLD_CHEFS_DATA]
+export const ALL_CHEFS_DATA: Chef[] = [...CHEFS_DATA, ...LOT1_MONOGRAPHIES, ...LOT2_MONOGRAPHIES, ...LOT_FRANCE_MONOGRAPHIES, ...LOT_MONDE_MONOGRAPHIES, ...LOT_FRANCE2_MONOGRAPHIES, ...WORLD_CHEFS_DATA]
   .filter((chef) => {
     if (seenIds.has(chef.id)) return false;
     seenIds.add(chef.id);
