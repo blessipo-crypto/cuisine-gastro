@@ -297,6 +297,7 @@ export const BestRecipesByCategorySection: React.FC<BestRecipesByCategorySection
                             <div className="absolute top-3.5 left-3.5 px-3 py-1.5 bg-[#FAF9F6]/95 border border-[#E5E2DC]">
                               <MichelinStars
                                 stars={chef.stars}
+                                zeroLabel={chef.distinctionLabel}
                                 greenStar={chef.greenStar}
                                 size="xs"
                                 variant="carmine"

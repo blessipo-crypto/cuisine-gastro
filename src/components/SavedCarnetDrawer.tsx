@@ -98,7 +98,7 @@ export const SavedCarnetDrawer: React.FC<SavedCarnetDrawerProps> = ({
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                       <MichelinStars
-                        stars={chef.stars}
+                        stars={chef.stars} zeroLabel={chef.distinctionLabel}
                         greenStar={chef.greenStar}
                         size="xs"
                         variant="carmine"

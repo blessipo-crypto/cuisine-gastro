@@ -62,6 +62,8 @@ interface MichelinStarsProps {
   size?: 'xs' | 'sm' | 'md';
   variant?: 'carmine' | 'champagne' | 'light';
   showLabel?: boolean;
+  /** Libellé affiché quand stars vaut 0 (Bib Gourmand, Selected, Fermé en…). */
+  zeroLabel?: string;
 }
 
 export const MichelinStars: React.FC<MichelinStarsProps> = ({
@@ -70,7 +72,20 @@ export const MichelinStars: React.FC<MichelinStarsProps> = ({
   size = 'sm',
   variant = 'carmine',
   showLabel = false,
+  zeroLabel,
 }) => {
+  if (stars === 0) {
+    const label = zeroLabel ?? 'Sans étoile';
+    return (
+      <span
+        className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#9E1B24]"
+        aria-label={`${label} — sans étoile Michelin actuellement`}
+      >
+        {label}
+        {greenStar && <GreenStarIcon className="w-3.5 h-3.5" />}
+      </span>
+    );
+  }
   const iconSize =
     size === 'xs' ? 'w-3 h-3' : size === 'sm' ? 'w-3.5 h-3.5' : 'w-4 h-4';
 

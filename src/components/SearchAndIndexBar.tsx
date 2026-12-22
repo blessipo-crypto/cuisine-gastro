@@ -168,7 +168,7 @@ export const SearchAndIndexBar: React.FC<SearchAndIndexBarProps> = ({
       shortLabel: 'Étoiles & Recherche',
       badge:
         selectedStars !== 'all'
-          ? `${selectedStars}★`
+          ? selectedStars === 0 ? 'Historique' : `${selectedStars}★`
           : selectedGreenStar
           ? 'Verte'
           : selectedZone !== 'all'
@@ -448,6 +448,7 @@ export const SearchAndIndexBar: React.FC<SearchAndIndexBarProps> = ({
                     { value: 3, label: '3 Étoiles', stars: 3 },
                     { value: 2, label: '2 Étoiles', stars: 2 },
                     { value: 1, label: '1 Étoile', stars: 1 },
+                    { value: 0, label: 'Sans étoile · historique', stars: 0 },
                   ] as const
                 ).map((item) => {
                   const active = selectedStars === item.value && !selectedGreenStar;
@@ -959,7 +960,7 @@ export const SearchAndIndexBar: React.FC<SearchAndIndexBarProps> = ({
               onClick={() => onStarsChange('all')}
               className="min-h-[40px] px-3 py-1.5 inline-flex items-center gap-1.5 text-xs bg-[#141413] text-[#FAF9F6] cursor-pointer"
             >
-              <span>{selectedStars} Étoiles</span>
+              <span>{selectedStars === 0 ? 'Sans étoile · historique' : `${selectedStars} Étoiles`}</span>
               <X className="w-3.5 h-3.5 text-[#B89758]" />
             </button>
           )}

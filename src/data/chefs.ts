@@ -1142,11 +1142,12 @@ const RAW_CHEFS_DATA: RawChef[] = [
     birthYear: 1978,
     restaurant: 'Les Rosiers',
     restaurantAddress: '32 Avenue Beau Soleil, 64200 Biarritz',
-    stars: 1,
+    stars: 0,
     starYear: 2009,
     firstStarYear: 2009,
     starHistory: [
       { stars: 1, year: 2009, restaurant: 'Les Rosiers (Biarritz)', note: 'Première femme Meilleur Ouvrier de France (2007) étoilée au Pays Basque' },
+      { stars: 0, year: 2026, restaurant: 'Les Rosiers (Biarritz)', note: 'Fermeture définitive après 17 ans, retrait au palmarès France 2026' },
     ],
     city: 'Biarritz',
     departmentCode: '64',
@@ -1159,7 +1160,8 @@ const RAW_CHEFS_DATA: RawChef[] = [
     biography: [
       'Née à Mendionde au cœur du Pays Basque intérieur, Andrée Rosier grandit dans une ferme où elle découvre très tôt l’authenticité des produits basques. Elle fait ses classes dans de prestigieuses maisons : la Villa Eugénie à Biarritz, l’Hôtel de Paris à Monaco auprès d’Alain Ducasse, et La Chèvre d’Or à Èze.',
       'En 2007, elle écrit une page d’histoire de la gastronomie française en devenant la première femme lauréate du concours Un des Meilleurs Ouvriers de France (MOF) en cuisine.',
-      'L’année suivante, elle ouvre avec son mari Stéphane Rosier le restaurant Les Rosiers à Biarritz, décrochant son étoile Michelin dès 2009 pour sa cuisine basque raffinée, lisible et profondément ancrée dans l’Atlantique.'
+      'L’année suivante, elle ouvre avec son mari Stéphane Rosier le restaurant Les Rosiers à Biarritz, décrochant son étoile Michelin dès 2009 pour sa cuisine basque raffinée, lisible et profondément ancrée dans l’Atlantique.',
+      'Parcours daté, dit franchement : après 17 ans, Andrée et Stéphane Rosier ont fermé définitivement Les Rosiers, avec retrait au palmarès France 2026. La fiche est gardée en historique — l’étoile de 2009 appartient au passé de la maison, elle n’est plus actuelle.'
     ],
     culinaryJourney: [
       {
@@ -1177,13 +1179,19 @@ const RAW_CHEFS_DATA: RawChef[] = [
         description: 'Consécration technique nationale pour sa rigueur, sa précision et son sens des saveurs.',
       },
       {
-        period: '2008 — Présent',
+        period: '2008 — fermeture définitive (retrait au palmarès 2026)',
         house: 'Les Rosiers',
         city: 'Biarritz (Pyrénées-Atlantiques)',
-        role: 'Cheffe Propriétaire Étoilée',
-        description: 'Mise à l’honneur des pêcheurs de Saint-Jean-de-Luz et des producteurs du Pays Basque.',
+        role: 'Cheffe Propriétaire (historique daté)',
+        description: 'Mise à l’honneur des pêcheurs de Saint-Jean-de-Luz et des producteurs du Pays Basque, pendant 17 ans, jusqu’à la fermeture définitive.',
       },
     ],
+    houseStatus: 'Fermée définitivement — Andrée et Stéphane Rosier, après 17 ans ; retrait au palmarès France 2026. Étoile de 2009 historique, plus actuelle.',
+    distinctionLabel: 'Fermée définitivement',
+    sources: [
+      { label: 'Les Rosiers, Biarritz — site de la maison', url: 'https://restaurant-lesrosiers.fr/', kind: 'maison', checkedAt: '2026-12-22' },
+    ],
+    verifiedAt: '2026-12-22',
     signatureRecipe: {
       title: 'Merlu de Ligne de Saint-Jean-de-Luz, Crème d’Ail Doux & Piment d’Espelette',
       subtitle: 'Cuisson nacrée à l’unilatérale, chipirons sautés et émulsion iodée basque',
@@ -1252,13 +1260,15 @@ const RAW_CHEFS_DATA: RawChef[] = [
     birthYear: 1971,
     restaurant: 'Le Suquet',
     restaurantAddress: 'Route de l’Aubrac, 12210 Laguiole',
-    stars: 2,
-    starYear: 1999,
+    stars: 1,
+    starYear: 2026,
     firstStarYear: 1992,
     starHistory: [
       { stars: 1, year: 1978, restaurant: 'Lou Mazuc (Laguiole)', note: 'Héritage familial de Michel Bras en Aubrac' },
       { stars: 3, year: 1999, restaurant: 'Maison Bras — Le Suquet (Laguiole)', note: 'Trois étoiles sur le plateau de l’Aubrac' },
-      { stars: 2, year: 2019, restaurant: 'Le Suquet (Laguiole)', note: 'Poursuite de l’excellence aveyronnaise à 2 étoiles' },
+      { stars: 0, year: 2017, restaurant: 'Le Suquet (Laguiole)', note: 'Trois étoiles rendues par la maison en 2017' },
+      { stars: 2, year: 2019, restaurant: 'Le Suquet (Laguiole)', note: 'Deux étoiles réattribuées en 2019' },
+      { stars: 1, year: 2026, restaurant: 'Le Suquet (Laguiole)', note: 'Rétrogradation à une étoile annoncée le 10 mars 2026' },
     ],
     city: 'Laguiole',
     departmentCode: '12',
@@ -1271,7 +1281,8 @@ const RAW_CHEFS_DATA: RawChef[] = [
     biography: [
       'Fils de Michel Bras, immense créateur qui a révolutionné la gastronomie contemporaine depuis les solitudes volcaniques de l’Aubrac, Sébastien Bras grandit dans la cuisine familiale de Laguiole avant de parfaire sa technique en Espagne, en France et au Japon.',
       'En 2009, il prend officiellement la direction des cuisines du Suquet, vaisseau de verre et de schiste posé sur le plateau de l’Aubrac à 1 200 mètres d’altitude.',
-      'Avec son épouse Véronique, il perpétue des créations entrées dans le patrimoine mondial — dont le célèbre Biscuit de chocolat coulant (inventé à Laguiole en 1981) et le Gargouillou aux cinquante herbes — tout en y apportant sa touche personnelle.'
+      'Avec son épouse Véronique, il perpétue des créations entrées dans le patrimoine mondial — dont le célèbre Biscuit de chocolat coulant (inventé à Laguiole en 1981) et le Gargouillou aux cinquante herbes — tout en y apportant sa touche personnelle.',
+      'Parcours d’étoiles daté, sans enjoliver : trois étoiles rendues en 2017, deux étoiles réattribuées en 2019, puis rétrogradation à une étoile annoncée le 10 mars 2026. C’est cette étoile unique qui est actuelle.'
     ],
     culinaryJourney: [
       {
@@ -1292,10 +1303,17 @@ const RAW_CHEFS_DATA: RawChef[] = [
         period: '2009 — Présent',
         house: 'Le Suquet',
         city: 'Laguiole (Aveyron)',
-        role: 'Chef Propriétaire',
-        description: 'Cuisine d’immersion totale dans le plateau de l’Aubrac et ses producteurs fermiers.',
+        role: 'Chef Propriétaire — 1 étoile depuis 2026',
+        description: 'Cuisine d’immersion totale dans le plateau de l’Aubrac et ses producteurs fermiers. Trois étoiles rendues en 2017, deux réattribuées en 2019, une étoile depuis l’annonce du 10 mars 2026.',
       },
     ],
+    houseStatus: '1 étoile — 3 étoiles rendues en 2017, 2 étoiles réattribuées en 2019, rétrogradation à 1 étoile annoncée le 10 mars 2026.',
+    distinctionLabel: '1 étoile',
+    sources: [
+      { label: 'Relais & Châteaux — Bras, Le Suquet', url: 'https://www.relaischateaux.com/fr/restaurant/bras/', kind: 'bio', checkedAt: '2026-12-22' },
+      { label: 'Maison Bras — site officiel', url: 'https://www.bras.fr/', kind: 'maison', checkedAt: '2026-12-22' },
+    ],
+    verifiedAt: '2026-12-22',
     signatureRecipe: {
       title: 'Biscuit de Chocolat Grand Cru au Cœur Coulant & Praliné Noisette',
       subtitle: 'L’invention originale de Laguiole (1981) : coque fine et ganache liquide brûlante',
@@ -1806,14 +1824,14 @@ const RAW_CHEFS_DATA: RawChef[] = [
     birthYear: 1977,
     restaurant: 'Noma',
     restaurantAddress: 'Refshalevej 96, 1432 Copenhague',
-    stars: 3,
-    greenStar: true,
+    stars: 0,
     starYear: 2021,
     firstStarYear: 2005,
     starHistory: [
       { stars: 1, year: 2005, restaurant: 'Noma (Copenhague)', note: 'Première étoile deux ans après l’ouverture' },
       { stars: 2, year: 2007, restaurant: 'Noma (Copenhague)', note: 'Deuxième étoile pour la Nouvelle Cuisine Nordique' },
-      { stars: 3, year: 2021, restaurant: 'Noma (Copenhague)', note: 'Trois étoiles Michelin après l’ouverture du Noma 2.0' },
+      { stars: 3, year: 2021, restaurant: 'Noma (Copenhague)', note: 'Trois étoiles Michelin après l’ouverture du Noma 2.0, tenues de 2021 à 2025' },
+      { stars: 0, year: 2026, restaurant: 'Noma (Copenhague)', note: 'Absent du guide Pays nordiques 2026, rouvert le 5 août 2026 sans étoile' },
     ],
     city: 'Copenhague',
     departmentCode: 'CPH',
@@ -1826,7 +1844,8 @@ const RAW_CHEFS_DATA: RawChef[] = [
     biography: [
       'Né à Copenhague d’un père albanais de Macédoine et d’une mère danoise, René Redzepi forge sa technique chez Pierre André à Copenhague, puis au Jardin des Sens à Montpellier, chez Thomas Keller (The French Laundry) et Ferran Adrià (elBulli).',
       'En 2003, il cofonde Noma sur les quais de Copenhague avec l’ambition audacieuse de bannir les produits importés (huile d’olive, agrumes, foie gras) pour révéler la richesse oubliée des côtes et forêts scandinaves.',
-      'Cinq fois élu Meilleur Restaurant du Monde et couronné de trois étoiles Michelin en 2021, Noma et son laboratoire de fermentation ont transformé la manière dont les chefs du monde entier comprennent le goût, l’acidité et l’umami.'
+      'Cinq fois élu Meilleur Restaurant du Monde et couronné de trois étoiles Michelin en 2021, Noma et son laboratoire de fermentation ont transformé la manière dont les chefs du monde entier comprennent le goût, l’acidité et l’umami.',
+      'Parcours daté, dit franchement : trois étoiles de 2021 à 2025, puis sortie du guide — absent du guide Pays nordiques 2026, fermé pendant l’évaluation avec une résidence à Los Angeles. Noma a rouvert le 5 août 2026 sans étoile, Pablo Soto comme executive head chef, René Redzepi en retrait créatif. La fiche raconte la maison qui a compté, sans présenter ses étoiles passées comme actuelles.'
     ],
     culinaryJourney: [
       {
@@ -1844,13 +1863,27 @@ const RAW_CHEFS_DATA: RawChef[] = [
         description: 'Manifeste de la Nouvelle Cuisine Nordique et création du Nordic Food Lab.',
       },
       {
-        period: '2018 — Présent',
+        period: '2018 — 2025',
         house: 'Noma 2.0 (Refshaleøen)',
         city: 'Copenhague (Hovedstaden)',
-        role: 'Chef 3 Étoiles & Étoile Verte',
+        role: 'Chef 3 Étoiles (2021-2025)',
         description: 'Menus structurés en trois saisons radicales (Océan, Végétal, Forêt & Gibier) avec laboratoire dédié.',
       },
+      {
+        period: '2026 — présent',
+        house: 'Noma rouvert (Refshaleøen)',
+        city: 'Copenhague (Hovedstaden)',
+        role: 'Pablo Soto, executive head chef — Redzepi en retrait créatif',
+        description: 'Absent du guide Pays nordiques 2026, rouvert le 5 août 2026 sans étoile, en menus de micro-saisons.',
+      },
     ],
+    houseStatus: 'Sans étoile actuellement — 3 étoiles de 2021 à 2025, absent du guide Pays nordiques 2026, rouvert le 5 août 2026 sans étoile ; Pablo Soto executive head chef, René Redzepi en retrait créatif.',
+    distinctionLabel: 'Sans étoile · rouvert en 2026',
+    sources: [
+      { label: 'Noma — site officiel', url: 'https://noma.dk/', kind: 'maison', checkedAt: '2026-12-22' },
+      { label: 'Reuters — réouverture de Noma, 30 juillet 2026', url: 'https://www.reuters.com/lifestyle/copenhagens-noma-reopens-with-micro-season-menus-chef-redzepi-steps-back-2026-07-30/', kind: 'presse', checkedAt: '2026-12-22' },
+    ],
+    verifiedAt: '2026-12-22',
     signatureRecipe: {
       title: 'Langoustine Sauvage de Féroé, Bouillon Fermenté de Groseille Blanche & Huile de Pin',
       subtitle: 'Chair crue glacée au dashi nordique, baies d’argousier et poudre de pain de seigle malté',
@@ -2801,14 +2834,15 @@ const RAW_CHEFS_DATA: RawChef[] = [
     name: 'Jessica Préalpato',
     nationality: 'Française',
     birthYear: 1986,
-    restaurant: 'Hôtel San Régis (Les Confidences)',
+    restaurant: 'Les Confidences — Hôtel San Régis (fiche requalifiée)',
     restaurantAddress: '12 Rue Jean Goujon, 75008 Paris',
-    stars: 3,
-    starYear: 2019,
-    firstStarYear: 2015,
+    stars: 0,
+    starYear: 0,
+    firstStarYear: 0,
     starHistory: [
-      { stars: 3, year: 2015, restaurant: 'Alain Ducasse au Plaza Athénée (Paris)', note: 'Cheffe Pâtissière de la table triplement étoilée dès 2015' },
-      { stars: 3, year: 2019, restaurant: 'Plaza Athénée (Paris)', note: 'Élue Meilleure Cheffe Pâtissière du Monde (The World’s 50 Best)' },
+      { stars: 3, year: 2015, restaurant: 'Alain Ducasse au Plaza Athénée (Paris)', note: 'Cheffe pâtissière d’une table triplement étoilée — les étoiles sont celles de la maison, pas les siennes en propre' },
+      { stars: 0, year: 2019, restaurant: 'Plaza Athénée (Paris)', note: 'Élue Meilleure Cheffe Pâtissière du Monde (The World’s 50 Best) — distinction personnelle, pas une étoile Michelin' },
+      { stars: 0, year: 2025, restaurant: 'Les Confidences — Hôtel San Régis (Paris)', note: 'Table ouverte, chef Erwan Ledru depuis septembre 2025 ; aucune étoile Michelin retrouvée pour cette table' },
     ],
     city: 'Paris',
     departmentCode: '75',
@@ -2821,7 +2855,8 @@ const RAW_CHEFS_DATA: RawChef[] = [
     biography: [
       'Fille de chefs pâtissiers landais originaires de Dax, Jessica Préalpato découvre la rigueur sucrée dès l’enfance avant de faire ses classes auprès de Philippe Etchebest à Saint-Émilion et de Frédéric Vardon à Paris.',
       'Nommée Cheffe Pâtissière du restaurant Alain Ducasse au Plaza Athénée (3 étoiles Michelin) en 2015, elle y forge un courant révolutionnaire baptisé la « desseralité » : des desserts quasi sans sucre ajouté, bâtis autour des fruits de saison, des céréales complètes, du levain, des vinaigres de fruits et de l’amertume noble.',
-      'Couronnée Meilleure Cheffe Pâtissière du Monde en 2019, elle signe aujourd’hui une pâtisserie libre et botanique à Paris.'
+      'Couronnée Meilleure Cheffe Pâtissière du Monde en 2019, elle a ensuite signé une pâtisserie libre et botanique à Paris, notamment un passage à l’Hôtel San Régis.',
+      'Correction franche : cette fiche annonçait trois étoiles pour Les Confidences au San Régis. C’est faux. Aucune fiche restaurant Michelin étoilée n’a été retrouvée pour cette table — les mentions « Selected » trouvées concernent les Clés Michelin de l’hôtel, pas une étoile de restaurant. La table est ouverte, avec Erwan Ledru comme chef depuis septembre 2025. La fiche est donc requalifiée en parcours daté de Jessica Préalpato, jamais étoilée en propre retrouvée, et ne doit plus être lue comme une table trois étoiles.'
     ],
     culinaryJourney: [
       {
@@ -2839,13 +2874,19 @@ const RAW_CHEFS_DATA: RawChef[] = [
         description: 'Invention de la « desseralité » et consécration mondiale en 2019.',
       },
       {
-        period: '2023 — Présent',
+        period: '2023 — passage daté, à re-vérifier',
         house: 'Hôtel San Régis & Maison Préalpato',
         city: 'Paris (75)',
-        role: 'Cheffe Pâtissière Créatrice',
-        description: 'Exploration continue des miels bruts, chocolats crus et fleurs séchées.',
+        role: 'Cheffe Pâtissière Créatrice (parcours daté)',
+        description: 'Exploration des miels bruts, chocolats crus et fleurs séchées. Depuis septembre 2025, le chef des Confidences au San Régis est Erwan Ledru ; aucune étoile Michelin retrouvée pour cette table.',
       },
     ],
+    houseStatus: 'Jamais étoilée retrouvée — pas 3 étoiles : aucune fiche restaurant Michelin étoilée retrouvée pour Les Confidences (les « Selected » trouvés sont les Clés Michelin de l’hôtel). Table ouverte, chef Erwan Ledru depuis septembre 2025.',
+    distinctionLabel: 'Jamais étoilée retrouvée',
+    sources: [
+      { label: 'Hôtel San Régis — restaurant Les Confidences', url: 'https://www.hotel-sanregis.fr/fr/page/restaurant-champs-elysees.3029.html', kind: 'maison', checkedAt: '2026-12-22' },
+    ],
+    verifiedAt: '2026-12-22',
     signatureRecipe: {
       title: 'Tarte Croustillante au Chocolat Cru, Sarrasin Torréfié & Glace à la Bière Brune',
       subtitle: 'Pâtisserie naturelle sans sucre raffiné, miel de châtaignier et praliné de noisettes',

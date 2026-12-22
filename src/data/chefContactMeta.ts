@@ -41,7 +41,7 @@ export const CHEF_CONTACT_META: Record<string, ChefContactMeta> = {
     website: 'https://www.auberge-de-l-ill.com',
   },
   'christophe-hay-andree-rosier': {
-    phone: '+33 5 59 23 13 68',
+    phone: '',
     website: 'https://www.restaurant-lesrosiers.fr',
   },
   'sebastien-bras': {
@@ -102,7 +102,7 @@ export const CHEF_CONTACT_META: Record<string, ChefContactMeta> = {
   },
   'jessica-prealpato': {
     phone: '+33 1 44 95 16 16',
-    website: 'https://www.hotel-sanregis.fr',
+    website: 'https://www.hotel-sanregis.fr/fr/page/restaurant-champs-elysees.3029.html',
   },
   'virgilio-martinez': {
     phone: '+51 1 242 8515',
