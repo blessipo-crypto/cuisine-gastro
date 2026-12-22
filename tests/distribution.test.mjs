@@ -44,3 +44,9 @@ test('Publier attend le run du tag et la Release, depuis la racine', () => {
   assert.match(publier, /gh release view \$Tag/);
   assert.doesNotMatch(publier, /gh run watch --repo/);
 });
+
+test('workflow documenté : chmod +x gradlew avant Gradle (exit 126)', () => {
+  const doc = readFileSync(new URL('../docs/distribution.md', import.meta.url), 'utf8');
+  assert.match(doc, /chmod \+x \.\/gradlew/);
+  assert.ok(doc.indexOf('chmod +x ./gradlew') < doc.indexOf('./gradlew assembleRelease'));
+});
