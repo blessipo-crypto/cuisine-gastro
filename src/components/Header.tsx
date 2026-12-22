@@ -7,6 +7,7 @@ import {
   Sparkles,
   BookOpen,
   Award,
+  Landmark,
   Maximize2,
   Minimize2,
   Moon,
@@ -20,7 +21,8 @@ export type MainSectionTab =
   | 'recettes'
   | 'creations'
   | 'savoir-faire'
-  | 'palmares';
+  | 'palmares'
+  | 'pantheon';
 
 export const MAIN_SECTION_TABS: {
   id: MainSectionTab;
@@ -57,6 +59,12 @@ export const MAIN_SECTION_TABS: {
     label: 'Palmarès',
     shortLabel: 'Palmarès',
     icon: Award,
+  },
+  {
+    id: 'pantheon',
+    label: 'Panthéon',
+    shortLabel: 'Panthéon',
+    icon: Landmark,
   },
 ];
 

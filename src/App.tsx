@@ -11,6 +11,7 @@ import { BestRecipesByCategorySection } from './components/BestRecipesByCategory
 import { FeaturedDishesGallery } from './components/FeaturedDishesGallery';
 import { TechniquesGlossarySection } from './components/TechniquesGlossarySection';
 import { CulinaryJourneySection } from './components/CulinaryJourneySection';
+import { PantheonSection } from './components/PantheonSection';
 import { ChefMonographModal, MonographTab } from './components/ChefMonographModal';
 import { SavedCarnetDrawer } from './components/SavedCarnetDrawer';
 import { ShoppingListDrawer, ShoppingListItem } from './components/ShoppingListDrawer';
@@ -628,7 +629,7 @@ export default function App() {
           <p className="text-base text-[#5C5B57] max-w-md leading-[1.5]">
             Glissez horizontalement l’écran ou sélectionnez un onglet pour parcourir les rubriques.
           </p>
-          <p className="text-xs text-[#5C5B57]">Version 1.4.1</p>
+          <p className="text-xs text-[#5C5B57]">Version 1.5.0</p>
           <blockquote className="pt-3 max-w-md">
             <p className="font-serif italic text-base leading-[1.55] text-[#141413]">
               « le plat il est plus qu’à moi parce qu’il a été conçu par mon cerveau, il vient de
@@ -1059,6 +1060,19 @@ export default function App() {
             chefs={ALL_CHEFS_DATA}
             onSelectChef={(chef) => handleOpenChef(chef, 'bio')}
           />
+          {renderPanelFooter()}
+        </div>
+
+        {/* PANEL 6: PANTHÉON — HOMMAGE AUX GRANDS DISPARUS */}
+        <div
+          ref={(el) => {
+            panelRefs.current[5] = el;
+          }}
+          role="tabpanel"
+          aria-label="Panthéon, hommage aux grands chefs disparus"
+          className="swipe-tab-panel h-full pb-safe-bottom-nav"
+        >
+          <PantheonSection />
           {renderPanelFooter()}
         </div>
       </main>
