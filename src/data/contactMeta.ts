@@ -1,7 +1,7 @@
 import { ContactStatus } from '../types/chef';
 
 /**
- * Coordonnées cliquables (1.5.3), contacts cœur revérifiés (1.5.4), lots France 1.6.0, monde 1.6.1, France régions 1.7.0 et monde découverte 1.7.1 : statut de contact, liens Michelin sortants
+ * Coordonnées cliquables (1.5.3), contacts cœur revérifiés (1.5.4), lots France 1.6.0, monde 1.6.1, France régions 1.7.0, monde découverte 1.7.1 et monde hors Michelin 1.8.0 : statut de contact, liens Michelin sortants
  * et absences dites franchement, par fiche. Les URL Michelin sont des liens
  * vers les fiches officielles du Guide (contrôlées le 22/12/2026, 101/101
  * résolues) : aucune donnée du Guide n'est publiée ici.
@@ -138,4 +138,8 @@ export const CONTACT_META: Record<string, ChefContactInfo> = {
   'garima-arora-gaa-bangkok': { contactStatus: 'actif', michelinUrls: [], contactVerifiedAt: '2026-12-22', contactAbsence: { michelin: 'Lien Michelin non récupéré à la vérification du 22/12/2026 — fiche du Guide à relier, absence dite franchement.' } },
   'jeremy-chan-ikoyi-londres': { contactStatus: 'actif', michelinUrls: [], contactVerifiedAt: '2026-12-22', contactAbsence: { michelin: 'Lien Michelin non récupéré à la vérification du 22/12/2026 — fiche du Guide à relier, absence dite franchement.' } },
   'sam-tran-gia-hanoi': { contactStatus: 'actif', michelinUrls: [], contactVerifiedAt: '2026-12-22', contactAbsence: { michelin: 'Lien Michelin non récupéré à la vérification du 22/12/2026 — fiche du Guide à relier, absence dite franchement.' } },
+  'pia-leon-kjolle-lima': { contactStatus: 'actif', michelinUrls: [], contactVerifiedAt: '2026-12-22', contactAbsence: { michelin: 'Pas de fiche Michelin — aucune sélection restaurants Michelin au Pérou au 22/12/2026 (14 hôtels Clefs Michelin oct. 2025, programme hôtelier distinct).' } },
+  'rodolfo-guzman-borago-santiago': { contactStatus: 'actif', michelinUrls: [], contactVerifiedAt: '2026-12-22', contactAbsence: { michelin: 'Pas de fiche Michelin — aucune sélection restaurants Michelin au Chili au 22/12/2026 (17 hôtels Clefs Michelin oct. 2025, programme hôtelier distinct).' } },
+  'ben-shewry-attica-melbourne': { contactStatus: 'actif', michelinUrls: [], contactVerifiedAt: '2026-12-22', contactAbsence: { michelin: 'Pas de fiche Michelin — hors périmètre : sélection australienne limitée à South Australia au 22/12/2026, Melbourne/Victoria non évaluée.' } },
+  'kobus-van-der-merwe-wolfgat-paternoster': { contactStatus: 'actif', michelinUrls: [], contactVerifiedAt: '2026-12-22', contactAbsence: { phone: 'Aucun téléphone publié — absence dite, contact par diewolfgat@gmail.com (vérifié le 22/12/2026).', michelin: 'Pas de fiche Michelin — aucune sélection restaurants Michelin en Afrique du Sud au 22/12/2026 (32 hôtels Clefs Michelin 2026, programme hôtelier distinct).' } },
 };

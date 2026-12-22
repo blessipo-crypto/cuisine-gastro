@@ -75,7 +75,7 @@ export const FeaturedDishesGallery: React.FC<FeaturedDishesGalleryProps> = ({
                     <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/80 via-[#141413]/15 to-transparent" />
                     <div className="absolute top-3.5 left-3.5 px-3 py-1 bg-[#FAF9F6]/95 border border-[#E5E2DC]">
                       <MichelinStars
-                        stars={chef.stars} zeroLabel={chef.distinctionLabel}
+                        stars={chef.stars} zeroLabel={chef.guideBadge ?? chef.distinctionLabel}
                         greenStar={chef.greenStar}
                         size="xs"
                         variant="carmine"

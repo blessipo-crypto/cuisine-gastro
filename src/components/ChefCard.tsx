@@ -52,11 +52,11 @@ export const ChefCard: React.FC<ChefCardProps> = ({
             <MichelinStars
               stars={chef.stars}
               greenStar={chef.greenStar}
-              zeroLabel={chef.distinctionLabel}
+              zeroLabel={chef.guideBadge ?? chef.distinctionLabel}
               size="xs"
               variant="carmine"
             />
-            {!chef.houseStatus && (
+            {!chef.houseStatus && !chef.guideStatus && (
               <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5C5B57] tabular-nums">
                 {chef.starYear}
               </span>
@@ -117,8 +117,8 @@ export const ChefCard: React.FC<ChefCardProps> = ({
           <div className="relative bg-[#FAF9F6] border-b border-[#E5E2DC] px-6 sm:px-7 py-6 cursor-pointer" onClick={() => onSelectChef(chef, 'bio')}>
             <div className="flex items-start justify-between gap-3">
               <div className="px-3 py-1.5 bg-white border border-[#E5E2DC] flex items-center gap-2">
-                <MichelinStars stars={chef.stars} greenStar={chef.greenStar} zeroLabel={chef.distinctionLabel} size="xs" variant="carmine" />
-                {!chef.houseStatus && (<span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5C5B57] tabular-nums">{chef.starYear}</span>)}
+                <MichelinStars stars={chef.stars} greenStar={chef.greenStar} zeroLabel={chef.guideBadge ?? chef.distinctionLabel} size="xs" variant="carmine" />
+                {!chef.houseStatus && !chef.guideStatus && (<span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5C5B57] tabular-nums">{chef.starYear}</span>)}
               </div>
               <button
                 type="button"
@@ -158,6 +158,11 @@ export const ChefCard: React.FC<ChefCardProps> = ({
           {chef.houseStatus && (
             <p className="mt-2 inline-flex px-2.5 py-1 border border-[#B89758] text-[#9E1B24] text-[10px] uppercase tracking-[0.14em] font-medium">
               {chef.houseStatus}
+            </p>
+          )}
+          {chef.guideBadge && (
+            <p className="mt-2 inline-flex px-2.5 py-1 border border-[#B89758] text-[#9E1B24] text-[10px] uppercase tracking-[0.14em] font-medium">
+              {chef.guideBadge}
             </p>
           )}
 

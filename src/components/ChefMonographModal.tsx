@@ -126,7 +126,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
           <div className="px-5 sm:px-10 py-6 sm:py-8 bg-white border-b border-[#E5E2DC] flex items-start justify-between gap-4">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] uppercase tracking-[0.16em] text-[#5C5B57]">
-                <MichelinStars stars={chef.stars} greenStar={chef.greenStar} greenStarYear={chef.greenStarYear} zeroLabel={chef.distinctionLabel} size="sm" variant="carmine" showLabel />
+                <MichelinStars stars={chef.stars} greenStar={chef.greenStar} greenStarYear={chef.greenStarYear} zeroLabel={chef.guideBadge ?? chef.distinctionLabel} size="sm" variant="carmine" showLabel />
                 {!chef.houseStatus && (
                   <span className="font-mono tabular-nums text-[#B89758]">Étoiles depuis {chef.starYear}</span>
                 )}
@@ -271,7 +271,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
               <MichelinStars
                 stars={chef.stars}
                 greenStar={chef.greenStar}
-                zeroLabel={chef.distinctionLabel}
+                zeroLabel={chef.guideBadge ?? chef.distinctionLabel}
                 size="sm"
                 variant="carmine"
                 showLabel
@@ -280,7 +280,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                 |
               </span>
               <span className="font-mono tabular-nums text-[#B89758]">
-                {chef.houseStatus ? 'Parcours daté' : `Consécration ${chef.starYear}`}
+                {chef.guideStatus ? 'Hors Michelin — distinctions datées' : chef.houseStatus ? 'Parcours daté' : `Consécration ${chef.starYear}`}
               </span>
               <span className="text-[#E5E2DC]" aria-hidden="true">
                 |
@@ -518,6 +518,24 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                     ))}
                   </div>
                 </section>
+
+                {chef.guideStatus && (
+                  <section aria-label="Hors Michelin, distinctions datées" className="border border-[#B89758] bg-white p-6">
+                    <p className="text-[11px] uppercase tracking-[0.22em] font-medium text-[#9E1B24]">{chef.guideBadge}</p>
+                    <p className="mt-2 text-sm text-[#5C5B57] leading-[1.55]">Aucune étoile Michelin, aucune fiche du Guide : les distinctions ci-dessous sont datées et ne sont jamais converties en étoiles.</p>
+                    {chef.distinctions && chef.distinctions.length > 0 && (
+                      <ul className="mt-4 space-y-2 text-base text-[#141413]">
+                        {chef.distinctions.map((d) => (
+                          <li key={d.label + d.year} className="flex flex-wrap gap-x-2">
+                            <span className="font-mono tabular-nums text-[#B89758]">{d.year}</span>
+                            <span>{d.label}</span>
+                            <span className="text-[#5C5B57]">· {d.source}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                )}
 
                 {chef.sources && chef.sources.length > 0 && (
                   <section aria-label="Sources et vérification" className="border border-[#E5E2DC] bg-white p-6">
