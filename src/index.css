@@ -54,8 +54,7 @@ html.dark {
     line-height: 1.5;
     width: 100%;
     max-width: 100%;
-    overflow-x: clip;
-    overscroll-behavior-x: none;
+    overflow-x: hidden;
     -webkit-text-size-adjust: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -71,21 +70,22 @@ html.dark {
     width: 100%;
     max-width: 100%;
     min-height: 100dvh;
-    overflow-x: clip;
-    overscroll-behavior-x: none;
+    overflow-x: hidden;
     padding-left: var(--safe-area-left);
     padding-right: var(--safe-area-right);
     touch-action: manipulation;
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 
-  /* Verrou horizontal (1.9.6) : la page ne doit jamais paner de gauche a droite
-     dans la WebView ; seuls les carrousels internes defilent. */
+  /* Page figee horizontalement (1.9.7) : le cadre racine de l'app
+     (h-[100dvh] overflow-hidden) empeche tout pan parasite. On ne met
+     surtout pas overflow-x: clip / overscroll-behavior-x: none sur les
+     ancetres : dans la WebView Android, ce verrou (1.9.6) neutralisait
+     aussi le geste horizontal interne (sliding entre sections). */
   #root {
     width: 100%;
     max-width: 100%;
-    overflow-x: clip;
-    overscroll-behavior-x: none;
+    height: 100dvh;
   }
 
   /* Eliminate 300ms click delay and tap flash on all interactive controls */
@@ -244,23 +244,27 @@ html.dark svg g[stroke="#E5E2DC"] {
   display: none;
 }
 
-/* Native Android CSS Scroll-Snap Horizontal Tab View Container */
+/* Sliding entre sections controle en JS (1.9.7), plus de scroll-snap natif :
+   le conteneur ne defile pas, la piste se translate. touch-action: pan-y
+   laisse le scroll vertical natif aux panneaux et livre le geste horizontal
+   aux handlers tactiles de l'app (fiable dans la WebView Android). */
 .swipe-tabs-container {
-  display: flex;
+  position: relative;
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-x pan-y;
+  min-height: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
 }
 
-.swipe-tabs-container::-webkit-scrollbar {
-  display: none;
+.swipe-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  will-change: transform;
 }
 
 /* Individual Tab View Panel with independent vertical scroll */
@@ -269,12 +273,13 @@ html.dark svg g[stroke="#E5E2DC"] {
   width: 100%;
   min-width: 100%;
   max-width: 100%;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
+  height: 100%;
+  min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior-y: contain;
-  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
 }
 
 /* Sliding Gold/Carmine Tab Indicator */

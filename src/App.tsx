@@ -114,11 +114,19 @@ export default function App() {
     }
   });
 
-  // Refs for the 5-panel horizontal CSS Scroll-Snap swipe container and individual vertical panels
-  const mainSwipeRef = useRef<HTMLDivElement>(null);
+  // Sliding horizontal controle (1.9.7) : piste translatee en JS, panneaux
+  // verticaux natifs. Remplace le scroll-snap natif neutralise dans la
+  // WebView par le verrou horizontal 1.9.6 (sliding + onglets morts).
   const panelRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const isProgrammaticSwipeRef = useRef(false);
-  const swipeTimeoutRef = useRef<number | null>(null);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const touchRef = useRef<{
+    startX: number;
+    startY: number;
+    axis: 'h' | 'v' | null;
+    ignore: boolean;
+  } | null>(null);
+  const suppressClickUntilRef = useRef(0);
 
   const [savedChefIds, setSavedChefIds] = useState<string[]>(() => {
     try {
@@ -206,24 +214,6 @@ export default function App() {
     sortBy,
     viewMode,
   ]);
-
-  // Keep horizontal scroll position aligned if window resizes
-  useEffect(() => {
-    const handleResize = () => {
-      const container = mainSwipeRef.current;
-      if (!container) return;
-      const idx = Math.max(
-        0,
-        MAIN_SECTION_TABS.findIndex((t) => t.id === activeSection)
-      );
-      container.scrollTo({
-        left: idx * container.clientWidth,
-        behavior: 'auto',
-      });
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, [activeSection]);
 
   // Synchronize isFullscreen with native Fullscreen API events (e.g., Escape key or Android back gesture)
   useEffect(() => {
@@ -546,43 +536,91 @@ export default function App() {
     setActiveChef(chef);
   };
 
-  // Smooth horizontal scrollTo when clicking any main section tab
+  const activeSectionIndex = Math.max(
+    0,
+    MAIN_SECTION_TABS.findIndex((t) => t.id === activeSection)
+  );
+
+  // Navigation par onglet : la piste se translate, aucun scroll natif requis.
   const handleSelectSection = (section: MainSectionTab) => {
     setActiveSection(section);
+    setDragOffset(0);
+    setIsDragging(false);
     const idx = Math.max(
       0,
       MAIN_SECTION_TABS.findIndex((t) => t.id === section)
     );
-    const container = mainSwipeRef.current;
-    if (container) {
-      isProgrammaticSwipeRef.current = true;
-      container.scrollTo({
-        left: idx * container.clientWidth,
-        behavior: 'smooth',
-      });
-      if (swipeTimeoutRef.current) {
-        window.clearTimeout(swipeTimeoutRef.current);
-      }
-      swipeTimeoutRef.current = window.setTimeout(() => {
-        isProgrammaticSwipeRef.current = false;
-      }, 450);
-    }
     const targetPanel = panelRefs.current[idx];
     if (targetPanel) {
       targetPanel.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
-  // Detect active tab automatically when the user swipes horizontally between the 5 main views
-  const handleMainSwipeScroll = () => {
-    if (isProgrammaticSwipeRef.current) return;
-    const container = mainSwipeRef.current;
-    if (!container || container.clientWidth === 0) return;
-    const nextIdx = Math.round(container.scrollLeft / container.clientWidth);
-    const clampedIdx = Math.max(0, Math.min(MAIN_SECTION_TABS.length - 1, nextIdx));
-    const nextTab = MAIN_SECTION_TABS[clampedIdx];
-    if (nextTab && nextTab.id !== activeSection) {
-      setActiveSection(nextTab.id);
+  // Sliding tactile : touch-action pan-y laisse le vertical au panneau et
+  // livre l'horizontal ici. Axe verrouille apres 8 px, seuil 56 px,
+  // resistance aux extremites, carrousels internes et champs ignores.
+  const handleSwipeTouchStart = (e: React.TouchEvent) => {
+    const target = e.target as HTMLElement;
+    const ignore = Boolean(
+      target.closest('.nested-carousel, input, select, textarea, [data-no-swipe]')
+    );
+    const touch = e.touches[0];
+    touchRef.current = {
+      startX: touch.clientX,
+      startY: touch.clientY,
+      axis: null,
+      ignore,
+    };
+  };
+
+  const handleSwipeTouchMove = (e: React.TouchEvent) => {
+    const state = touchRef.current;
+    if (!state || state.ignore) return;
+    const touch = e.touches[0];
+    const dx = touch.clientX - state.startX;
+    const dy = touch.clientY - state.startY;
+    if (!state.axis) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      state.axis = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'h' : 'v';
+      if (state.axis === 'h') setIsDragging(true);
+    }
+    if (state.axis !== 'h') return;
+    const atFirst = activeSectionIndex === 0 && dx > 0;
+    const atLast =
+      activeSectionIndex === MAIN_SECTION_TABS.length - 1 && dx < 0;
+    setDragOffset(atFirst || atLast ? dx * 0.35 : dx);
+  };
+
+  const handleSwipeTouchEnd = (e: React.TouchEvent) => {
+    const state = touchRef.current;
+    touchRef.current = null;
+    if (!state || state.ignore || state.axis !== 'h') {
+      setDragOffset(0);
+      setIsDragging(false);
+      return;
+    }
+    const touch = e.changedTouches[0];
+    const dx = touch.clientX - state.startX;
+    if (Math.abs(dx) > 10) {
+      suppressClickUntilRef.current = Date.now() + 350;
+    }
+    const threshold = 56;
+    let nextIdx = activeSectionIndex;
+    if (dx <= -threshold) nextIdx = activeSectionIndex + 1;
+    if (dx >= threshold) nextIdx = activeSectionIndex - 1;
+    nextIdx = Math.max(0, Math.min(MAIN_SECTION_TABS.length - 1, nextIdx));
+    setDragOffset(0);
+    setIsDragging(false);
+    if (nextIdx !== activeSectionIndex) {
+      handleSelectSection(MAIN_SECTION_TABS[nextIdx].id);
+    }
+  };
+
+  // Apres un vrai swipe, le tap synthetique ne doit pas ouvrir une carte.
+  const handleSwipeClickCapture = (e: React.MouseEvent) => {
+    if (Date.now() < suppressClickUntilRef.current) {
+      e.preventDefault();
+      e.stopPropagation();
     }
   };
 
@@ -636,7 +674,7 @@ export default function App() {
           <p className="text-base text-[#5C5B57] max-w-md leading-[1.5]">
             Glissez horizontalement l’écran ou sélectionnez un onglet pour parcourir les rubriques.
           </p>
-          <p className="text-xs text-[#5C5B57]">Version 1.9.6</p>
+          <p className="text-xs text-[#5C5B57]">Version 1.9.7</p>
           <blockquote className="pt-3 max-w-md">
             <p className="font-serif italic text-base leading-[1.55] text-[#141413]">
               « le plat il est plus qu’à moi parce qu’il a été conçu par mon cerveau, il vient de
@@ -730,13 +768,26 @@ export default function App() {
         }}
       />
 
-      {/* NATIVE ANDROID HORIZONTAL SWIPE VIEW CONTAINER (CSS Scroll-Snap X Mandatory + Independent Y Scroll per Panel) */}
+      {/* SLIDING HORIZONTAL CONTROLE (1.9.7) : piste translatee, panneaux
+          verticaux natifs, page figee sans pan parasite. */}
       <main
-        ref={mainSwipeRef}
-        onScroll={handleMainSwipeScroll}
+        onTouchStart={handleSwipeTouchStart}
+        onTouchMove={handleSwipeTouchMove}
+        onTouchEnd={handleSwipeTouchEnd}
+        onTouchCancel={handleSwipeTouchEnd}
+        onClickCapture={handleSwipeClickCapture}
         aria-label="Vues principales de Des étoiles à l’assiette (glissement horizontal)"
-        className="flex-1 min-w-0 max-w-full swipe-tabs-container"
+        className="flex-1 min-h-0 min-w-0 max-w-full swipe-tabs-container"
       >
+        <div
+          className="swipe-track"
+          style={{
+            transform: `translate3d(calc(${-activeSectionIndex * 100}% + ${dragOffset}px), 0, 0)`,
+            transition: isDragging
+              ? 'none'
+              : 'transform 0.32s cubic-bezier(0.25, 1, 0.5, 1)',
+          }}
+        >
         {/* PANEL 1: CHEFS & MAISONS ÉTOILÉES */}
         <div
           ref={(el) => {
@@ -1084,6 +1135,7 @@ export default function App() {
         >
           <PantheonSection />
           {renderPanelFooter()}
+        </div>
         </div>
       </main>
 

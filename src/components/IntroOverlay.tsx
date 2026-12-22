@@ -44,7 +44,7 @@ export const IntroOverlay: React.FC<IntroOverlayProps> = ({ soundOn, onEnter }) 
 
   return (
     <div
-      className="fixed inset-0 z-[70] bg-black flex items-center justify-center overflow-hidden touch-none"
+      className="fixed inset-0 z-[70] bg-black flex items-center justify-center overflow-hidden touch-manipulation"
       role="dialog"
       aria-modal="true"
       aria-label="Intro Des étoiles à l’assiette — touchez pour passer"
