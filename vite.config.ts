@@ -24,14 +24,20 @@ export default defineConfig(() => {
           short_name: 'Des étoiles',
           description:
             'Encyclopédie gastronomique mondiale des chefs et restaurants étoilés, recettes phares, fiches techniques et galeries interactives.',
-          theme_color: '#1C1917',
-          background_color: '#FBF9F5',
+          theme_color: '#000000',
+          background_color: '#000000',
           display: 'standalone',
           orientation: 'any',
           start_url: '/',
           scope: '/',
           lang: 'fr',
           icons: [
+            {
+              src: '/icon.svg',
+              sizes: 'any',
+              type: 'image/svg+xml',
+              purpose: 'any',
+            },
             {
               src: '/pwa-192x192.png',
               sizes: '192x192',

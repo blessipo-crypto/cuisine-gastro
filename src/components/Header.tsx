@@ -13,7 +13,7 @@ import {
   Sun,
 } from 'lucide-react';
 import { PWAInstallButton } from './PWAInstallButton';
-import { MichelinStarIcon } from './MichelinStars';
+import { BrandMark } from './BrandMark';
 
 export type MainSectionTab =
   | 'repertoire'
@@ -143,10 +143,8 @@ export const Header: React.FC<HeaderProps> = ({
           onClick={() => onSelectSection('repertoire')}
           className="group min-h-[48px] inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#B89758]"
         >
-          <span className="w-7 h-7 rounded-full border border-[#E5E2DC] bg-white flex items-center justify-center transition-transform duration-300 group-hover:border-[#B89758]">
-            <MichelinStarIcon className="w-3.5 h-3.5" variant="carmine" />
-          </span>
-          <span className="font-serif text-lg sm:text-2xl lg:text-[24px] font-medium tracking-tight text-[#141413]">
+          <BrandMark className="w-9 h-9 shrink-0 rounded-[10px] border border-[#B89758]/50" />
+          <span className="font-serif text-base sm:text-2xl lg:text-[24px] font-medium tracking-tight text-[#141413]">
             Des étoiles à l’assiette
           </span>
         </button>
@@ -198,7 +196,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* Zone 3: Dark Mode + Fullscreen Mode + Install App + Courses + Carnet */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {/* Dark Mode / Light Mode Toggle Button */}
           <button
             type="button"
@@ -239,7 +237,7 @@ export const Header: React.FC<HeaderProps> = ({
                 ? 'Quitter le mode plein écran et réafficher la barre de recherche'
                 : 'Mode plein écran : masquer la barre de recherche et maximiser la zone de lecture'
             }
-            className={`min-h-[48px] min-w-[48px] inline-flex items-center justify-center gap-2 px-3 py-2 text-[11px] uppercase tracking-[0.14em] font-medium border rounded-sm transition-all duration-300 ease-out whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`hidden min-[480px]:inline-flex min-h-[48px] min-w-[48px] items-center justify-center gap-2 px-3 py-2 text-[11px] uppercase tracking-[0.14em] font-medium border rounded-sm transition-all duration-300 ease-out whitespace-nowrap shrink-0 cursor-pointer ${
               isFullscreen
                 ? 'bg-[#9E1B24] text-[#FAF9F6] border-[#9E1B24]'
                 : 'bg-white text-[#141413] border-[#E5E2DC] hover:border-[#B89758]'

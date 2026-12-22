@@ -17,10 +17,15 @@ import { ShoppingListDrawer, ShoppingListItem } from './components/ShoppingListD
 import { MobileBottomNav, MobileNavTab } from './components/MobileBottomNav';
 import { OfflineBanner } from './components/OfflineBanner';
 import { MichelinStarIcon } from './components/MichelinStars';
+import { IntroOverlay } from './components/IntroOverlay';
+import { EntryButton } from './components/BrandMark';
 
 const STORAGE_KEY = 'atlas_chefs_etoiles_carnet_v1';
 const SHOPPING_STORAGE_KEY = 'atlas_chefs_etoiles_shopping_v1';
-const THEME_STORAGE_KEY = 'atlas_chefs_etoiles_theme_v1';
+// v2 : le sombre noir et or devient le défaut (Phil, 2026-12-22) ; l'ancien choix v1 est ignoré.
+const THEME_STORAGE_KEY = 'atlas_chefs_etoiles_theme_v2';
+const INTRO_STORAGE_KEY = 'des_etoiles_intro_v1';
+const INTRO_SOUND_STORAGE_KEY = 'des_etoiles_intro_son_v1';
 const ITEMS_PER_PAGE = 9;
 
 const DEFAULT_SHOPPING_ITEMS: ShoppingListItem[] = [
@@ -75,11 +80,35 @@ export default function App() {
   const [isShoppingOpen, setIsShoppingOpen] = useState(false);
   const [mobileNavTab, setMobileNavTab] = useState<MobileNavTab>('home');
   const [isFullscreen, setIsFullscreen] = useState(false);
+  // Sombre noir et or par défaut ; le clair reste une option basculable, choix mémorisé.
   const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
     try {
-      return localStorage.getItem(THEME_STORAGE_KEY) === 'dark';
+      return localStorage.getItem(THEME_STORAGE_KEY) !== 'light';
+    } catch {
+      return true;
+    }
+  });
+  // Intro v3 à chaque ouverture, désactivable dans les réglages (pied de page).
+  const [introEnabled, setIntroEnabled] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(INTRO_STORAGE_KEY) !== 'off';
+    } catch {
+      return true;
+    }
+  });
+  // Clinks discrets : option réglable, désactivée par défaut (Phil explore, pas encore tranché).
+  const [introSound, setIntroSound] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(INTRO_SOUND_STORAGE_KEY) === 'on';
     } catch {
       return false;
+    }
+  });
+  const [showIntro, setShowIntro] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(INTRO_STORAGE_KEY) !== 'off';
+    } catch {
+      return true;
     }
   });
 
@@ -133,7 +162,7 @@ export default function App() {
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', isDarkMode ? '#111110' : '#FAF9F6');
+      metaTheme.setAttribute('content', isDarkMode ? '#000000' : '#FAF9F6');
     }
     try {
       localStorage.setItem(THEME_STORAGE_KEY, isDarkMode ? 'dark' : 'light');
@@ -141,6 +170,22 @@ export default function App() {
       // Ignore storage errors
     }
   }, [isDarkMode]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(INTRO_STORAGE_KEY, introEnabled ? 'on' : 'off');
+    } catch {
+      // Ignore storage errors
+    }
+  }, [introEnabled]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(INTRO_SOUND_STORAGE_KEY, introSound ? 'on' : 'off');
+    } catch {
+      // Ignore storage errors
+    }
+  }, [introSound]);
 
   // Reset pagination whenever filters, search, or sort change
   useEffect(() => {
@@ -583,7 +628,17 @@ export default function App() {
           <p className="text-base text-[#5C5B57] max-w-md leading-[1.5]">
             Glissez horizontalement l’écran ou sélectionnez un onglet pour parcourir les rubriques.
           </p>
-          <p className="text-xs text-[#5C5B57]">Version 1.3.1</p>
+          <p className="text-xs text-[#5C5B57]">Version 1.4.0</p>
+          <blockquote className="pt-3 max-w-md">
+            <p className="font-serif italic text-base leading-[1.55] text-[#141413]">
+              « le plat il est plus qu’à moi parce qu’il a été conçu par mon cerveau, il vient de
+              ma tête, de mes goûts, de mon rythme, de mon savoir-faire, donc c’est plus que à
+              moi »
+            </p>
+            <cite className="not-italic text-xs uppercase tracking-[0.16em] text-[#B89758]">
+              — Phil
+            </cite>
+          </blockquote>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-xs uppercase tracking-[0.15em] text-[#5C5B57]">
@@ -603,11 +658,49 @@ export default function App() {
           ))}
         </div>
       </div>
+
+      {/* Réglages : intro, son, thème */}
+      <div className="max-w-[1340px] mx-auto px-4 sm:px-8 lg:px-12 mt-8 pt-6 border-t border-[#E5E2DC] flex flex-wrap items-center gap-x-8 gap-y-3">
+        <p className="text-[10px] uppercase tracking-[0.24em] text-[#B89758] font-medium w-full sm:w-auto">
+          Réglages
+        </p>
+        <label className="inline-flex items-center gap-2.5 min-h-[48px] text-sm text-[#141413] cursor-pointer">
+          <input
+            type="checkbox"
+            checked={introEnabled}
+            onChange={(e) => setIntroEnabled(e.target.checked)}
+            className="w-4 h-4 accent-[#B89758]"
+          />
+          Intro à l’ouverture
+        </label>
+        <label className="inline-flex items-center gap-2.5 min-h-[48px] text-sm text-[#141413] cursor-pointer">
+          <input
+            type="checkbox"
+            checked={introSound}
+            onChange={(e) => setIntroSound(e.target.checked)}
+            className="w-4 h-4 accent-[#B89758]"
+          />
+          Petit son de l’intro (clinks discrets)
+        </label>
+        <label className="inline-flex items-center gap-2.5 min-h-[48px] text-sm text-[#141413] cursor-pointer">
+          <input
+            type="checkbox"
+            checked={isDarkMode}
+            onChange={(e) => setIsDarkMode(e.target.checked)}
+            className="w-4 h-4 accent-[#B89758]"
+          />
+          Mode sombre noir et or
+        </label>
+        <EntryButton label="Revoir l’intro" onClick={() => setShowIntro(true)} />
+      </div>
     </footer>
   );
 
   return (
     <div className="h-[100dvh] flex flex-col bg-[#FAF9F6] text-[#141413] overflow-hidden">
+      {showIntro && (
+        <IntroOverlay soundOn={introSound} onEnter={() => setShowIntro(false)} />
+      )}
       <Header
         activeSection={activeSection}
         onSelectSection={handleSelectSection}

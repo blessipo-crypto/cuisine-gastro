@@ -12,7 +12,11 @@ On y cherche par thème, par cuisine, par chef. Chaque fiche va à l'essentiel :
 - **Savoir-Faire** — les techniques, expliquées sans détour
 - **Palmarès** — étoiles et distinctions
 
-Plus un carnet personnel et une liste de courses, gardés sur l'appareil (localStorage), un mode sombre, et une PWA installable. Version Android via Capacitor (`com.atlas.chefsetoiles`).
+Plus un carnet personnel et une liste de courses, gardés sur l'appareil (localStorage), et une PWA installable.
+
+**Identité (1.4.0)** : mode sombre noir et or par défaut (le clair reste une option, choix mémorisé), icône et bouton d'entrée Direction B « le ciel étoilé », intro de 7,2 secondes à chaque ouverture — skippable d'un tap, désactivable dans les réglages du pied de page, petit son de clinks discrets en option désactivée par défaut. Version Android via Capacitor (`com.atlas.chefsetoiles`).
+
+> « le plat il est plus qu'à moi parce qu'il a été conçu par mon cerveau, il vient de ma tête, de mes goûts, de mon rythme, de mon savoir-faire, donc c'est plus que à moi » — **Phil**
 
 ## Honnêteté des données
 

@@ -1,0 +1,77 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { INTRO_VIDEO_DATA_URI } from '../data/introVideo';
+import { EntryButton } from './BrandMark';
+
+interface IntroOverlayProps {
+  /** Clinks discrets au contact (verre/assiette/visage). Désactivés par défaut. */
+  soundOn: boolean;
+  onEnter: () => void;
+}
+
+/**
+ * Intro v3 approuvée par Phil (« Keep it like that ») : 7,2 s, étoile continue,
+ * éclat au contact. À chaque ouverture, désactivable dans les réglages (pied de page),
+ * skippable d'un tap. Verticale centrée sur fond noir sur PC, sans étirement.
+ */
+export const IntroOverlay: React.FC<IntroOverlayProps> = ({ soundOn, onEnter }) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [finished, setFinished] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !soundOn;
+    const play = video.play();
+    if (play) {
+      play.catch(() => {
+        // Autoplay sonore refusé par le navigateur : on rejoue en muet plutôt que bloquer.
+        video.muted = true;
+        video.play().catch(() => setFinished(true));
+      });
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') onEnter();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [soundOn, onEnter]);
+
+  return (
+    <div
+      className="fixed inset-0 z-[70] bg-black flex items-center justify-center"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Intro Des étoiles à l’assiette — touchez pour passer"
+      onClick={onEnter}
+    >
+      {/* Cadre 9/16 centré sur fond noir : verticale téléphone, jamais étirée sur PC */}
+      <div
+        className="relative aspect-[9/16] max-h-full"
+        style={{ width: 'min(100vw, calc(100dvh * 9 / 16))' }}
+      >
+        <video
+          ref={videoRef}
+          src={INTRO_VIDEO_DATA_URI}
+          className="absolute inset-0 h-full w-full object-contain pointer-events-none"
+          playsInline
+          preload="auto"
+          onEnded={() => setFinished(true)}
+          aria-hidden="true"
+        />
+        {!finished && (
+          <span className="absolute bottom-6 right-6 text-[11px] uppercase tracking-[0.2em] text-[#E8D9AE]/70 pointer-events-none">
+            Passer
+          </span>
+        )}
+        {finished && (
+          <div
+            className="absolute inset-x-0 top-[72.2%] z-10 flex justify-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <EntryButton onClick={onEnter} label="ENTRER" className="bg-black min-h-[64px] px-14" />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};

@@ -100,7 +100,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
         title="Obtenir le fichier exécutable pour PC et Android (HTML autonome, ZIP, APK)"
       >
         <Download className="w-4 h-4 text-[#FAF9F6]" strokeWidth={1.5} aria-hidden="true" />
-        <span>Télécharger / APK</span>
+        <span className="hidden sm:inline">Télécharger / APK</span>
       </button>
 
       {showModal && (
