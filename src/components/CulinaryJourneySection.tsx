@@ -49,7 +49,7 @@ export const CulinaryJourneySection: React.FC<CulinaryJourneySectionProps> = ({
                   {chef.starYear}
                 </span>
                 <MichelinStars
-                  stars={chef.stars}
+                  stars={chef.stars} zeroLabel={chef.distinctionLabel}
                   greenStar={chef.greenStar}
                   size="xs"
                   variant="carmine"

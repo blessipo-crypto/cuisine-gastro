@@ -52,6 +52,7 @@ export const ChefCard: React.FC<ChefCardProps> = ({
             <MichelinStars
               stars={chef.stars}
               greenStar={chef.greenStar}
+              zeroLabel={chef.distinctionLabel}
               size="xs"
               variant="carmine"
             />
@@ -116,7 +117,7 @@ export const ChefCard: React.FC<ChefCardProps> = ({
           <div className="relative bg-[#FAF9F6] border-b border-[#E5E2DC] px-6 sm:px-7 py-6 cursor-pointer" onClick={() => onSelectChef(chef, 'bio')}>
             <div className="flex items-start justify-between gap-3">
               <div className="px-3 py-1.5 bg-white border border-[#E5E2DC] flex items-center gap-2">
-                <MichelinStars stars={chef.stars} greenStar={chef.greenStar} size="xs" variant="carmine" />
+                <MichelinStars stars={chef.stars} greenStar={chef.greenStar} zeroLabel={chef.distinctionLabel} size="xs" variant="carmine" />
                 {!chef.houseStatus && (<span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5C5B57] tabular-nums">{chef.starYear}</span>)}
               </div>
               <button
@@ -132,7 +133,7 @@ export const ChefCard: React.FC<ChefCardProps> = ({
               À compléter
             </p>
             <p className="mt-3 text-sm text-[#5C5B57] leading-relaxed">
-              Fiche courte : le chef, la maison, les étoiles. Plat, recette et photos viendront après vérification.
+              Fiche courte : le chef, la maison, la distinction actuelle. Plat, recette et photos viendront après vérification.
             </p>
           </div>
         )}

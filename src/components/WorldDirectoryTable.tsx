@@ -34,12 +34,14 @@ export const WorldDirectoryTable: React.FC<WorldDirectoryTableProps> = ({
                   <MichelinStars
                     stars={chef.stars}
                     greenStar={chef.greenStar}
+                    zeroLabel={chef.distinctionLabel}
                     size="xs"
                     variant="carmine"
                   />
                   <p className="font-mono text-[11px] text-[#5C5B57] mt-1 tabular-nums">
-                    Depuis {chef.starYear} · {chef.city} ({chef.departmentCode}) · {chef.country}
+                    {chef.houseStatus ? chef.distinctionLabel ?? 'Statut daté' : `Depuis ${chef.starYear}`} · {chef.city} ({chef.departmentCode}) · {chef.country}
                   </p>
+                  {chef.houseStatus && (<p className="mt-1.5 inline-flex px-2.5 py-1 border border-[#B89758] text-[#9E1B24] text-[10px] uppercase tracking-[0.14em] font-medium">{chef.houseStatus}</p>)}
                 </div>
 
                 <button
@@ -138,7 +140,7 @@ export const WorldDirectoryTable: React.FC<WorldDirectoryTableProps> = ({
                 Distinction
               </th>
               <th scope="col" className="py-4 px-5 font-medium">
-                Chef & Maison Étoilée
+                Chef & Maison
               </th>
               <th scope="col" className="py-4 px-5 font-medium">
                 Localisation
@@ -172,11 +174,12 @@ export const WorldDirectoryTable: React.FC<WorldDirectoryTableProps> = ({
                     <MichelinStars
                       stars={chef.stars}
                       greenStar={chef.greenStar}
+                      zeroLabel={chef.distinctionLabel}
                       size="xs"
                       variant="carmine"
                     />
                     <div className="font-mono text-[11px] text-[#5C5B57] mt-1">
-                      Depuis {chef.starYear}
+                      {chef.houseStatus ? chef.distinctionLabel ?? 'Statut daté' : `Depuis ${chef.starYear}`}
                     </div>
                   </td>
 

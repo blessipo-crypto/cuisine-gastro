@@ -1,4 +1,5 @@
-export type StarCount = 1 | 2 | 3;
+/** Distinction actuelle : 0 = sans étoile aujourd’hui (Bib, Selected, fermé, historique daté). */
+export type StarCount = 0 | 1 | 2 | 3;
 
 export type ContinentZone = 'France' | 'Europe' | 'Asie' | 'Amériques';
 
@@ -134,6 +135,8 @@ export interface Chef {
   signatureRecipe?: SignatureRecipe;
   /** Statut daté de la maison quand elle a fermé ou changé de chef. */
   houseStatus?: string;
+  /** Badge court de distinction actuelle (ex. « Bib Gourmand », « Selected », « Fermé en 2026 »). */
+  distinctionLabel?: string;
   /** Sources vérifiées de la fiche (lot 1 tranche 3 et suivants). */
   sources?: SourceRef[];
   verifiedAt?: string;

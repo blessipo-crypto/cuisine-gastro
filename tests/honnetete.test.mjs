@@ -206,3 +206,53 @@ test('corrections 1.5.1 : De Librije digne, Sühring et Gaggan scindés', () => 
   assert.match(world, /Trois étoiles depuis le guide Thaïlande 2026/);
   assert.match(world, /Une étoile depuis le guide Thaïlande 2026/);
 });
+
+test('corrections 1.5.2 : 14 fiches, distinctions actuelles franches, sources datées', () => {
+  const all = chefs + world;
+  // distinctions actuelles corrigées
+  for (const txt of [
+    '2 étoiles — 3 étoiles de 1981 à 2024',
+    '3 étoiles + étoile verte — 3e étoile 2020, perdue 2023, retrouvée le 31 mars 2025',
+    'Bib Gourmand, plus d’étoile — 2 étoiles 2010-2020',
+    '1 étoile — 3 étoiles rendues en 2017, 2 étoiles réattribuées en 2019, rétrogradation à 1 étoile annoncée le 10 mars 2026',
+    '2 étoiles, jamais 3 — 2e étoile en 2014',
+    'Sans étoile actuellement — 3 étoiles de 2021 à 2025',
+    'rouvert le 5 août 2026 sans étoile',
+    'Fermée définitivement — Andrée et Stéphane Rosier, après 17 ans',
+    'Fermé au printemps 2026 (dernier service fin mars 2026) — 3 étoiles de 2009 à 2025',
+    'Fermeture annoncée le 24 août 2026',
+    'définitive ou saisonnière selon les sources',
+    'Selected sans étoile — étoile perdue en 2022, maison ouverte',
+    'liquidation le 16 avril 2025, reprise annoncée en 2026 à re-vérifier',
+    'ex-Château de Coatguelen devenu Château de Boisgelin',
+    'devenu Rivage en 2024, reprise Le Morlec',
+    'Jamais étoilée retrouvée — pas 3 étoiles',
+    'chef Erwan Ledru depuis septembre 2025',
+  ]) {
+    assert.ok(all.includes(txt), `correction manquante : ${txt}`);
+  }
+  // 14 fiches vérifiées le 22/12/2026 (10 courtes + 4 monographies)
+  assert.equal((world.match(/verifiedAt: '2026-12-22'/g) ?? []).length, 10);
+  assert.equal((chefs.match(/verifiedAt: '2026-12-22'/g) ?? []).length, 4);
+  assert.ok((all.match(/checkedAt: '2026-12-22'/g) ?? []).length >= 20);
+  // badges courts
+  for (const badge of ['Bib Gourmand', 'Selected', 'Fermé en 2026', 'Fermée définitivement', 'Jamais étoilée retrouvée']) {
+    assert.ok(all.includes(`distinctionLabel: '${badge}'`), `badge manquant : ${badge}`);
+  }
+  // aucune promotion : compteurs inchangés, fiches courtes toujours sans plat exposé
+  const exposed = world.slice(world.indexOf('export const WORLD_CHEFS_DATA'));
+  for (const banned of ['signatureRecipe', 'gallery', 'signatureDish']) {
+    assert.ok(!exposed.includes(banned));
+  }
+  // présent trompeur retiré
+  for (const stale of [
+    'détient trois étoiles Michelin depuis 1981',
+    'porte Le Chambard à Kaysersberg (Haut-Rhin) aux trois étoiles',
+    'cuisine deux étoiles où la précision nippone',
+    'Triplement étoilé depuis 2009 sans interruption',
+    'conserve son étoile Michelin',
+    'Couronné d’une étoile Michelin en 2024',
+  ]) {
+    assert.ok(!all.includes(stale), `présent périmé encore présent : ${stale}`);
+  }
+});
