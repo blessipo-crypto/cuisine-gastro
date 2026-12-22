@@ -142,7 +142,7 @@ const RAW_CHEFS_DATA: RawChef[] = [
     biography: [
       'Née à Valence au sein d’une lignée légendaire initiée par son grand-père André Pic et poursuivie par son père Jacques Pic, Anne-Sophie Pic ne se destinait initialement pas aux fourneaux. Diplômée de l’Institut Supérieur de Gestion à Paris, elle travaille au Japon et aux États-Unis avant de revenir à Valence en 1992.',
       'Le décès brutal de son père quelques mois après son retour bouleverse sa trajectoire. Autodidacte déterminée, elle reprend les rênes de la cuisine de la Maison Pic en 1997 avec une sensibilité singulière : celle des accords aromatiques complexes, des amertumes maîtrisées et des infusions botaniques.',
-      'En 2007, elle décroche les trois étoiles au Guide Michelin pour Valence, devenant la cheffe la plus étoilée au monde au fil de l’ouverture de ses tables à Lausanne, Paris, Londres et Megève.'
+      'En 2007, elle décroche les trois étoiles au Guide Michelin pour Valence, devenant la cheffe la plus étoilée au monde au fil de l’ouverture de ses tables à Lausanne, Paris, Londres et Megève. Statut daté (vérifié le 22/12/2026) : Dame de Pic Paris fermée en 2026, Lausanne annoncée jusqu’au 31/12/2026.'
     ],
     culinaryJourney: [
       {
@@ -351,7 +351,7 @@ const RAW_CHEFS_DATA: RawChef[] = [
     nationality: 'Française',
     birthYear: 1977,
     restaurant: 'Plénitude (Cheval Blanc Paris) & La Vague d’Or',
-    restaurantAddress: '8 Quai du Louvre, 75001 Paris / Saint-Tropez (83)',
+    restaurantAddress: 'Plénitude : 8 Quai du Louvre, 75001 Paris · La Vague d’Or : Plage de la Bouillabaisse, 83990 Saint-Tropez (saison estivale seulement, +33 4 94 55 91 00)',
     stars: 3,
     starYear: 2013,
     firstStarYear: 2010,
@@ -692,7 +692,7 @@ const RAW_CHEFS_DATA: RawChef[] = [
     nationality: 'Française',
     birthYear: 1956,
     restaurant: 'Restaurant Régis & Jacques Marcon',
-    restaurantAddress: 'Larsiallas, 43290 Saint-Bonnet-le-Froid',
+    restaurantAddress: '18 chemin de Brard, Larsiallas, 43290 Saint-Bonnet-le-Froid',
     stars: 3,
     greenStar: true,
     starYear: 2005,
@@ -712,7 +712,7 @@ const RAW_CHEFS_DATA: RawChef[] = [
     quote: 'La forêt est notre plus grand garde-manger : chaque saison y dépose un parfum que nul atelier ne saurait imiter.',
     biography: [
       'À 1 100 mètres d’altitude, aux confins de l’Auvergne et de l’Ardèche, Régis Marcon reprend dès 1979 la modeste pension de famille de sa mère, transformée pas à pas en l’un des sanctuaires gastronomiques les plus respectés d’Europe.',
-      'Bocuse d’Or en 1995, il place les champignons sauvages (cèpes, morilles, mousserons, girolles) et les produits des hauts plateaux du Velay au rang de joyaux culinaires. Depuis le milieu des années 2000, son fils Jacques Marcon codirige les cuisines avec la même fidélité au terroir.',
+      'Bocuse d’Or en 1995, il place les champignons sauvages (cèpes, morilles, mousserons, girolles) et les produits des hauts plateaux du Velay au rang de joyaux culinaires. Depuis le milieu des années 2000, son fils Jacques Marcon codirige les cuisines avec la même fidélité au terroir ; Paul Marcon a rejoint la direction de la maison (vérifié le 22/12/2026).',
       'Leur maison bioclimatique posée face aux sapins et aux monts d’Ardèche incarne l’excellence durable de la haute gastronomie rurale française.'
     ],
     culinaryJourney: [
@@ -734,7 +734,7 @@ const RAW_CHEFS_DATA: RawChef[] = [
         period: '2005 — Présent',
         house: 'Maison Marcon',
         city: 'Saint-Bonnet-le-Froid',
-        role: 'Duo Père & Fils 3 Étoiles',
+        role: 'Régis, Jacques et Paul Marcon — 3 Étoiles',
         description: 'Inauguration du restaurant panoramique sur les collines de Larsiallas et troisième étoile maintenue.',
       },
     ],
@@ -847,7 +847,7 @@ const RAW_CHEFS_DATA: RawChef[] = [
         period: '2012 — Présent',
         house: 'Flocons de Sel',
         city: 'Megève',
-        role: 'Chef 3 Étoiles Michelin',
+        role: 'Chef 3 Étoiles Michelin — co-direction avec Marcel Skibba',
         description: 'Expression pure des Alpes françaises à travers les poissons de lac, le gibier et les infusions forestières.',
       },
     ],
@@ -918,7 +918,7 @@ const RAW_CHEFS_DATA: RawChef[] = [
     nationality: 'Française',
     birthYear: 1972,
     restaurant: 'La Table des Amis (Le Mas les Eydins)',
-    restaurantAddress: 'Chemin de Bon Secours, 84480 Bonnieux',
+    restaurantAddress: '2420 chemin du Four, 84480 Bonnieux',
     stars: 2,
     starYear: 2024,
     firstStarYear: 2002,
@@ -2063,7 +2063,7 @@ const RAW_CHEFS_DATA: RawChef[] = [
     nationality: 'Britannique',
     birthYear: 1978,
     restaurant: 'Core by Clare Smyth',
-    restaurantAddress: '92 Kensington Park Road, Notting Hill, Londres',
+    restaurantAddress: '92 Kensington Park Road, Notting Hill, Londres W11 2PN',
     stars: 3,
     starYear: 2021,
     firstStarYear: 2018,
@@ -2103,7 +2103,7 @@ const RAW_CHEFS_DATA: RawChef[] = [
         period: '2021 — Présent',
         house: 'Core by Clare Smyth',
         city: 'Londres',
-        role: 'Cheffe 3 Étoiles Michelin',
+        role: 'Co-cheffe 3 Étoiles Michelin avec Juan Mari Arzak',
         description: 'Consécration historique à Notting Hill et ouverture de Oncore à Sydney.',
       },
     ],
@@ -2282,7 +2282,7 @@ const RAW_CHEFS_DATA: RawChef[] = [
     nationality: 'Japonaise',
     birthYear: 1970,
     restaurant: 'Nihonryori RyuGin',
-    restaurantAddress: '1-1-2 Yurakucho, Chiyoda-ku, Tokyo',
+    restaurantAddress: '7F Tokyo Midtown Hibiya, 1-1-2 Yurakucho, Chiyoda-ku, Tokyo',
     stars: 3,
     starYear: 2012,
     firstStarYear: 2008,
@@ -2723,7 +2723,7 @@ const RAW_CHEFS_DATA: RawChef[] = [
     nationality: 'Suisse',
     birthYear: 1977,
     restaurant: 'Schloss Schauenstein',
-    restaurantAddress: 'Schlossgass 77, 7414 Fürstenau',
+    restaurantAddress: 'Obergass 15, 7414 Fürstenau',
     stars: 3,
     greenStar: true,
     starYear: 2011,
@@ -2881,7 +2881,7 @@ const RAW_CHEFS_DATA: RawChef[] = [
         description: 'Exploration des miels bruts, chocolats crus et fleurs séchées. Depuis septembre 2025, le chef des Confidences au San Régis est Erwan Ledru ; aucune étoile Michelin retrouvée pour cette table.',
       },
     ],
-    houseStatus: 'Jamais étoilée retrouvée — pas 3 étoiles : aucune fiche restaurant Michelin étoilée retrouvée pour Les Confidences (les « Selected » trouvés sont les Clés Michelin de l’hôtel). Table ouverte, chef Erwan Ledru depuis septembre 2025.',
+    houseStatus: 'Jamais étoilée retrouvée — pas 3 étoiles : aucune fiche restaurant Michelin étoilée retrouvée pour Les Confidences (les « Selected » trouvés sont les Clés Michelin de l’hôtel). Table ouverte, chef Erwan Ledru depuis septembre 2025 ; Jessica Préalpato signe le Goûter pâtissier (vérifié le 22/12/2026).',
     distinctionLabel: 'Jamais étoilée retrouvée',
     sources: [
       { label: 'Hôtel San Régis — restaurant Les Confidences', url: 'https://www.hotel-sanregis.fr/fr/page/restaurant-champs-elysees.3029.html', kind: 'maison', checkedAt: '2026-12-22' },
@@ -2955,12 +2955,12 @@ const RAW_CHEFS_DATA: RawChef[] = [
     birthYear: 1977,
     restaurant: 'Central (Lima) & Maz (Tokyo)',
     restaurantAddress: 'Av. Pedro de Osma 301, Barranco, Lima',
-    stars: 1,
+    stars: 2,
     starYear: 2023,
     firstStarYear: 2013,
     starHistory: [
       { stars: 1, year: 2013, restaurant: 'Lima (Londres)', note: 'Premier restaurant péruvien étoilé Michelin en Europe' },
-      { stars: 1, year: 2023, restaurant: 'Central (Lima — N°1 Mondial) & Maz (Tokyo)', note: 'Consécration mondiale The World’s 50 Best 2023 et étoiles à Tokyo & Londres' },
+      { stars: 2, year: 2023, restaurant: 'Maz (Tokyo) — Central (Lima) jamais étoilé', note: 'Central, N°1 mondial 2023, n’a jamais été étoilé (pas de guide Michelin au Pérou) ; les 2 étoiles actuelles sont celles de Maz à Tokyo, chef exécutif Santiago Fernández (vérifié le 22/12/2026)' },
     ],
     city: 'Lima',
     departmentCode: 'LIM',
@@ -2973,7 +2973,7 @@ const RAW_CHEFS_DATA: RawChef[] = [
     biography: [
       'Né à Lima, Virgilio Martínez se forme à Ottawa, Londres et Madrid avant de travailler chez Lutèce à New York et auprès de Gastón Acurio chez Astrid y Gastón à Lima et Bogota.',
       'En 2008, il fonde Central à Lima puis s’associe avec sa sœur Malena et son épouse Pía León au sein du centre de recherche interdisciplinaire Mater Iniciativa, parcourant les Andes, la côte pacifique et l’Amazonie pour documenter des centaines de plantes, algues et tubercules méconnus.',
-      'Élu Meilleur Restaurant du Monde en 2023 avec Central et étoilé Michelin à Londres puis à Tokyo (Maz), il a fait découvrir au monde la richesse verticale des terroirs sud-américains.'
+      'Élu Meilleur Restaurant du Monde en 2023 avec Central — jamais étoilé Michelin, il n’existe pas de guide au Pérou — et étoilé à Londres puis à Tokyo, où Maz porte 2 étoiles avec Santiago Fernández comme chef exécutif (vérifié le 22/12/2026), il a fait découvrir au monde la richesse verticale des terroirs sud-américains.'
     ],
     culinaryJourney: [
       {

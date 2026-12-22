@@ -9,6 +9,8 @@ const modal = read('../src/components/ChefMonographModal.tsx');
 const card = read('../src/components/ChefCard.tsx');
 const directory = read('../src/components/WorldDirectoryTable.tsx');
 const world = read('../src/data/worldRestaurants.ts');
+const chefs = read('../src/data/chefs.ts');
+const contactMeta = read('../src/data/chefContactMeta.ts');
 const types = read('../src/types/chef.ts');
 
 const entries = [...meta.matchAll(/^ {2}'([^']+)': \{ contactStatus: '([^']+)', michelinUrls: \[([^\]]*)\](.*)\},$/gm)];
@@ -72,12 +74,47 @@ test('absences franches et coordonnées non revérifiées dites', () => {
   ]) {
     assert.ok(actions.includes(phrase) || meta.includes(phrase), phrase);
   }
-  // 26 fiches aux coordonnées vérifiées/datées, 84 anciennes dites non revérifiées.
-  assert.equal((meta.match(/contactVerifiedAt: '2026-12-22'/g) ?? []).length, 26);
+  // 52 fiches aux coordonnées vérifiées/datées (26 lots/corrections + 26
+  // monographies d'origine revérifiées en 1.5.4), 58 restantes dites non revérifiées.
+  assert.equal((meta.match(/contactVerifiedAt: '2026-12-22'/g) ?? []).length, 52);
 });
 
 test('Bellin aligné : 0 étoile actuelle, badge fermé, compteurs inchangés', () => {
   const bellin = world.slice(world.indexOf("id: 'olivier-bellin-glazicks-plomodiern'"));
   assert.match(bellin.slice(0, 1200), /stars: 0,/);
   assert.match(bellin.slice(0, 1600), /distinctionLabel: 'Fermé en 2026'/);
+});
+
+test('contacts cœur 1.5.4 : 26 monographies d’origine vérifiées, corrections sourcées', () => {
+  const core = entries.slice(0, 26);
+  assert.equal(core.length, 26);
+  for (const e of core) assert.match(e[4], /contactVerifiedAt: '2026-12-22'/, e[1]);
+  // Corrections 22/12/2026 (sites des maisons).
+  for (const frag of [
+    'https://www.leseydins.com', '+33 6 33 63 81 24',
+    '+33 1 79 35 50 11', 'Plage de la Bouillabaisse, 83990 Saint-Tropez', '+33 4 94 55 91 00',
+    'https://www.alexandre-mazzia.com', 'https://www.lesmaisonsmarcon.fr',
+    '18 chemin de Brard, Larsiallas', 'https://www.pierregagnaire-lerestaurant.com',
+    'Londres W11 2PN', 'https://kikunoi.jp/en', '7F Tokyo Midtown Hibiya',
+    'Obergass 15, 7414 Fürstenau', '+33 1 44 95 16 00',
+    '2420 chemin du Four, 84480 Bonnieux',
+  ]) {
+    assert.ok(chefs.includes(frag) || contactMeta.includes(frag), frag);
+  }
+  // Anciennes valeurs fausses parties.
+  for (const gone of ['lemasleseydins.com', 'alexandremazzia.com', 'regismarcon.fr',
+    'kikunoi.jp/english', 'Schlossgass 77', 'Chemin de Bon Secours', '+33 1 40 28 00 00']) {
+    assert.ok(!chefs.includes(gone) && !contactMeta.includes(gone), gone);
+  }
+  // Statuts verrouillés, datés.
+  for (const frag of ['signe le Goûter pâtissier', 'Erwan Ledru',
+    'jamais étoilé', 'Santiago Fernández', 'Dame de Pic Paris fermée en 2026',
+    'Lausanne annoncée jusqu’au 31/12/2026', 'avec Juan Mari Arzak',
+    'co-direction avec Marcel Skibba', 'Paul Marcon a rejoint']) {
+    assert.ok(chefs.includes(frag), frag);
+  }
+  const martinez = chefs.slice(chefs.indexOf("id: 'virgilio-martinez'"));
+  assert.match(martinez.slice(0, 400), /stars: 2,/);
+  const bacquie = chefs.slice(chefs.indexOf("id: 'christophe-bacquie'"));
+  assert.match(bacquie.slice(0, 400), /stars: 2,/);
 });
