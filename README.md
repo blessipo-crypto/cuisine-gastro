@@ -11,6 +11,7 @@ On y cherche par thème, par cuisine, par chef. Chaque fiche va à l'essentiel :
 - **Plats Signatures** — ce qui fait la réputation d'une maison
 - **Savoir-Faire** — les techniques, expliquées sans détour
 - **Palmarès** — étoiles et distinctions
+- **Panthéon** — hommage aux grands disparus, Escoffier au centre (1.5.0)
 
 Plus un carnet personnel et une liste de courses, gardés sur l'appareil (localStorage), et une PWA installable.
 
@@ -31,6 +32,8 @@ Le Michelin reste la source officielle pour les étoiles. Les fiches sont écrit
 **Lot 2 de vérification (1.3.1, côté monde)** : Disfrutar (Barcelone), Maaemo (Oslo), Odette (Singapour) et Le Bernardin (New York) promus depuis « À compléter », mêmes règles que le lot 1 — sources avec liens et date de vérification, plat seulement quand une source le nomme, recette en reconstruction technique dans nos mots, illustrations IA étiquetées jamais copiées, vraies photos sur les sites officiels liés depuis les fiches. Alinea (Chicago) : statut corrigé « deux étoiles depuis la sélection 2025 », sans promotion.
 
 **Lot France de vérification (1.4.1)** : La Villa Madie à Cassis créée (Dimitri Droisneau, trois étoiles confirmées en 2026, fermeture saisonnière datée), Virginie Giboire, Julien Lemarié et Lionel Hénaff promus depuis « À compléter », mêmes règles de sources datées et de corrections franches. Première fiche avec de vraies photos : les cinq photos personnelles de Phil à la Villa Madie, créditées « Photo : Phil », métadonnées EXIF supprimées, galerie chargée à la demande ; le pigeon en vignette n’est pas présenté comme plat signature. Techniques précises par plat, paramètres à l’appui, étiquetées « sourcée » ou « reconstruction ». Piste prochain lot : Nicolas Carro à Carantec, où Phil a aussi mangé.
+
+**Panthéon (1.5.0)** : sixième section, hommage à ceux qui ont fait la cuisine moderne — dossier Auguste Escoffier (brigades, *Guide culinaire*, sauces mères, nuances et attributions discutées dites franchement) et sept fiches sourcées/datées : Antonin Carême, Eugénie Brazier, Fernand Point, Paul Bocuse, Alain Chapel, Bernard Loiseau, Joël Robuchon. Données séparées des chefs actuels : les compteurs 38 · 71 · 109 ne bougent pas. Portraits anciens domaine public crédités quand vérifiés fichier par fichier ; pour les modernes, illustrations IA noir et or étiquetées, sans visage fabriqué. Techniques précises du plat hérité, étiquetées « sourcée » ou « reconstruction ».
 
 La vérification des données (étoiles, restaurants, adresses, cursus, plats) se fait ensuite par lots, avec sources et dates — c'est la tranche 3. Chaque lot vérifié fait passer des fiches de « À compléter » à monographie.
 
