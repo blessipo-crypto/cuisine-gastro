@@ -17,7 +17,7 @@ test('panthéon : 8 fiches, Escoffier au centre, Brazier avancée', () => {
   assert.equal((pantheon.match(/^ {4}id: '/gm) ?? []).length, 8);
 });
 
-test('panthéon hors ALL_CHEFS_DATA : compteurs 38·71·109 intacts', () => {
+test('panthéon hors ALL_CHEFS_DATA : compteurs chefs intacts', () => {
   assert.ok(!allChefs.includes('pantheon'));
   assert.ok(!/from '\.\/allChefs'/.test(pantheon));
 });

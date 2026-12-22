@@ -11,17 +11,18 @@ const card = read('../src/components/ChefCard.tsx');
 const lot1 = read('../src/data/lot1Monographies.ts');
 const lot2 = read('../src/data/lot2Monographies.ts');
 const lotFrance = read('../src/data/lotFranceMonographies.ts');
+const lotMonde = read('../src/data/lotMondeMonographies.ts');
 const villaPhotos = read('../src/data/villaMadiePhotos.ts');
 const modal = read('../src/components/ChefMonographModal.tsx');
 
 const countIds = (src) => (src.match(/^ {4}id: '/gm) ?? []).length;
 
-test('compteurs dynamiques après lot France : 38 monographies, 71 à compléter, 109 chefs', () => {
-  const monographies = countIds(chefs) + countIds(lot1) + countIds(lot2) + countIds(lotFrance);
+test('compteurs dynamiques après lot monde : 42 monographies, 68 à compléter, 110 chefs (scission Sühring/Gaggan)', () => {
+  const monographies = countIds(chefs) + countIds(lot1) + countIds(lot2) + countIds(lotFrance) + countIds(lotMonde);
   const aCompleter = countIds(world);
-  assert.equal(monographies, 38);
-  assert.equal(aCompleter, 71);
-  assert.equal(monographies + aCompleter, 109);
+  assert.equal(monographies, 42);
+  assert.equal(aCompleter, 68);
+  assert.equal(monographies + aCompleter, 110);
 });
 
 test('le statut de fiche est explicite et la recette optionnelle', () => {
@@ -169,4 +170,39 @@ test('techniques précises par plat : présentes, étiquetées sourcée ou recon
   assert.ok((lotFrance.match(/origin: 'sourcée'/g) ?? []).length >= 8);
   assert.ok((lotFrance.match(/origin: 'reconstruction'/g) ?? []).length >= 4);
   assert.ok(modal.includes('Techniques précises du plat'));
+});
+
+test('lot monde 1.5.1 : 4 promotions sourcées, datées, illustration étiquetée', () => {
+  for (const name of ['Bittor Arginzoniz', 'Rasmus Kofoed', 'Mingoo Kang', 'Enrique Olvera']) {
+    assert.ok(lotMonde.includes(name), `${name} doit être dans le lot monde`);
+  }
+  assert.equal((lotMonde.match(/ficheStatus: 'monographie'/g) ?? []).length, 4);
+  assert.equal((lotMonde.match(/verifiedAt: CHECKED/g) ?? []).length, 4);
+  assert.equal((lotMonde.match(/illustrationLabel: 'Illustration'/g) ?? []).length, 4);
+  assert.ok((lotMonde.match(/Illustration IA originale/g) ?? []).length >= 4);
+  const urls = lotMonde.match(/url: 'https:\/\/[^']+'/g) ?? [];
+  assert.ok(urls.length >= 16, 'au moins 4 sources par fiche');
+  assert.ok(!lotMonde.includes("url: ''"));
+  assert.equal((lotMonde.match(/Reconstruction technique/g) ?? []).length, 4);
+  assert.equal((lotMonde.match(/dishTechniques: \[/g) ?? []).length, 4);
+  assert.ok((lotMonde.match(/origin: 'sourcée'/g) ?? []).length >= 8);
+  assert.ok((lotMonde.match(/origin: 'reconstruction'/g) ?? []).length >= 4);
+  for (const id of ['victor-arguinzoniz-etxebarri', 'rasmus-kofoed-geranium', 'mingoo-kang-mingles-seoul', 'enrique-olvera-pujol-mexico']) {
+    assert.ok(!world.includes(id), `${id} ne doit plus être à compléter`);
+    assert.ok(lotMonde.includes(id));
+  }
+  // honnêteté : divergences et absences dites
+  assert.match(lotMonde, /renoncement revendiqué aux plats signatures/);
+  assert.match(lotMonde, /Âges datés, jamais de chiffre sec/);
+  assert.match(lotMonde, /Correspondances divergentes/);
+});
+
+test('corrections 1.5.1 : De Librije digne, Sühring et Gaggan scindés', () => {
+  assert.match(world, /Jonnie Boer mort le 23 avril 2025/);
+  assert.match(world, /Nelson Tanate/);
+  assert.ok(world.includes('freres-suhring-bangkok'));
+  assert.ok(world.includes('gaggan-anand-bangkok'));
+  assert.ok(!world.includes('Gaggan Anand & Suhring'));
+  assert.match(world, /Trois étoiles depuis le guide Thaïlande 2026/);
+  assert.match(world, /Une étoile depuis le guide Thaïlande 2026/);
 });
