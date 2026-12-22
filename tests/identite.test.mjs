@@ -14,9 +14,10 @@ test('mode sombre noir et or par défaut, clair en option mémorisée', () => {
   assert.match(indexHtml, /classList\.add\('dark'\)/);
 });
 
-test('intro à chaque ouverture, désactivable, skippable, son désactivé par défaut', () => {
+test('intro à chaque ouverture, désactivable, skippable, son activé par défaut', () => {
   assert.match(app, /des_etoiles_intro_v1/);
-  assert.match(app, /getItem\(INTRO_SOUND_STORAGE_KEY\) === 'on'/);
+  assert.match(app, /des_etoiles_intro_son_v2/);
+  assert.match(app, /getItem\(INTRO_SOUND_STORAGE_KEY\) !== 'off'/);
   assert.match(app, /Intro à l’ouverture/);
   assert.match(intro, /onClick=\{onEnter\}/);
   assert.match(intro, /object-contain/);
