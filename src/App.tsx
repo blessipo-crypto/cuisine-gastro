@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useRef } from 'react';
+import { useState, useMemo, useEffect, useRef, type TouchEvent as ReactTouchEvent, type MouseEvent as ReactMouseEvent } from 'react';
 import { LayoutGrid, Table2, ChevronLeft, ChevronRight } from 'lucide-react';
 import { ALL_CHEFS_DATA } from './data/allChefs';
 import { Chef, ContinentZone, CuisineCategory, StarCount } from './types/chef';
@@ -559,7 +559,7 @@ export default function App() {
   // Sliding tactile : touch-action pan-y laisse le vertical au panneau et
   // livre l'horizontal ici. Axe verrouille apres 8 px, seuil 56 px,
   // resistance aux extremites, carrousels internes et champs ignores.
-  const handleSwipeTouchStart = (e: React.TouchEvent) => {
+  const handleSwipeTouchStart = (e: ReactTouchEvent) => {
     const target = e.target as HTMLElement;
     const ignore = Boolean(
       target.closest('.nested-carousel, input, select, textarea, [data-no-swipe]')
@@ -573,7 +573,7 @@ export default function App() {
     };
   };
 
-  const handleSwipeTouchMove = (e: React.TouchEvent) => {
+  const handleSwipeTouchMove = (e: ReactTouchEvent) => {
     const state = touchRef.current;
     if (!state || state.ignore) return;
     const touch = e.touches[0];
@@ -591,7 +591,7 @@ export default function App() {
     setDragOffset(atFirst || atLast ? dx * 0.35 : dx);
   };
 
-  const handleSwipeTouchEnd = (e: React.TouchEvent) => {
+  const handleSwipeTouchEnd = (e: ReactTouchEvent) => {
     const state = touchRef.current;
     touchRef.current = null;
     if (!state || state.ignore || state.axis !== 'h') {
@@ -617,7 +617,7 @@ export default function App() {
   };
 
   // Apres un vrai swipe, le tap synthetique ne doit pas ouvrir une carte.
-  const handleSwipeClickCapture = (e: React.MouseEvent) => {
+  const handleSwipeClickCapture = (e: ReactMouseEvent) => {
     if (Date.now() < suppressClickUntilRef.current) {
       e.preventDefault();
       e.stopPropagation();
