@@ -39,7 +39,7 @@ export const TechniquesGlossarySection: React.FC<TechniquesGlossarySectionProps>
   }, [allTechniques, selectedCategory, query]);
 
   const getChefsForTechnique = (techId: string) =>
-    chefs.filter((c) => c.signatureRecipe.techniquesUsed.includes(techId));
+    chefs.filter((c) => c.signatureRecipe?.techniquesUsed.includes(techId));
 
   return (
     <section

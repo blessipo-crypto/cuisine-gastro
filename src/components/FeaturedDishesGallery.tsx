@@ -25,7 +25,7 @@ export const FeaturedDishesGallery: React.FC<FeaturedDishesGalleryProps> = ({
   ];
   const featuredChefs = featuredIds
     .map((id) => chefs.find((c) => c.id === id))
-    .filter((c): c is Chef => Boolean(c));
+    .filter((c): c is Chef => c !== undefined && c.ficheStatus === 'monographie' && c.signatureRecipe !== undefined);
 
   return (
     <section
@@ -44,16 +44,17 @@ export const FeaturedDishesGallery: React.FC<FeaturedDishesGalleryProps> = ({
             </h2>
           </div>
           <p className="text-base text-[#5C5B57] max-w-md leading-[1.55]">
-            Chaque création emblématique dispose d’une galerie interactive multi-angles avec loupe
-            d’inspection et fiche technique proportionnelle.
+            Plats des monographies complètes uniquement. Aucune photo empruntée pour les
+            fiches à compléter.
           </p>
         </div>
 
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {featuredChefs.map((chef, index) => {
-            const cover = chef.signatureRecipe.gallery[0];
-            const totalTime =
-              chef.signatureRecipe.prepTimeMinutes + chef.signatureRecipe.cookTimeMinutes;
+            const recipe = chef.signatureRecipe;
+            if (!recipe) return null;
+            const cover = recipe.gallery[0];
+            const totalTime = recipe.prepTimeMinutes + recipe.cookTimeMinutes;
             return (
               <article
                 key={chef.id}
@@ -67,8 +68,8 @@ export const FeaturedDishesGallery: React.FC<FeaturedDishesGalleryProps> = ({
                   >
                     <ResilientImage
                       src={cover.url}
-                      alt={chef.signatureRecipe.title}
-                      fallbackTitle={chef.signatureRecipe.title}
+                      alt={recipe.title}
+                      fallbackTitle={recipe.title}
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/80 via-[#141413]/15 to-transparent" />
@@ -86,7 +87,7 @@ export const FeaturedDishesGallery: React.FC<FeaturedDishesGalleryProps> = ({
                       </span>
                       <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#E5E2DC]">
                         <Images className="w-3.5 h-3.5 text-[#B89758]" strokeWidth={1.35} aria-hidden="true" />
-                        {chef.signatureRecipe.gallery.length} vues
+                        {recipe.gallery.length} vues
                       </span>
                     </div>
                   </div>
@@ -102,10 +103,10 @@ export const FeaturedDishesGallery: React.FC<FeaturedDishesGalleryProps> = ({
                       </span>
                     </div>
                     <h3 className="mt-2 font-serif text-2xl font-medium text-[#141413] leading-snug">
-                      {chef.signatureRecipe.title}
+                      {recipe.title}
                     </h3>
                     <p className="mt-2.5 text-base text-[#5C5B57] leading-[1.55] line-clamp-2">
-                      {chef.signatureRecipe.story}
+                      {recipe.story}
                     </p>
                   </div>
                 </div>

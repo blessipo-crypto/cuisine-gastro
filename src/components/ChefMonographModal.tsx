@@ -75,7 +75,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
     setActiveTab(initialTab);
     setAddedBatchNotice(false);
     if (chef) {
-      setServings(chef.signatureRecipe.baseServings);
+      setServings(chef.signatureRecipe?.baseServings ?? 4);
       setCheckedIngredients({});
       setCheckedSteps({});
     }
@@ -96,7 +96,60 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
 
   if (!chef) return null;
 
-  const scaleFactor = servings / chef.signatureRecipe.baseServings;
+  const recipe = chef.signatureRecipe;
+
+  // Fiche courte honnête (tranche 2) : aucun onglet, aucune photo, aucun plat.
+  if (chef.ficheStatus === 'a-completer' || !recipe) {
+    return (
+      <div className="fixed inset-0 z-50 bg-[#141413]/70 backdrop-blur-xs flex items-center justify-center overscroll-contain p-0 sm:p-5 lg:p-10" onClick={onClose} role="dialog" aria-modal="true" aria-label={`Fiche à compléter de ${chef.name}`}>
+        <div onClick={(e) => e.stopPropagation()} className="w-full max-w-[860px] max-h-[100dvh] sm:max-h-[92dvh] overflow-y-auto overscroll-contain bg-[#FAF9F6] border border-[#E5E2DC] shadow-2xl">
+          <div className="px-5 sm:px-10 py-6 sm:py-8 bg-white border-b border-[#E5E2DC] flex items-start justify-between gap-4">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] uppercase tracking-[0.16em] text-[#5C5B57]">
+                <MichelinStars stars={chef.stars} greenStar={chef.greenStar} size="sm" variant="carmine" showLabel />
+                <span className="font-mono tabular-nums text-[#B89758]">Étoiles depuis {chef.starYear}</span>
+                <span className="inline-flex px-2.5 py-1 border border-[#B89758] text-[#9E1B24] font-medium">À compléter</span>
+              </div>
+              <h2 className="font-serif font-normal text-3xl sm:text-5xl text-[#141413] mt-2">{chef.name}</h2>
+              <p className="font-serif italic text-xl text-[#141413] mt-1">{chef.restaurant}</p>
+              <p className="text-sm text-[#5C5B57] mt-1">{chef.restaurantAddress} · {chef.city} ({chef.departmentCode}), {chef.country}</p>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button type="button" onClick={() => onToggleSave(chef.id)} className={`min-h-[48px] min-w-[48px] inline-flex items-center justify-center gap-2 px-3.5 py-2 text-[11px] uppercase tracking-[0.15em] font-medium border transition-all duration-300 cursor-pointer ${isSaved ? 'bg-[#9E1B24] text-[#FAF9F6] border-[#9E1B24]' : 'bg-[#FAF9F6] text-[#141413] border-[#E5E2DC] hover:border-[#B89758]'}`}>
+                <Bookmark className="w-4 h-4" strokeWidth={1.35} fill={isSaved ? 'currentColor' : 'none'} aria-hidden="true" />
+                <span className="hidden sm:inline">{isSaved ? 'Dans le Carnet' : 'Ajouter au Carnet'}</span>
+              </button>
+              <button type="button" onClick={onClose} aria-label="Fermer la fiche" className="min-w-[48px] min-h-[48px] border border-[#E5E2DC] bg-white hover:bg-[#141413] hover:text-[#FAF9F6] text-[#141413] flex items-center justify-center transition-colors cursor-pointer">
+                <X className="w-5 h-5" strokeWidth={1.35} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+          <div className="px-5 sm:px-10 py-8 space-y-8">
+            <section aria-label="Résumé">
+              <blockquote className="font-serif italic text-2xl leading-[1.35] text-[#141413]">« {chef.quote} »</blockquote>
+              <p className="mt-5 text-base sm:text-[17px] leading-[1.65] text-[#141413] max-w-prose">{chef.biography[0]}</p>
+            </section>
+            <section aria-label="Repères" className="bg-white border border-[#E5E2DC] p-6">
+              <p className="text-[11px] uppercase tracking-[0.22em] font-medium text-[#B89758] pb-3 border-b border-[#E5E2DC]">Ce qu'on sait</p>
+              <dl className="divide-y divide-[#E5E2DC] text-base">
+                <div className="py-3"><dt className="text-[11px] uppercase tracking-[0.14em] text-[#5C5B57]">Cuisine</dt><dd className="mt-0.5 text-[#141413]">{chef.cuisineType}</dd></div>
+                <div className="py-3"><dt className="text-[11px] uppercase tracking-[0.14em] text-[#5C5B57]">Spécialités</dt><dd className="mt-1 flex flex-wrap gap-2">{chef.specialties.map((spec) => (<button key={spec} type="button" onClick={() => { onFilterBySpecialty(spec); onClose(); }} className="min-h-[48px] px-3.5 py-2 text-xs bg-[#FAF9F6] border border-[#E5E2DC] text-[#141413] hover:border-[#B89758] hover:text-[#9E1B24] transition-colors cursor-pointer">{spec}</button>))}</dd></div>
+                {chef.formerHouses && (<div className="py-3"><dt className="text-[11px] uppercase tracking-[0.14em] text-[#5C5B57]">Maisons formatrices</dt><dd className="mt-0.5 text-[#141413]">{chef.formerHouses}</dd></div>)}
+                <div className="py-3"><dt className="text-[11px] uppercase tracking-[0.14em] text-[#5C5B57]">Première étoile · Origine</dt><dd className="mt-0.5 font-mono text-sm text-[#141413] tabular-nums">{chef.firstStarYear} · Nationalité {chef.nationality} · Né(e) en {chef.birthYear}</dd></div>
+                {(chef.phone || chef.website) && (<div className="py-3"><dt className="text-[11px] uppercase tracking-[0.14em] text-[#5C5B57]">Coordonnées</dt><dd className="mt-2 flex flex-wrap gap-2">{chef.phone && (<a href={`tel:${chef.phone.replace(/\s+/g, '')}`} className="min-h-[48px] px-3.5 inline-flex items-center gap-2 font-mono text-xs font-medium text-[#141413] bg-[#FAF9F6] border border-[#E5E2DC] hover:border-[#B89758] tabular-nums"><Phone className="w-3.5 h-3.5 text-[#B89758]" strokeWidth={1.35} aria-hidden="true" /><span>{chef.phone}</span></a>)}{chef.website && (<a href={chef.website} target="_blank" rel="noopener noreferrer" className="min-h-[48px] px-3.5 inline-flex items-center gap-1.5 text-xs font-medium text-[#9E1B24] bg-[#FAF9F6] border border-[#E5E2DC] hover:border-[#B89758] break-all"><span>{chef.website.replace(/^https?:\/\//, '')}</span><ExternalLink className="w-3.5 h-3.5 text-[#B89758] shrink-0" strokeWidth={1.35} aria-hidden="true" /></a>)}</dd></div>)}
+              </dl>
+            </section>
+            <section aria-label="À compléter" className="border border-[#B89758] bg-white p-6">
+              <p className="text-[11px] uppercase tracking-[0.22em] font-medium text-[#9E1B24]">À compléter</p>
+              <p className="mt-2 text-base leading-[1.6] text-[#141413]">Le plat, la recette, la fiche technique et les photos viendront après vérification, par lots. En attendant, rien d'inventé : pas de recette par gabarit, pas de photo d'un autre, pas de technique empruntée.</p>
+            </section>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const scaleFactor = servings / recipe.baseServings;
 
   const formatAmount = (amount: number | null) => {
     if (amount === null) return '';
@@ -114,13 +167,13 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
   };
 
   const handleSendAllToShopping = () => {
-    const batch = chef.signatureRecipe.ingredients.map((ing) => ({
+    const batch = recipe.ingredients.map((ing) => ({
       name: ing.name,
       quantityLabel: `${formatAmount(ing.amount)} ${ing.unit}`.trim(),
       prep: ing.prep,
       chefId: chef.id,
       chefName: chef.name,
-      recipeTitle: chef.signatureRecipe.title,
+      recipeTitle: recipe.title,
     }));
     onAddAllIngredientsToShopping(batch);
     setAddedBatchNotice(true);
@@ -131,12 +184,12 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
       (item) => item.chefId === chef.id && item.name.toLowerCase() === ingName.toLowerCase()
     );
 
-  const chefTechniques = chef.signatureRecipe.techniquesUsed
+  const chefTechniques = recipe.techniquesUsed
     .map((id) => TECHNIQUES_GLOSSARY[id])
     .filter(Boolean);
 
-  const sheet = chef.signatureRecipe.technicalSheet;
-  const coverPhoto = chef.signatureRecipe.gallery[0];
+  const sheet = recipe.technicalSheet;
+  const coverPhoto = recipe.gallery[0];
 
   return (
     <div
@@ -384,7 +437,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                   </div>
 
                   <div className="space-y-7">
-                    {chef.culinaryJourney.map((step, i) => (
+                    {(chef.culinaryJourney ?? []).map((step, i) => (
                       <div
                         key={i}
                         className="grid grid-cols-1 sm:grid-cols-12 gap-4 pb-7 border-b border-[#E5E2DC] last:border-b-0"
@@ -422,7 +475,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                   >
                     <ResilientImage
                       src={coverPhoto.url}
-                      alt={chef.signatureRecipe.title}
+                      alt={recipe.title}
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/80 via-transparent to-transparent" />
@@ -431,14 +484,14 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                         Signature & Créations
                       </p>
                       <h4 className="font-serif italic text-2xl text-[#FAF9F6] mt-0.5 leading-snug">
-                        {chef.signatureRecipe.title}
+                        {recipe.title}
                       </h4>
                     </div>
                   </div>
 
                   <div className="p-6 sm:p-7 space-y-5">
                     <p className="text-base text-[#5C5B57] leading-[1.55]">
-                      {chef.signatureRecipe.story}
+                      {recipe.story}
                     </p>
 
                     {/* Specialties (48px+ touch targets & 8px+ gap) */}
@@ -477,7 +530,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                         onClick={() => setActiveTab('gallery')}
                         className="min-h-[48px] py-2.5 px-4 text-xs uppercase tracking-[0.15em] font-medium bg-[#FAF9F6] hover:border-[#B89758] text-[#141413] border border-[#E5E2DC] transition-colors cursor-pointer"
                       >
-                        Galerie ({chef.signatureRecipe.gallery.length} vues)
+                        Galerie ({recipe.gallery.length} vues)
                       </button>
                     </div>
                   </div>
@@ -557,7 +610,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                         Palmarès au Guide Michelin
                       </dt>
                       <dd className="space-y-2.5">
-                        {chef.starHistory.map((item, idx) => (
+                        {(chef.starHistory ?? []).map((item, idx) => (
                           <div key={idx} className="text-sm bg-[#FAF9F6] p-3.5 border border-[#E5E2DC]">
                             <div className="flex items-center justify-between gap-2">
                               <span className="font-mono font-semibold text-[#141413] tabular-nums">
@@ -607,10 +660,10 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                     Planches Photographiques Haute Définition
                   </p>
                   <h3 className="font-serif text-3xl lg:text-4xl font-normal text-[#141413] mt-1">
-                    {chef.signatureRecipe.title}
+                    {recipe.title}
                   </h3>
                   <p className="text-base text-[#5C5B57] mt-1.5 max-w-2xl leading-[1.5]">
-                    {chef.signatureRecipe.subtitle}
+                    {recipe.subtitle}
                   </p>
                 </div>
 
@@ -624,8 +677,8 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
               </div>
 
               <InteractivePhotoGallery
-                photos={chef.signatureRecipe.gallery}
-                dishTitle={chef.signatureRecipe.title}
+                photos={recipe.gallery}
+                dishTitle={recipe.title}
                 chefName={chef.name}
               />
 
@@ -634,7 +687,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                   Genèse de la Création
                 </p>
                 <p className="mt-2.5 text-base text-[#141413] leading-[1.6] max-w-3xl">
-                  {chef.signatureRecipe.story}
+                  {recipe.story}
                 </p>
               </div>
             </div>
@@ -651,10 +704,10 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                       Partition Culinaire & Fiche Technique · {chef.restaurant}
                     </p>
                     <h3 className="font-serif text-3xl sm:text-4xl font-normal text-[#141413] mt-1.5">
-                      {chef.signatureRecipe.title}
+                      {recipe.title}
                     </h3>
                     <p className="text-base text-[#5C5B57] mt-2 max-w-2xl leading-[1.55]">
-                      {chef.signatureRecipe.story}
+                      {recipe.story}
                     </p>
                   </div>
 
@@ -703,7 +756,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                       Préparation
                     </p>
                     <p className="font-mono font-medium text-[#141413] tabular-nums mt-0.5">
-                      {chef.signatureRecipe.prepTimeMinutes} min
+                      {recipe.prepTimeMinutes} min
                     </p>
                   </div>
                 </div>
@@ -712,7 +765,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                   <div>
                     <p className="text-[11px] uppercase tracking-[0.14em] text-[#5C5B57]">Cuisson</p>
                     <p className="font-mono font-medium text-[#141413] tabular-nums mt-0.5">
-                      {chef.signatureRecipe.cookTimeMinutes} min
+                      {recipe.cookTimeMinutes} min
                     </p>
                   </div>
                 </div>
@@ -721,7 +774,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                   <div>
                     <p className="text-[11px] uppercase tracking-[0.14em] text-[#5C5B57]">Exigence</p>
                     <p className="font-medium text-[#141413] mt-0.5">
-                      {chef.signatureRecipe.difficulty}
+                      {recipe.difficulty}
                     </p>
                   </div>
                 </div>
@@ -733,9 +786,9 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                     </p>
                     <p
                       className="font-medium text-[#141413] truncate mt-0.5"
-                      title={chef.signatureRecipe.winePairing}
+                      title={recipe.winePairing}
                     >
-                      {chef.signatureRecipe.winePairing}
+                      {recipe.winePairing}
                     </p>
                   </div>
                 </div>
@@ -779,7 +832,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                   )}
 
                   <ul className="divide-y divide-[#E5E2DC]">
-                    {chef.signatureRecipe.ingredients.map((ing, idx) => {
+                    {recipe.ingredients.map((ing, idx) => {
                       const done = !!checkedIngredients[idx];
                       const inShopping = isIngredientInShopping(ing.name);
                       const scaledQty = `${formatAmount(ing.amount)} ${ing.unit}`.trim();
@@ -830,7 +883,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                                 prep: ing.prep,
                                 chefId: chef.id,
                                 chefName: chef.name,
-                                recipeTitle: chef.signatureRecipe.title,
+                                recipeTitle: recipe.title,
                               })
                             }
                             title={
@@ -863,7 +916,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                         Accord Mets & Vins
                       </p>
                       <p className="font-serif italic text-xl text-[#141413] mt-1">
-                        {chef.signatureRecipe.winePairing}
+                        {recipe.winePairing}
                       </p>
                     </div>
                     <div className="p-5 bg-[#FAF9F6] border border-[#E5E2DC]">
@@ -871,7 +924,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                         Confidence du Chef
                       </p>
                       <p className="text-base text-[#141413] mt-1.5 leading-[1.55]">
-                        {chef.signatureRecipe.chefTip}
+                        {recipe.chefTip}
                       </p>
                     </div>
                   </div>
@@ -893,7 +946,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                   </div>
 
                   <ol className="space-y-4">
-                    {chef.signatureRecipe.steps.map((step, idx) => {
+                    {recipe.steps.map((step, idx) => {
                       const completed = !!checkedSteps[idx];
                       return (
                         <li key={idx}>
@@ -1074,7 +1127,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                   </h3>
                   <p className="text-base text-[#5C5B57] mt-1.5 max-w-2xl leading-[1.5]">
                     Définitions précises et mode opératoire pour réussir les techniques employées
-                    dans « {chef.signatureRecipe.title} ».
+                    dans « {recipe.title} ».
                   </p>
                 </div>
 

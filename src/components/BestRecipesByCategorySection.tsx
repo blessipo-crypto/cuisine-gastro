@@ -182,8 +182,8 @@ export const BestRecipesByCategorySection: React.FC<BestRecipesByCategorySection
               Les Recettes Signatures par Catégorie
             </h2>
             <p className="mt-2.5 text-base text-[#5C5B57] max-w-2xl leading-[1.55]">
-              Balayez horizontalement ou sélectionnez un registre : végétal, mer, viandes &
-              volailles, et haute pâtisserie.
+              Uniquement les recettes des monographies complètes. Les fiches à compléter
+              n'ont pas de recette inventée : elles rejoindront cette section après vérification.
             </p>
           </div>
 
@@ -273,6 +273,7 @@ export const BestRecipesByCategorySection: React.FC<BestRecipesByCategorySection
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                   {catChefs.map((chef) => {
                     const recipe = chef.signatureRecipe;
+                    if (!recipe) return null;
                     const totalTime = recipe.prepTimeMinutes + recipe.cookTimeMinutes;
                     const cover = recipe.gallery[0];
 

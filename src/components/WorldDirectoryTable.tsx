@@ -74,9 +74,13 @@ export const WorldDirectoryTable: React.FC<WorldDirectoryTableProps> = ({
                 <p className="text-[11px] uppercase tracking-[0.14em] text-[#B89758] font-medium mt-2">
                   {chef.cuisineType}
                 </p>
-                <p className="font-serif italic text-base text-[#141413] mt-0.5 leading-[1.5]">
-                  « {chef.signatureRecipe.title} »
-                </p>
+                {chef.signatureRecipe ? (
+                  <p className="font-serif italic text-base text-[#141413] mt-0.5 leading-[1.5]">
+                    « {chef.signatureRecipe.title} »
+                  </p>
+                ) : (
+                  <p className="mt-1.5 inline-flex px-2.5 py-1 border border-[#B89758] text-[#9E1B24] text-[10px] uppercase tracking-[0.16em] font-medium">À compléter</p>
+                )}
               </div>
 
               <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#E5E2DC]">
@@ -140,13 +144,13 @@ export const WorldDirectoryTable: React.FC<WorldDirectoryTableProps> = ({
                 Localisation
               </th>
               <th scope="col" className="py-4 px-5 font-medium">
-                Style & Création Signature
+                Style & État de la fiche
               </th>
               <th scope="col" className="py-4 px-5 font-medium">
                 Coordonnées
               </th>
               <th scope="col" className="py-4 px-5 font-medium text-right">
-                Monographie
+                Fiche
               </th>
             </tr>
           </thead>
@@ -207,9 +211,13 @@ export const WorldDirectoryTable: React.FC<WorldDirectoryTableProps> = ({
                     <p className="text-[11px] uppercase tracking-[0.14em] text-[#B89758] font-medium truncate">
                       {chef.cuisineType}
                     </p>
-                    <p className="font-serif italic text-base text-[#141413] mt-1 line-clamp-2 leading-snug">
-                      {chef.signatureRecipe.title}
-                    </p>
+                    {chef.signatureRecipe ? (
+                      <p className="font-serif italic text-base text-[#141413] mt-1 line-clamp-2 leading-snug">
+                        {chef.signatureRecipe.title}
+                      </p>
+                    ) : (
+                      <p className="mt-1.5 inline-flex px-2.5 py-1 border border-[#B89758] text-[#9E1B24] text-[10px] uppercase tracking-[0.16em] font-medium">À compléter</p>
+                    )}
                   </td>
 
                   {/* Phone & Website */}

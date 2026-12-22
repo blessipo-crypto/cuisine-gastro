@@ -68,8 +68,11 @@ export const CulinaryJourneySection: React.FC<CulinaryJourneySectionProps> = ({
                   {chef.cuisineType}
                 </p>
                 <p className="text-base text-[#5C5B57] mt-1 line-clamp-2 leading-[1.5]">
-                  {chef.culinaryJourney[chef.culinaryJourney.length - 1]?.description}
+                  {chef.culinaryJourney?.[chef.culinaryJourney.length - 1]?.description ?? chef.biography[0]}
                 </p>
+                {chef.ficheStatus === 'a-completer' && (
+                  <p className="mt-2 inline-flex px-2.5 py-1 border border-[#B89758] text-[#9E1B24] text-[10px] uppercase tracking-[0.16em] font-medium">À compléter</p>
+                )}
               </div>
 
               <div className="md:col-span-2 flex md:justify-end">
@@ -78,7 +81,7 @@ export const CulinaryJourneySection: React.FC<CulinaryJourneySectionProps> = ({
                   onClick={() => onSelectChef(chef)}
                   className="min-h-[48px] px-3 group inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] font-medium text-[#141413] hover:text-[#9E1B24] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  <span>Lire le Parcours</span>
+                  <span>{chef.ficheStatus === 'a-completer' ? 'Ouvrir la fiche' : 'Lire le Parcours'}</span>
                   <ArrowRight
                     className="w-3.5 h-3.5 text-[#B89758] transition-transform duration-300 group-hover:translate-x-1"
                     strokeWidth={1.35}
