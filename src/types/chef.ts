@@ -98,6 +98,9 @@ export interface SignatureRecipe {
 
 export type FicheStatus = 'monographie' | 'a-completer';
 
+/** Statut de contact (1.5.3) : actif = maison joignable ; ferme/historique = pas d'action trompeuse ; sans-etablissement = parcours daté. */
+export type ContactStatus = 'actif' | 'ferme' | 'historique' | 'sans-etablissement';
+
 export interface SourceRef {
   label: string;
   url: string;
@@ -142,4 +145,9 @@ export interface Chef {
   verifiedAt?: string;
   /** Étiquette image : « Illustration » (IA) ou « Photo : Phil » (photo personnelle). */
   illustrationLabel?: string;
+  /** Coordonnées cliquables (1.5.3), enrichies depuis contactMeta. */
+  contactStatus?: ContactStatus;
+  michelinUrls?: string[];
+  contactVerifiedAt?: string;
+  contactAbsence?: { site?: string; phone?: string; michelin?: string };
 }

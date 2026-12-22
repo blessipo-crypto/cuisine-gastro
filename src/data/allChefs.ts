@@ -6,6 +6,7 @@ import { LOT2_MONOGRAPHIES } from './lot2Monographies';
 import { LOT_FRANCE_MONOGRAPHIES } from './lotFranceMonographies';
 import { LOT_MONDE_MONOGRAPHIES } from './lotMondeMonographies';
 import { resolveChefRegion } from './regions';
+import { CONTACT_META } from './contactMeta';
 
 // Combine core monographs and expanded global Michelin-starred establishments without circular imports
 const seenIds = new Set<string>();
@@ -18,4 +19,8 @@ export const ALL_CHEFS_DATA: Chef[] = [...CHEFS_DATA, ...LOT1_MONOGRAPHIES, ...L
   .map((chef) => ({
     ...chef,
     region: resolveChefRegion(chef),
+    contactStatus: CONTACT_META[chef.id]?.contactStatus ?? 'actif',
+    michelinUrls: CONTACT_META[chef.id]?.michelinUrls ?? [],
+    contactVerifiedAt: CONTACT_META[chef.id]?.contactVerifiedAt,
+    contactAbsence: CONTACT_META[chef.id]?.contactAbsence,
   }));
