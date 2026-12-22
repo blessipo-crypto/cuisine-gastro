@@ -59,7 +59,7 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+          maximumFileSizeToCacheInBytes: 10 * 1024 * 1024, // bundle encyclopédie + illustrations embarquées (~6,6 Mo en 1.9.3)
           globPatterns: ['**/*.{js,css,html,ico,png,jpg,jpeg,svg,webp,woff,woff2}'],
           globIgnores: ['**/downloads/**'],
           runtimeCaching: [
