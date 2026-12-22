@@ -1,34 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Direction B "le ciel etoile" : constellation, etoile d'or, assiette. Noir et or.
+     Meme dessin que public/icon.svg, vectoriel pour l'icone adaptative Android. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
-    android:viewportHeight="108"
-    android:viewportWidth="108">
-    <path
-        android:fillType="evenOdd"
-        android:pathData="M32,64C32,64 38.39,52.99 44.13,50.95C51.37,48.37 70.14,49.57 70.14,49.57L108.26,87.69L108,109.01L75.97,107.97L32,64Z"
-        android:strokeColor="#00000000"
-        android:strokeWidth="1">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:endX="78.5885"
-                android:endY="90.9159"
-                android:startX="48.7653"
-                android:startY="61.0927"
-                android:type="linear">
-                <item
-                    android:color="#44000000"
-                    android:offset="0.0" />
-                <item
-                    android:color="#00000000"
-                    android:offset="1.0" />
-            </gradient>
-        </aapt:attr>
-    </path>
-    <path
-        android:fillColor="#FFFFFF"
-        android:fillType="nonZero"
-        android:pathData="M66.94,46.02L66.94,46.02C72.44,50.07 76,56.61 76,64L32,64C32,56.61 35.56,50.11 40.98,46.06L36.18,41.19C35.45,40.45 35.45,39.3 36.18,38.56C36.91,37.81 38.05,37.81 38.78,38.56L44.25,44.05C47.18,42.57 50.48,41.71 54,41.71C57.48,41.71 60.78,42.57 63.68,44.05L69.11,38.56C69.84,37.81 70.98,37.81 71.71,38.56C72.44,39.3 72.44,40.45 71.71,41.19L66.94,46.02ZM62.94,56.92C64.08,56.92 65,56.01 65,54.88C65,53.76 64.08,52.85 62.94,52.85C61.8,52.85 60.88,53.76 60.88,54.88C60.88,56.01 61.8,56.92 62.94,56.92ZM45.06,56.92C46.2,56.92 47.13,56.01 47.13,54.88C47.13,53.76 46.2,52.85 45.06,52.85C43.92,52.85 43,53.76 43,54.88C43,56.01 43.92,56.92 45.06,56.92Z"
-        android:strokeColor="#00000000"
-        android:strokeWidth="1" />
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#E8D9AE" android:pathData="M30.94,44.3L31.43,45.07L32.2,45.56L31.43,46.05L30.94,46.83L30.45,46.05L29.67,45.56L30.45,45.07Z"/>
+    <path android:fillColor="#E8D9AE" android:pathData="M37.69,37.34L38.25,38.25L39.16,38.81L38.25,39.38L37.69,40.29L37.12,39.38L36.21,38.81L37.12,38.25Z"/>
+    <path android:fillColor="#E8D9AE" android:pathData="M46.12,32.62L46.76,33.68L47.81,34.31L46.76,34.95L46.12,36.0L45.49,34.95L44.44,34.31L45.49,33.68Z"/>
+    <path android:fillColor="#E8D9AE" android:pathData="M54.0,31.15L54.56,32.06L55.48,32.62L54.56,33.19L54.0,34.1L53.44,33.19L52.52,32.62L53.44,32.06Z"/>
+    <path android:fillColor="#E8D9AE" android:pathData="M61.88,32.62L62.51,33.68L63.56,34.31L62.51,34.95L61.88,36.0L61.24,34.95L60.19,34.31L61.24,33.68Z"/>
+    <path android:fillColor="#E8D9AE" android:pathData="M70.31,37.34L70.88,38.25L71.79,38.81L70.88,39.38L70.31,40.29L69.75,39.38L68.84,38.81L69.75,38.25Z"/>
+    <path android:fillColor="#E8D9AE" android:pathData="M77.06,44.3L77.55,45.07L78.33,45.56L77.55,46.05L77.06,46.83L76.57,46.05L75.8,45.56L76.57,45.07Z"/>
+    <path android:fillColor="#E8D9AE" android:pathData="M41.199999999999996,36.0a0.42,0.42 0 1,0 0.84,0a0.42,0.42 0 1,0 -0.84,0"/>
+    <path android:fillColor="#E8D9AE" android:pathData="M49.970000000000006,33.19a0.37,0.37 0 1,0 0.74,0a0.37,0.37 0 1,0 -0.74,0"/>
+    <path android:fillColor="#E8D9AE" android:pathData="M57.57,33.19a0.37,0.37 0 1,0 0.74,0a0.37,0.37 0 1,0 -0.74,0"/>
+    <path android:fillColor="#E8D9AE" android:pathData="M65.96,36.0a0.42,0.42 0 1,0 0.84,0a0.42,0.42 0 1,0 -0.84,0"/>
+    <path android:fillColor="#F0DFA8" android:pathData="M54.0,41.62C54.56,46.41 55.69,48.09 60.47,48.66C55.69,49.22 54.56,50.91 54.0,55.69C53.44,50.91 52.31,49.22 47.53,48.66C52.31,48.09 53.44,46.41 54.0,41.62Z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#D9C58A" android:strokeWidth="0.56" android:pathData="M41.91,70.31a12.09,12.09 0 1,0 24.18,0a12.09,12.09 0 1,0 -24.18,0"/>
+    <path android:fillColor="#00000000" android:strokeColor="#D9C58A" android:strokeWidth="0.42" android:pathData="M45.56,70.31a8.44,8.44 0 1,0 16.88,0a8.44,8.44 0 1,0 -16.88,0"/>
 </vector>

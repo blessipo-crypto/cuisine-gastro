@@ -33,7 +33,13 @@ export const IntroOverlay: React.FC<IntroOverlayProps> = ({ soundOn, onEnter }) 
       if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') onEnter();
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    // Filet de securite : si la video ne demarre pas (WebView), on ne reste
+    // jamais bloque sur un ecran noir, le bouton ENTRER apparait.
+    const fallback = window.setTimeout(() => setFinished(true), 9000);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.clearTimeout(fallback);
+    };
   }, [soundOn, onEnter]);
 
   return (
@@ -54,12 +60,15 @@ export const IntroOverlay: React.FC<IntroOverlayProps> = ({ soundOn, onEnter }) 
           src={INTRO_VIDEO_DATA_URI}
           className="absolute inset-0 h-full w-full object-contain pointer-events-none"
           playsInline
+          muted={!soundOn}
+          autoPlay
           preload="auto"
+          onError={() => setFinished(true)}
           onEnded={() => setFinished(true)}
           aria-hidden="true"
         />
         {!finished && (
-          <span className="absolute bottom-6 right-6 text-[11px] uppercase tracking-[0.2em] text-[#E8D9AE]/70 pointer-events-none">
+          <span className="absolute bottom-6 right-6 rounded-full border border-[#E8D9AE]/50 bg-black/60 px-4 py-2 text-[11px] uppercase tracking-[0.2em] text-[#E8D9AE] pointer-events-none">
             Passer
           </span>
         )}
