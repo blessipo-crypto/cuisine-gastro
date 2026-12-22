@@ -50,3 +50,25 @@ test('workflow documenté : chmod +x gradlew avant Gradle (exit 126)', () => {
   assert.match(doc, /chmod \+x \.\/gradlew/);
   assert.ok(doc.indexOf('chmod +x ./gradlew') < doc.indexOf('./gradlew assembleRelease'));
 });
+
+test('ecran noir APK : base relative, SW web uniquement, intro non bloquante', () => {
+  const vite = readFileSync(new URL('../vite.config.ts', import.meta.url), 'utf8');
+  const main = readFileSync(new URL('../src/main.tsx', import.meta.url), 'utf8');
+  const intro = readFileSync(new URL('../src/components/IntroOverlay.tsx', import.meta.url), 'utf8');
+  assert.match(vite, /base: '\.\/'/);
+  assert.match(main, /isNativePlatform/);
+  assert.match(main, /unregister/);
+  assert.match(intro, /setTimeout\(\(\) => setFinished\(true\), 9000\)/);
+  assert.match(intro, /onError=/);
+});
+
+test('nom artefacts et icone Direction B', () => {
+  assert.match(gradle, /archivesName\.set\("Des-etoiles-a-l-assiette"\)/);
+  const fg = readFileSync(new URL('../android/app/src/main/res/drawable-v24/ic_launcher_foreground.xml', import.meta.url), 'utf8');
+  assert.match(fg, /Direction B/);
+  assert.match(fg, /#F0DFA8/);
+  const bg = readFileSync(new URL('../android/app/src/main/res/values/ic_launcher_background.xml', import.meta.url), 'utf8');
+  assert.match(bg, /#0B0B0D/);
+  const strings = readFileSync(new URL('../android/app/src/main/res/values/strings.xml', import.meta.url), 'utf8');
+  assert.match(strings, /Des étoiles à l’assiette/);
+});
