@@ -1,4 +1,3 @@
-
 name: Release signee
 on:
   push:
@@ -33,13 +32,12 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: ./gradlew assembleRelease bundleRelease
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleRelease bundleRelease
       - name: Publier la Release
         uses: softprops/action-gh-release@v2
         with:
           files: |
             android/app/build/outputs/apk/release/*.apk
             android/app/build/outputs/bundle/release/*.aab
-run: |
-  chmod +x ./gradlew
-  ./gradlew assembleRelease bundleRelease
