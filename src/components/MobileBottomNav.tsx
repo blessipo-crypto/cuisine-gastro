@@ -17,7 +17,7 @@ const NAV_ITEMS: {
 }[] = [
   {
     id: 'home',
-    label: 'Accueil / Chefs',
+    label: 'Accueil',
     icon: ChefHat,
   },
   {
@@ -102,7 +102,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
       aria-label="Navigation principale mobile"
       aria-hidden={isKeyboardOpen}
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
-      className={`fixed bottom-0 left-0 right-0 z-40 bg-[#FAF9F6]/95 backdrop-blur-md border-t border-[#E5E2DC] shadow-[0_-8px_28px_-12px_rgba(20,20,19,0.08)] transition-all duration-300 ease-out ${
+      className={`fixed bottom-0 left-0 right-0 z-40 bg-[#FAF9F6] border-t border-[#E5E2DC] shadow-[0_-8px_28px_-12px_rgba(20,20,19,0.08)] transition-all duration-300 ease-out ${
         isKeyboardOpen
           ? 'translate-y-full opacity-0 pointer-events-none'
           : 'translate-y-0 opacity-100'
@@ -162,7 +162,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
                 )}
               </div>
               <span
-                className={`mt-1 text-[11px] tracking-[0.06em] font-medium whitespace-nowrap truncate max-w-full ${
+                className={`mt-1 text-[11px] tracking-[0.06em] font-medium whitespace-nowrap ${
                   isActive ? 'text-[#141413] font-semibold' : 'text-[#5C5B57]'
                 }`}
               >

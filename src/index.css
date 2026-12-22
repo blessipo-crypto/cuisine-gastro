@@ -285,11 +285,18 @@ html.dark svg g[stroke="#E5E2DC"] {
   touch-action: pan-y;
 }
 
-/* Cartes hors ecran : ni layout ni peinture tant qu'elles sont loin du
-   viewport (vertical comme horizontal), taille intrinseque memorisee. */
-.swipe-tab-panel article {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 480px;
+/* 1.10.2 : pas de content-visibility sur les cartes. La taille
+   intrinseque declaree (480px) etait loin de la hauteur reelle mobile
+   (~900px) : chaque carte rendue en scroll vertical recalculait la
+   hauteur du panneau, d'ou l'arret/buffer au premier tiers signale
+   par Phil. La fenetre de montage actif +/-1 borne deja le DOM. */
+
+/* Intro : jamais de fleche/controles natifs WebView avant lecture. */
+video::-webkit-media-controls,
+video::-webkit-media-controls-overlay-play-button,
+video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
 }
 
 /* Tactile : pas d'etat hover colle apres un tap, qui declenchait ombres

@@ -64,7 +64,7 @@ export const ShoppingListDrawer: React.FC<ShoppingListDrawerProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#141413]/60 backdrop-blur-xs flex justify-end overscroll-contain"
+      className="fixed inset-0 z-50 bg-[#141413]/60 flex justify-end overscroll-contain"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -116,7 +116,7 @@ export const ShoppingListDrawer: React.FC<ShoppingListDrawerProps> = ({
               type="text"
               value={customName}
               onChange={(e) => setCustomName(e.target.value)}
-              placeholder="Ex. : Beurre de baratte demi-sel, fleur de sel…"
+              placeholder="Beurre demi-sel, fleur de sel…" enterKeyHint="done"
               className="flex-1 min-h-[48px] px-4 text-base bg-[#FAF9F6] border border-[#E5E2DC] text-[#141413] placeholder:text-[#5C5B57]/60 focus:outline-none focus:border-[#B89758]"
             />
             <div className="flex gap-2">
@@ -124,7 +124,7 @@ export const ShoppingListDrawer: React.FC<ShoppingListDrawerProps> = ({
                 type="text"
                 value={customQty}
                 onChange={(e) => setCustomQty(e.target.value)}
-                placeholder="Quantité (ex. 250 g)"
+                placeholder="Quantité (ex. 250 g)" enterKeyHint="done"
                 aria-label="Quantité souhaitée"
                 className="w-full sm:w-36 min-h-[48px] px-3.5 text-base bg-[#FAF9F6] border border-[#E5E2DC] text-[#141413] placeholder:text-[#5C5B57]/60 focus:outline-none focus:border-[#B89758]"
               />

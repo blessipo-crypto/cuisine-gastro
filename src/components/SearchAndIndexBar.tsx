@@ -134,9 +134,6 @@ export const SearchAndIndexBar: React.FC<SearchAndIndexBarProps> = ({
 }) => {
   const tabBarRef = useRef<HTMLDivElement>(null);
   const tabBtnRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const slidesContainerRef = useRef<HTMLDivElement>(null);
-  const isProgrammaticScrollRef = useRef(false);
-  const scrollTimeoutRef = useRef<number | null>(null);
 
   const [indicatorStyle, setIndicatorStyle] = useState({ left: 0, width: 0 });
 
@@ -241,55 +238,18 @@ export const SearchAndIndexBar: React.FC<SearchAndIndexBarProps> = ({
     return () => window.removeEventListener('resize', updateIndicator);
   }, [activeIdx, selectedStars, selectedGreenStar, selectedHorsMichelin, selectedZone, selectedCity, selectedDepartment, selectedRegion, selectedCuisine, selectedSpecialty]);
 
-  // Scroll the CSS Scroll-Snap container when activeSearchTab is changed via button click or external action
-  useEffect(() => {
-    const container = slidesContainerRef.current;
-    if (!container) return;
-    const targetLeft = activeIdx * container.clientWidth;
-    if (Math.abs(container.scrollLeft - targetLeft) > 8) {
-      isProgrammaticScrollRef.current = true;
-      container.scrollTo({
-        left: targetLeft,
-        behavior: 'smooth',
-      });
-      if (scrollTimeoutRef.current) {
-        window.clearTimeout(scrollTimeoutRef.current);
-      }
-      scrollTimeoutRef.current = window.setTimeout(() => {
-        isProgrammaticScrollRef.current = false;
-      }, 420);
-    }
-  }, [activeIdx]);
-
-  const handleTabClick = (tab: SearchTabMode, idx: number) => {
+  const handleTabClick = (tab: SearchTabMode) => {
     onSearchTabChange(tab);
-    const container = slidesContainerRef.current;
-    if (container) {
-      isProgrammaticScrollRef.current = true;
-      container.scrollTo({
-        left: idx * container.clientWidth,
-        behavior: 'smooth',
-      });
-      if (scrollTimeoutRef.current) {
-        window.clearTimeout(scrollTimeoutRef.current);
-      }
-      scrollTimeoutRef.current = window.setTimeout(() => {
-        isProgrammaticScrollRef.current = false;
-      }, 420);
-    }
   };
 
-  // Detect active tab automatically when the user swipes horizontally
-  const handleSlidesScroll = () => {
-    if (isProgrammaticScrollRef.current) return;
-    const container = slidesContainerRef.current;
-    if (!container || container.clientWidth === 0) return;
-    const nextIdx = Math.round(container.scrollLeft / container.clientWidth);
-    const clampedIdx = Math.max(0, Math.min(FILTER_TAB_ORDER.length - 1, nextIdx));
-    const nextTab = FILTER_TAB_ORDER[clampedIdx];
-    if (nextTab && nextTab !== activeSearchTab) {
-      onSearchTabChange(nextTab);
-    }
+  // Entree clavier Android : valider = fermer le clavier + aller aux resultats.
+  const handleSearchSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const input = e.currentTarget.querySelector<HTMLInputElement>('#chef-search-input');
+    input?.blur();
+    window.setTimeout(() => {
+      document.getElementById('repertoire-resultats')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
   };
 
   const stopNestedTouch = (e: React.TouchEvent) => {
@@ -354,7 +314,7 @@ export const SearchAndIndexBar: React.FC<SearchAndIndexBarProps> = ({
               type="button"
               role="tab"
               aria-selected={isActive}
-              onClick={() => handleTabClick(tab.id, idx)}
+              onClick={() => handleTabClick(tab.id)}
               className={`min-h-[48px] min-w-[48px] px-4 py-2.5 inline-flex items-center gap-2 text-xs uppercase tracking-[0.13em] font-medium border transition-colors duration-300 cursor-pointer whitespace-nowrap shrink-0 ${
                 isActive
                   ? 'bg-[#141413] text-[#FAF9F6] border-[#141413] shadow-xs'
@@ -397,14 +357,11 @@ export const SearchAndIndexBar: React.FC<SearchAndIndexBarProps> = ({
       </div>
 
       {/* SWIPEABLE CSS SCROLL-SNAP FILTER PANELS */}
-      <div
-        ref={slidesContainerRef}
-        onScroll={handleSlidesScroll}
-        className="swipe-tabs-container mt-5"
-      >
+      <div className="mt-5">
         {/* PANEL 1: RECHERCHE DIRECTE, DISTINCTIONS MICHELIN & CONTINENTS */}
-        <div role="tabpanel" className="swipe-tab-panel space-y-5 pr-0.5">
-          <div>
+        {activeSearchTab === 'search' && (
+        <div role="tabpanel" className="space-y-5">
+          <form onSubmit={handleSearchSubmit}>
             <label
               htmlFor="chef-search-input"
               className="block text-[11px] uppercase tracking-[0.16em] font-medium text-[#5C5B57] mb-2"
@@ -422,7 +379,7 @@ export const SearchAndIndexBar: React.FC<SearchAndIndexBarProps> = ({
                 type="search"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Ex. : Anne-Sophie Pic, Bretagne, truffe, Tokyo, 29, 75…"
+                placeholder="Pic, Bretagne, truffe, Tokyo…" enterKeyHint="search" autoComplete="off"
                 className="w-full min-h-[48px] pl-11 pr-12 text-base bg-[#FAF9F6] border border-[#E5E2DC] text-[#141413] placeholder:text-[#5C5B57]/60 focus:outline-none focus:border-[#B89758] focus:bg-white transition-all duration-300"
               />
               {searchQuery && (
@@ -436,7 +393,7 @@ export const SearchAndIndexBar: React.FC<SearchAndIndexBarProps> = ({
                 </button>
               )}
             </div>
-          </div>
+          </form>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {/* Distinctions Michelin (Inner horizontal strip protected from parent swipe) */}
@@ -554,8 +511,10 @@ export const SearchAndIndexBar: React.FC<SearchAndIndexBarProps> = ({
           </div>
         </div>
 
+        )}
         {/* PANEL 2: VILLES D'EXERCICE & DÉPARTEMENTS */}
-        <div role="tabpanel" className="swipe-tab-panel space-y-5 pr-0.5">
+        {activeSearchTab === 'locations' && (
+        <div role="tabpanel" className="space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             <div>
               <label
@@ -653,8 +612,10 @@ export const SearchAndIndexBar: React.FC<SearchAndIndexBarProps> = ({
           </div>
         </div>
 
+        )}
         {/* PANEL 3: CARTE DU MONDE & RÉGIONS */}
-        <div role="tabpanel" id="recherche-region" className="swipe-tab-panel space-y-6 pr-0.5">
+        {activeSearchTab === 'region' && (
+        <div role="tabpanel" id="recherche-region" className="space-y-6">
           <div className="p-4 sm:p-6 bg-[#FAF9F6] border border-[#E5E2DC]">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <div className="flex items-center gap-2.5">
@@ -882,8 +843,10 @@ export const SearchAndIndexBar: React.FC<SearchAndIndexBarProps> = ({
           </div>
         </div>
 
+        )}
         {/* PANEL 4: STYLES CULINAIRES & SPÉCIALITÉS SIGNATURES */}
-        <div role="tabpanel" id="index-culinaire" className="swipe-tab-panel space-y-5 pr-0.5">
+        {activeSearchTab === 'styles' && (
+        <div role="tabpanel" id="index-culinaire" className="space-y-5">
           <div>
             <p className="text-[11px] uppercase tracking-[0.18em] text-[#B89758] mb-2.5">
               Courants Gastronomiques & Styles Culinaires
@@ -967,6 +930,7 @@ export const SearchAndIndexBar: React.FC<SearchAndIndexBarProps> = ({
             </div>
           </div>
         </div>
+        )}
       </div>
 
       {/* ACTIVE FILTERS SUMMARY BAR */}

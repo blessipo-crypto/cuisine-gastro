@@ -40,7 +40,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
 
       {showModal && (
         <div
-          className="fixed inset-0 z-50 bg-[#141413]/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overscroll-contain"
+          className="fixed inset-0 z-50 bg-[#141413]/75 flex items-center justify-center p-3 sm:p-6 overscroll-contain"
           onClick={closeModal}
           role="dialog"
           aria-modal="true"
