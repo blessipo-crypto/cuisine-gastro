@@ -16,23 +16,23 @@ const types = read('../src/types/chef.ts');
 
 const entries = [...meta.matchAll(/^ {2}'([^']+)': \{ contactStatus: '([^']+)', michelinUrls: \[([^\]]*)\](.*)\},$/gm)];
 
-test('coordonnées : modèle explicite, 115 fiches couvertes (1.7.0)', () => {
+test('coordonnées : modèle explicite, 119 fiches couvertes (1.7.1)', () => {
   assert.match(types, /contactStatus\?: ContactStatus/);
   assert.match(types, /michelinUrls\?: string\[\]/);
   assert.match(types, /contactVerifiedAt\?: string/);
   assert.match(types, /contactAbsence\?:/);
-  assert.equal(entries.length, 115);
-  assert.equal(new Set(entries.map((e) => e[1])).size, 115);
+  assert.equal(entries.length, 119);
+  assert.equal(new Set(entries.map((e) => e[1])).size, 119);
 });
 
 test('URL Michelin ou absence datée, jamais un blanc', () => {
   const withUrls = entries.filter((e) => e[3].includes('guide.michelin.com'));
   const without = entries.filter((e) => !e[3].includes('guide.michelin.com'));
-  assert.equal(withUrls.length, 100);
-  assert.equal((meta.match(/https:\/\/guide\.michelin\.com\//g) ?? []).length, 102);
-  assert.equal(without.length, 11);
+  assert.equal(withUrls.length, 102);
+  assert.equal((meta.match(/https:\/\/guide\.michelin\.com\//g) ?? []).length, 104);
+  assert.equal(without.length, 17);
   for (const e of without) {
-    assert.match(e[4], /michelin: 'Pas de fiche Michelin actuelle/, e[1]);
+    assert.match(e[4], /michelin: '(Pas de fiche Michelin actuelle|Lien Michelin non récupéré)/, e[1]);
     assert.match(e[4], /22\/12\/2026/, e[1]);
   }
 });
@@ -45,9 +45,9 @@ test('statuts de contact : fermées, historique, sans établissement nommés', (
     'olivier-bellin-glazicks-plomodiern',
     'sven-elverfeld-aqua-wolfsburg',
   ].sort());
-  assert.deepEqual(byStatus('historique'), ['nicolas-le-tirrand-ville-blanche-rospez']);
+  assert.deepEqual(byStatus('historique').sort(), ['marc-veyrat-megeve', 'nicolas-le-tirrand-ville-blanche-rospez'].sort());
   assert.deepEqual(byStatus('sans-etablissement'), ['edouard-loubet-capelongue-grizzly']);
-  assert.equal(byStatus('actif').length, 105);
+  assert.equal(byStatus('actif').length, 112);
 });
 
 test('aucune fermée/historique avec tel: cliquable, rangée partagée partout', () => {
@@ -75,9 +75,9 @@ test('absences franches et coordonnées non revérifiées dites', () => {
   ]) {
     assert.ok(actions.includes(phrase) || meta.includes(phrase), phrase);
   }
-  // 60 fiches aux coordonnées vérifiées/datées (52 en 1.5.4 + 4 du lot
-  // France 1.6.0 + 4 du lot monde 1.6.1), 51 restantes dites non revérifiées.
-  assert.equal((meta.match(/contactVerifiedAt: '2026-12-22'/g) ?? []).length, 60);
+  // 68 fiches aux coordonnées vérifiées/datées (64 en 1.7.0 + 4 du lot
+  // monde découverte 1.7.1), restantes dites non revérifiées.
+  assert.equal((meta.match(/contactVerifiedAt: '2026-12-22'/g) ?? []).length, 68);
 });
 
 test('Bellin aligné : 0 étoile actuelle, badge fermé, monographie 1.6.0', () => {

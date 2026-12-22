@@ -15,6 +15,7 @@ const lotMonde = read('../src/data/lotMondeMonographies.ts');
 const lotFrance2 = read('../src/data/lotFrance2Monographies.ts');
 const lotMonde2 = read('../src/data/lotMonde2Monographies.ts');
 const lotRegions = read('../src/data/lotRegionsMonographies.ts');
+const lotMondeDecouverte = read('../src/data/lotMondeDecouverteMonographies.ts');
 const michelinStars = read('../src/components/MichelinStars.tsx');
 const searchBar = read('../src/components/SearchAndIndexBar.tsx');
 const carroPhoto = read('../src/data/carroPhoto.ts');
@@ -23,12 +24,12 @@ const modal = read('../src/components/ChefMonographModal.tsx');
 
 const countIds = (src) => (src.match(/^ {4}id: '/gm) ?? []).length;
 
-test('compteurs dynamiques après lot France régions 1.7.0 : 54 monographies, 61 à compléter, 115 chefs', () => {
-  const monographies = countIds(chefs) + countIds(lot1) + countIds(lot2) + countIds(lotFrance) + countIds(lotMonde) + countIds(lotFrance2) + countIds(lotMonde2) + countIds(lotRegions);
+test('compteurs dynamiques après lot monde découverte 1.7.1 : 58 monographies, 61 à compléter, 119 chefs', () => {
+  const monographies = countIds(chefs) + countIds(lot1) + countIds(lot2) + countIds(lotFrance) + countIds(lotMonde) + countIds(lotFrance2) + countIds(lotMonde2) + countIds(lotRegions) + countIds(lotMondeDecouverte);
   const aCompleter = countIds(world);
-  assert.equal(monographies, 54);
+  assert.equal(monographies, 58);
   assert.equal(aCompleter, 61);
-  assert.equal(monographies + aCompleter, 115);
+  assert.equal(monographies + aCompleter, 119);
 });
 
 test('le statut de fiche est explicite et la recette optionnelle', () => {
@@ -363,4 +364,45 @@ test('étoile verte historique datée partout (1.7.0)', () => {
   for (const src of [lot1, lotFrance, lotMonde2, lotRegions]) {
     assert.match(src, /greenStarYear: 20\d\d/);
   }
+});
+
+test('lot monde étoilé découverte 1.7.1 : 4 créations sourcées, datées, illustration étiquetée', () => {
+  for (const name of ['Ana Roš', 'Garima Arora', 'Jeremy Chan', 'Sam Tran']) {
+    assert.ok(lotMondeDecouverte.includes(name), `${name} doit être dans le lot monde découverte`);
+  }
+  assert.equal((lotMondeDecouverte.match(/ficheStatus: 'monographie'/g) ?? []).length, 4);
+  assert.equal((lotMondeDecouverte.match(/verifiedAt: CHECKED/g) ?? []).length, 4);
+  assert.equal((lotMondeDecouverte.match(/illustrationLabel: 'Illustration'/g) ?? []).length, 4);
+  assert.ok((lotMondeDecouverte.match(/Illustration IA originale/g) ?? []).length >= 8);
+  assert.equal((lotMondeDecouverte.match(/dishTechniques: \[/g) ?? []).length, 4);
+  assert.ok((lotMondeDecouverte.match(/origin: 'sourcée'/g) ?? []).length >= 8);
+  assert.ok((lotMondeDecouverte.match(/origin: 'reconstruction'/g) ?? []).length >= 4);
+  assert.ok(!lotMondeDecouverte.includes("url: ''"), 'aucun lien de source vide');
+  assert.ok(!lotMondeDecouverte.includes('guide.michelin.com'), 'aucune URL Michelin inventée');
+  // Roš : seule 3 étoiles de Slovénie, entrée directe, promotion datée, verte historique
+  assert.match(lotMondeDecouverte, /seule maison trois étoiles du pays/);
+  assert.match(lotMondeDecouverte, /19 septembre 2023/);
+  assert.match(lotMondeDecouverte, /Étoile Verte portée/);
+  assert.match(lotMondeDecouverte, /Euphorest/);
+  assert.match(lotMondeDecouverte, /\+386 5 389 4120/);
+  // Arora : première femme indienne étoilée, convention guide, pas de température inventée
+  assert.match(lotMondeDecouverte, /première femme indienne étoilée/);
+  assert.match(lotMondeDecouverte, /guide Thaïlande 2027/);
+  assert.match(lotMondeDecouverte, /convention annonce\/édition/);
+  assert.match(lotMondeDecouverte, /présence au menu non garantie/);
+  assert.match(lotMondeDecouverte, /aucun chiffre écrit sans source/);
+  // Chan : étiquette refusée traitée franchement, paramètres publiés
+  assert.match(lotMondeDecouverte, /refuse « restaurant africain/);
+  assert.match(lotMondeDecouverte, /smoked jollof rice, confirmé par le 50 Best en 2026/);
+  assert.match(lotMondeDecouverte, /plus de 280 °C/);
+  assert.match(lotMondeDecouverte, /170 °C pendant 4 minutes/);
+  assert.match(lotMondeDecouverte, /180 Strand/);
+  // Tran : premiers étoilés Vietnam, contexte guide 2026, rien d'importé
+  assert.match(lotMondeDecouverte, /quatre premiers restaurants étoilés du Vietnam/);
+  assert.match(lotMondeDecouverte, /Young Chef Award 2023/);
+  assert.match(lotMondeDecouverte, /11 maisons une étoile/);
+  assert.match(lotMondeDecouverte, /aucun sous-vide ni koji importé/);
+  // absences franches et garde-fou
+  assert.ok((lotMondeDecouverte.match(/Absence franche/g) ?? []).length >= 2);
+  assert.match(lotMondeDecouverte, /Garde-fou découvertes : 8\/15/);
 });

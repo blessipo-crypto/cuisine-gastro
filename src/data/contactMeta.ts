@@ -1,7 +1,7 @@
 import { ContactStatus } from '../types/chef';
 
 /**
- * Coordonnées cliquables (1.5.3), contacts cœur revérifiés (1.5.4), lots France 1.6.0 et monde 1.6.1 : statut de contact, liens Michelin sortants
+ * Coordonnées cliquables (1.5.3), contacts cœur revérifiés (1.5.4), lots France 1.6.0, monde 1.6.1, France régions 1.7.0 et monde découverte 1.7.1 : statut de contact, liens Michelin sortants
  * et absences dites franchement, par fiche. Les URL Michelin sont des liens
  * vers les fiches officielles du Guide (contrôlées le 22/12/2026, 101/101
  * résolues) : aucune donnée du Guide n'est publiée ici.
@@ -134,4 +134,8 @@ export const CONTACT_META: Record<string, ChefContactInfo> = {
   'alexandre-gauthier-grenouillere': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/hauts-de-france/la-madelaine-sous-montreuil/restaurant/la-grenouillere'], contactVerifiedAt: '2026-12-22' },
   'fanny-rey-auberge-saint-remy': { contactStatus: 'actif', michelinUrls: [], contactVerifiedAt: '2026-12-22', contactAbsence: { michelin: 'Lien Michelin non récupéré à la vérification du 22/12/2026 — maison deux étoiles, fiche du Guide à relier, absence dite franchement.' } },
   'nadia-sammut-feniere-cadenet': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/provence-alpes-cote-dazur/cadenet/restaurant/le-gout-du-bonheur-la-feniere'], contactVerifiedAt: '2026-12-22' },
+  'ana-ros-hisa-franko-kobarid': { contactStatus: 'actif', michelinUrls: [], contactVerifiedAt: '2026-12-22', contactAbsence: { michelin: 'Lien Michelin non récupéré à la vérification du 22/12/2026 — fiche du Guide à relier, absence dite franchement.' } },
+  'garima-arora-gaa-bangkok': { contactStatus: 'actif', michelinUrls: [], contactVerifiedAt: '2026-12-22', contactAbsence: { michelin: 'Lien Michelin non récupéré à la vérification du 22/12/2026 — fiche du Guide à relier, absence dite franchement.' } },
+  'jeremy-chan-ikoyi-londres': { contactStatus: 'actif', michelinUrls: [], contactVerifiedAt: '2026-12-22', contactAbsence: { michelin: 'Lien Michelin non récupéré à la vérification du 22/12/2026 — fiche du Guide à relier, absence dite franchement.' } },
+  'sam-tran-gia-hanoi': { contactStatus: 'actif', michelinUrls: [], contactVerifiedAt: '2026-12-22', contactAbsence: { michelin: 'Lien Michelin non récupéré à la vérification du 22/12/2026 — fiche du Guide à relier, absence dite franchement.' } },
 };
