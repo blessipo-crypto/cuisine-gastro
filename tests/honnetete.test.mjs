@@ -9,15 +9,16 @@ const types = read('../src/types/chef.ts');
 const app = read('../src/App.tsx');
 const card = read('../src/components/ChefCard.tsx');
 const lot1 = read('../src/data/lot1Monographies.ts');
+const lot2 = read('../src/data/lot2Monographies.ts');
 const modal = read('../src/components/ChefMonographModal.tsx');
 
 const countIds = (src) => (src.match(/^ {4}id: '/gm) ?? []).length;
 
-test('compteurs dynamiques après lot 1 : 30 monographies, 78 à compléter, 108 chefs', () => {
-  const monographies = countIds(chefs) + countIds(lot1);
+test('compteurs dynamiques après lot 2 : 34 monographies, 74 à compléter, 108 chefs', () => {
+  const monographies = countIds(chefs) + countIds(lot1) + countIds(lot2);
   const aCompleter = countIds(world);
-  assert.equal(monographies, 30);
-  assert.equal(aCompleter, 78);
+  assert.equal(monographies, 34);
+  assert.equal(aCompleter, 74);
   assert.equal(monographies + aCompleter, 108);
 });
 
@@ -88,4 +89,43 @@ test('Bellin gardé, fermé en 2026, sans plat ni photo exposés', () => {
 test('Roellinger et Kervarrec promus : plus dans les fiches à compléter', () => {
   assert.ok(!world.includes('hugo-roellinger-coquillage'));
   assert.ok(!world.includes('ronan-kervarrec-saison-rennes'));
+});
+
+test('lot 2 : 4 monographies monde sourcées, datées, illustration étiquetée', () => {
+  for (const name of ['Disfrutar', 'Maaemo', 'Odette', 'Le Bernardin', 'Mateu Casañas', 'Esben Holmboe Bang', 'Julien Royer', 'Éric Ripert']) {
+    assert.ok(lot2.includes(name), `${name} doit être dans le lot 2`);
+  }
+  assert.equal((lot2.match(/ficheStatus: 'monographie'/g) ?? []).length, 4);
+  assert.equal((lot2.match(/verifiedAt: CHECKED/g) ?? []).length, 4);
+  assert.equal((lot2.match(/illustrationLabel: 'Illustration'/g) ?? []).length, 4);
+  assert.equal((lot2.match(/Illustration IA originale/g) ?? []).length, 4);
+  const urls = lot2.match(/url: 'https:\/\/[^']+'/g) ?? [];
+  assert.ok(urls.length >= 8, 'au moins 2 sources par fiche');
+  assert.ok((lot2.match(/checkedAt: CHECKED/g) ?? []).length >= 8);
+  assert.ok(!lot2.includes("url: ''"), 'aucun lien de source vide');
+  assert.equal((lot2.match(/Reconstruction technique/g) ?? []).length, 4);
+  // plats sourcés nommés
+  for (const dish of ['panchino au caviar', 'langoustine au beurre de pin', 'pigeon en croûte de poivre de kampot', 'thon jaune émincé']) {
+    assert.ok(lot2.toLowerCase().includes(dish), `plat sourcé manquant : ${dish}`);
+  }
+  // statuts datés francs
+  assert.match(lot2, /rouverte en décembre 2025/);
+  assert.match(lot2, /Étoiles perdues lors du déménagement/);
+});
+
+test('lot 2 promus : plus dans les fiches à compléter', () => {
+  for (const id of ['disfrutar-barcelone', 'esben-holmboe-bang-maaemo', 'julien-royer-odette-singapour', 'eric-ripert-le-bernardin']) {
+    assert.ok(!world.includes(id), `${id} ne doit plus être à compléter`);
+    assert.ok(lot2.includes(id), `${id} doit être en monographie lot 2`);
+  }
+});
+
+test('Alinea corrigé : 2 étoiles depuis 2025, sans promotion ni exposition', () => {
+  assert.ok(world.includes('grant-achatz-alinea-chicago'));
+  assert.match(world, /Deux étoiles depuis la sélection 2025/);
+  assert.ok(!lot2.includes('Alinea'));
+  const exposed = world.slice(world.indexOf('export const WORLD_CHEFS_DATA'));
+  for (const banned of ['signatureRecipe', 'gallery', 'signatureDish']) {
+    assert.ok(!exposed.includes(banned));
+  }
 });
