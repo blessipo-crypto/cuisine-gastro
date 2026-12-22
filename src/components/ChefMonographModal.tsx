@@ -121,7 +121,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
   // Fiche courte honnête (tranche 2) : aucun onglet, aucune photo, aucun plat.
   if (chef.ficheStatus === 'a-completer' || !recipe) {
     return (
-      <div className="fixed inset-0 z-50 bg-[#141413]/70 backdrop-blur-xs flex items-center justify-center overscroll-contain p-0 sm:p-5 lg:p-10" onClick={onClose} role="dialog" aria-modal="true" aria-label={`Fiche à compléter de ${chef.name}`}>
+      <div className="fixed inset-0 z-50 bg-[#141413]/70 flex items-center justify-center overscroll-contain p-0 sm:p-5 lg:p-10" onClick={onClose} role="dialog" aria-modal="true" aria-label={`Fiche à compléter de ${chef.name}`}>
         <div onClick={(e) => e.stopPropagation()} className="w-full max-w-[860px] max-h-[100dvh] sm:max-h-[92dvh] overflow-y-auto overscroll-contain bg-[#FAF9F6] border border-[#E5E2DC] shadow-2xl">
           <div className="px-5 sm:px-10 py-6 sm:py-8 bg-white border-b border-[#E5E2DC] flex items-start justify-between gap-4">
             <div className="min-w-0">
@@ -240,7 +240,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
 
   return (
     <div
-      className={`fixed inset-0 z-50 bg-[#141413]/70 backdrop-blur-xs flex items-center justify-center overscroll-contain ${
+      className={`fixed inset-0 z-50 bg-[#141413]/70 flex items-center justify-center overscroll-contain ${
         isFullscreen ? 'p-0' : 'p-0 sm:p-5 lg:p-10'
       }`}
       onClick={onClose}

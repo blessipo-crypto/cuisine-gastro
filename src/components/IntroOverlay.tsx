@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { INTRO_VIDEO_DATA_URI } from '../data/introVideo';
-import { EntryButton } from './BrandMark';
+import { BrandMark, EntryButton } from './BrandMark';
 
 interface IntroOverlayProps {
   /** Clinks discrets au contact (verre/assiette/visage). Actifs par défaut (Phil). */
@@ -16,6 +16,7 @@ interface IntroOverlayProps {
 export const IntroOverlay: React.FC<IntroOverlayProps> = ({ soundOn, onEnter }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [finished, setFinished] = useState(false);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -59,15 +60,24 @@ export const IntroOverlay: React.FC<IntroOverlayProps> = ({ soundOn, onEnter }) 
         <video
           ref={videoRef}
           src={INTRO_VIDEO_DATA_URI}
-          className="absolute inset-0 h-full w-full object-contain pointer-events-none"
+          className={`absolute inset-0 h-full w-full object-contain pointer-events-none transition-opacity duration-300 ${playing ? 'opacity-100' : 'opacity-0'}`}
+          controls={false}
+          disablePictureInPicture
           playsInline
           muted={!soundOn}
           autoPlay
           preload="auto"
+          onPlaying={() => setPlaying(true)}
           onError={() => setFinished(true)}
           onEnded={() => setFinished(true)}
           aria-hidden="true"
         />
+        {!playing && !finished && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 bg-black pointer-events-none" aria-hidden="true">
+            <BrandMark className="w-36 h-36" />
+            <p className="font-serif text-2xl text-[#E8D9AE]">Des étoiles à l’assiette</p>
+          </div>
+        )}
         {!finished && (
           <span className="absolute bottom-6 right-6 rounded-full border border-[#E8D9AE]/50 bg-black/60 px-4 py-2 text-[11px] uppercase tracking-[0.2em] text-[#E8D9AE] pointer-events-none">
             Passer
@@ -75,7 +85,7 @@ export const IntroOverlay: React.FC<IntroOverlayProps> = ({ soundOn, onEnter }) 
         )}
         {finished && (
           <div
-            className="absolute inset-x-0 top-[72.2%] z-10 flex justify-center"
+            className="absolute inset-x-0 bottom-0 top-[66%] z-10 flex items-center justify-center bg-gradient-to-b from-transparent via-black/85 to-black"
             onClick={(e) => e.stopPropagation()}
           >
             <EntryButton onClick={onEnter} label="ENTRER" className="bg-black min-h-[64px] px-14" />

@@ -25,7 +25,7 @@ export const ChefCard: React.FC<ChefCardProps> = ({
   const totalTimeMinutes = recipe ? recipe.prepTimeMinutes + recipe.cookTimeMinutes : 0;
 
   return (
-    <article className="group bg-white border border-[#E5E2DC] flex flex-col justify-between transition-colors duration-300 ease-out hover:border-[#B89758]/70 shadow-[0_6px_28px_-16px_rgba(20,20,19,0.06)] hover:shadow-[0_20px_44px_-18px_rgba(20,20,19,0.10)]">
+    <article className="group bg-white border border-[#E5E2DC] flex flex-col justify-between transition-colors duration-300 ease-out hover:border-[#B89758]/70">
       <div>
         {recipe && coverImage ? (
         <>
@@ -38,7 +38,7 @@ export const ChefCard: React.FC<ChefCardProps> = ({
             src={coverImage.url}
             alt={`${chef.name} — ${recipe.title}`}
             fallbackTitle={recipe.title}
-            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/85 via-[#141413]/20 to-transparent" />
           {chef.illustrationLabel && (

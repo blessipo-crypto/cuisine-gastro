@@ -26,7 +26,7 @@ export const SavedCarnetDrawer: React.FC<SavedCarnetDrawerProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#141413]/55 backdrop-blur-xs flex justify-end overscroll-contain"
+      className="fixed inset-0 z-50 bg-[#141413]/55 flex justify-end overscroll-contain"
       onClick={onClose}
       role="dialog"
       aria-modal="true"

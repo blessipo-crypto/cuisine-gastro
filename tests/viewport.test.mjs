@@ -77,7 +77,8 @@ test('fluidite 1.10.0 : fenetre de montage actif et voisins, pre-montage idle', 
   }
   assert.match(app, /activeSectionIndex - 1, activeSectionIndex, activeSectionIndex \+ 1/);
   assert.match(app, /window\.setTimeout/);
-  assert.match(css, /content-visibility: auto;/);
+  // 1.10.2 : content-visibility retire (hauteur intrinseque fausse = buffer vertical)
+  assert.doesNotMatch(css, /content-visibility: auto;/);
   assert.doesNotMatch(headerBlur, /backdrop-blur/);
 });
 
@@ -86,4 +87,21 @@ test('son intro 1.10.0 : cliquetis actifs par defaut, autoplay natif Android', (
   assert.match(app, /getItem\(INTRO_SOUND_STORAGE_KEY\) !== 'off'/);
   assert.match(intro, /video\.volume = 0\.55/);
   assert.match(mainActivity, /setMediaPlaybackRequiresUserGesture\(false\)/);
+});
+
+test('finition mobile 1.10.2 : intro sans fleche, scroll vertical libre, Entree valide', () => {
+  const search = read('src/components/SearchAndIndexBar.tsx');
+  const nav = read('src/components/MobileBottomNav.tsx');
+  assert.match(intro, /controls=\{false\}/);
+  assert.match(intro, /onPlaying=\{\(\) => setPlaying\(true\)\}/);
+  assert.match(intro, /BrandMark/);
+  assert.match(css, /webkit-media-controls-overlay-play-button/);
+  // un seul panneau de filtres monte, aucun scroller vertical imbrique
+  assert.doesNotMatch(search, /swipe-tab-panel/);
+  assert.match(search, /activeSearchTab === 'search'/);
+  assert.match(search, /onSubmit=\{handleSearchSubmit\}/);
+  assert.match(search, /enterKeyHint="search"/);
+  assert.match(search, /input\?\.blur\(\)/);
+  assert.doesNotMatch(nav, /backdrop-blur/);
+  assert.match(nav, /label: 'Accueil',/);
 });
