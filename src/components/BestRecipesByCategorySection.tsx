@@ -280,7 +280,7 @@ export const BestRecipesByCategorySection: React.FC<BestRecipesByCategorySection
                     return (
                       <article
                         key={chef.id}
-                        className="group bg-white border border-[#E5E2DC] overflow-hidden flex flex-col justify-between transition-all duration-300 ease-out hover:border-[#B89758]/70 hover:shadow-[0_18px_40px_-16px_rgba(20,20,19,0.08)]"
+                        className="group bg-white border border-[#E5E2DC] overflow-hidden flex flex-col justify-between transition-colors duration-300 ease-out hover:border-[#B89758]/70"
                       >
                         <div>
                           <div

@@ -3,7 +3,7 @@ import { INTRO_VIDEO_DATA_URI } from '../data/introVideo';
 import { EntryButton } from './BrandMark';
 
 interface IntroOverlayProps {
-  /** Clinks discrets au contact (verre/assiette/visage). Désactivés par défaut. */
+  /** Clinks discrets au contact (verre/assiette/visage). Actifs par défaut (Phil). */
   soundOn: boolean;
   onEnter: () => void;
 }
@@ -21,6 +21,7 @@ export const IntroOverlay: React.FC<IntroOverlayProps> = ({ soundOn, onEnter }) 
     const video = videoRef.current;
     if (!video) return;
     video.muted = !soundOn;
+    video.volume = 0.55;
     const play = video.play();
     if (play) {
       play.catch(() => {
