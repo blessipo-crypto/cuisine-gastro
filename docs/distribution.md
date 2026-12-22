@@ -63,7 +63,9 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: ./gradlew assembleRelease bundleRelease
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleRelease bundleRelease
       - name: Publier la Release
         uses: softprops/action-gh-release@v2
         with:
@@ -90,6 +92,11 @@ et les fichiers arrivent dans `Bureau\Des étoiles à l'assiette\Releases`.
   retirés en 1.9.0.
 - Première CI signée : un aller-retour de correction est possible, on ne
   promet pas le vert du premier coup.
+- `android/gradlew` est versionné sans bit exécutable (mode 100644, venu
+  de Windows) : sans le `chmod +x ./gradlew` ci-dessus, l'étape Gradle
+  échoue instantanément en exit code 126 (permission denied, run
+  51098612028 du 22/12/2026, v1.9.3). Le chmod est dans le workflow,
+  pas à refaire à la main.
 - Si un APK debug avait été installé avant, le désinstaller avant
   d'installer l'APK signé (signature différente).
 - Google Play hors périmètre : distribution directe. L'AAB signé est
