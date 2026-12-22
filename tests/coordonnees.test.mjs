@@ -16,13 +16,13 @@ const types = read('../src/types/chef.ts');
 
 const entries = [...meta.matchAll(/^ {2}'([^']+)': \{ contactStatus: '([^']+)', michelinUrls: \[([^\]]*)\](.*)\},$/gm)];
 
-test('coordonnées : modèle explicite, 119 fiches couvertes (1.7.1)', () => {
+test('coordonnées : modèle explicite, 123 fiches couvertes (1.8.0)', () => {
   assert.match(types, /contactStatus\?: ContactStatus/);
   assert.match(types, /michelinUrls\?: string\[\]/);
   assert.match(types, /contactVerifiedAt\?: string/);
   assert.match(types, /contactAbsence\?:/);
-  assert.equal(entries.length, 119);
-  assert.equal(new Set(entries.map((e) => e[1])).size, 119);
+  assert.equal(entries.length, 123);
+  assert.equal(new Set(entries.map((e) => e[1])).size, 123);
 });
 
 test('URL Michelin ou absence datée, jamais un blanc', () => {
@@ -30,9 +30,9 @@ test('URL Michelin ou absence datée, jamais un blanc', () => {
   const without = entries.filter((e) => !e[3].includes('guide.michelin.com'));
   assert.equal(withUrls.length, 102);
   assert.equal((meta.match(/https:\/\/guide\.michelin\.com\//g) ?? []).length, 104);
-  assert.equal(without.length, 17);
+  assert.equal(without.length, 21);
   for (const e of without) {
-    assert.match(e[4], /michelin: '(Pas de fiche Michelin actuelle|Lien Michelin non récupéré)/, e[1]);
+    assert.match(e[4], /michelin: '(Pas de fiche Michelin actuelle|Pas de fiche Michelin —|Lien Michelin non récupéré)/, e[1]);
     assert.match(e[4], /22\/12\/2026/, e[1]);
   }
 });
@@ -47,7 +47,7 @@ test('statuts de contact : fermées, historique, sans établissement nommés', (
   ].sort());
   assert.deepEqual(byStatus('historique').sort(), ['marc-veyrat-megeve', 'nicolas-le-tirrand-ville-blanche-rospez'].sort());
   assert.deepEqual(byStatus('sans-etablissement'), ['edouard-loubet-capelongue-grizzly']);
-  assert.equal(byStatus('actif').length, 112);
+  assert.equal(byStatus('actif').length, 116);
 });
 
 test('aucune fermée/historique avec tel: cliquable, rangée partagée partout', () => {
@@ -75,9 +75,9 @@ test('absences franches et coordonnées non revérifiées dites', () => {
   ]) {
     assert.ok(actions.includes(phrase) || meta.includes(phrase), phrase);
   }
-  // 68 fiches aux coordonnées vérifiées/datées (64 en 1.7.0 + 4 du lot
-  // monde découverte 1.7.1), restantes dites non revérifiées.
-  assert.equal((meta.match(/contactVerifiedAt: '2026-12-22'/g) ?? []).length, 68);
+  // 72 fiches aux coordonnées vérifiées/datées (68 en 1.7.1 + 4 du lot
+  // monde hors Michelin 1.8.0), restantes dites non revérifiées.
+  assert.equal((meta.match(/contactVerifiedAt: '2026-12-22'/g) ?? []).length, 72);
 });
 
 test('Bellin aligné : 0 étoile actuelle, badge fermé, monographie 1.6.0', () => {
@@ -119,4 +119,16 @@ test('contacts cœur 1.5.4 : 26 monographies d’origine vérifiées, correction
   assert.match(martinez.slice(0, 400), /stars: 2,/);
   const bacquie = chefs.slice(chefs.indexOf("id: 'christophe-bacquie'"));
   assert.match(bacquie.slice(0, 400), /stars: 2,/);
+});
+
+test('hors Michelin 1.8.0 : michelinUrls vides, absence datée, téléphone Wolfgat absent dit', () => {
+  for (const id of ['pia-leon-kjolle-lima', 'rodolfo-guzman-borago-santiago', 'ben-shewry-attica-melbourne', 'kobus-van-der-merwe-wolfgat-paternoster']) {
+    const e = entries.find((x) => x[1] === id);
+    assert.ok(e, id);
+    assert.equal(e[3].trim(), '', `${id} : michelinUrls doit rester []`);
+    assert.match(e[4], /contactVerifiedAt: '2026-12-22'/, id);
+    assert.match(e[4], /22\/12\/2026/, id);
+  }
+  assert.ok(meta.includes('Aucun téléphone publié — absence dite, contact par diewolfgat@gmail.com'));
+  assert.ok(meta.includes('sélection australienne limitée à South Australia'));
 });

@@ -16,6 +16,8 @@ const lotFrance2 = read('../src/data/lotFrance2Monographies.ts');
 const lotMonde2 = read('../src/data/lotMonde2Monographies.ts');
 const lotRegions = read('../src/data/lotRegionsMonographies.ts');
 const lotMondeDecouverte = read('../src/data/lotMondeDecouverteMonographies.ts');
+const lotHorsMichelin = read('../src/data/lotHorsMichelinMonographies.ts');
+const searchBarHors = read('../src/components/SearchAndIndexBar.tsx');
 const michelinStars = read('../src/components/MichelinStars.tsx');
 const searchBar = read('../src/components/SearchAndIndexBar.tsx');
 const carroPhoto = read('../src/data/carroPhoto.ts');
@@ -24,12 +26,12 @@ const modal = read('../src/components/ChefMonographModal.tsx');
 
 const countIds = (src) => (src.match(/^ {4}id: '/gm) ?? []).length;
 
-test('compteurs dynamiques après lot monde découverte 1.7.1 : 58 monographies, 61 à compléter, 119 chefs', () => {
-  const monographies = countIds(chefs) + countIds(lot1) + countIds(lot2) + countIds(lotFrance) + countIds(lotMonde) + countIds(lotFrance2) + countIds(lotMonde2) + countIds(lotRegions) + countIds(lotMondeDecouverte);
+test('compteurs dynamiques après lot monde hors Michelin 1.8.0 : 62 monographies, 61 à compléter, 123 chefs', () => {
+  const monographies = countIds(chefs) + countIds(lot1) + countIds(lot2) + countIds(lotFrance) + countIds(lotMonde) + countIds(lotFrance2) + countIds(lotMonde2) + countIds(lotRegions) + countIds(lotMondeDecouverte) + countIds(lotHorsMichelin);
   const aCompleter = countIds(world);
-  assert.equal(monographies, 58);
+  assert.equal(monographies, 62);
   assert.equal(aCompleter, 61);
-  assert.equal(monographies + aCompleter, 119);
+  assert.equal(monographies + aCompleter, 123);
 });
 
 test('le statut de fiche est explicite et la recette optionnelle', () => {
@@ -405,4 +407,37 @@ test('lot monde étoilé découverte 1.7.1 : 4 créations sourcées, datées, il
   // absences franches et garde-fou
   assert.ok((lotMondeDecouverte.match(/Absence franche/g) ?? []).length >= 2);
   assert.match(lotMondeDecouverte, /Garde-fou découvertes : 8\/15/);
+});
+
+test('lot monde hors Michelin 1.8.0 : 4 créations, 0 étoile, badge daté, distinctions séparées', () => {
+  for (const id of ['pia-leon-kjolle-lima', 'rodolfo-guzman-borago-santiago', 'ben-shewry-attica-melbourne', 'kobus-van-der-merwe-wolfgat-paternoster']) {
+    assert.ok(lotHorsMichelin.includes(`id: '${id}'`), id);
+    assert.ok(!world.includes(id), `${id} ne doit plus être à compléter`);
+  }
+  assert.equal((lotHorsMichelin.match(/stars: 0,/g) ?? []).length, 4);
+  assert.equal((lotHorsMichelin.match(/guideStatus: 'hors-guide'/g) ?? []).length, 3);
+  assert.equal((lotHorsMichelin.match(/guideStatus: 'hors-perimetre'/g) ?? []).length, 1);
+  assert.equal((lotHorsMichelin.match(/distinctions: \[/g) ?? []).length, 4);
+  assert.equal((lotHorsMichelin.match(/illustrationLabel: 'Illustration'/g) ?? []).length, 4);
+  assert.ok((lotHorsMichelin.match(/checkedAt: CHECKED/g) ?? []).length >= 8);
+  // Badge Shewry corrigé, jamais « non sélectionné » comme statut.
+  assert.ok(lotHorsMichelin.includes('Hors périmètre Michelin — sélection australienne limitée à South Australia au 22/12/2026'));
+  assert.ok(lotHorsMichelin.includes('jamais « non sélectionné »'));
+  // Faux Bib Gourmand écarté, Eat Out jamais Michelin.
+  assert.ok(lotHorsMichelin.includes('faux « Bib Gourmand 2026 » circule : écarté, pas repris'));
+  assert.ok((lotHorsMichelin.match(/Eat Out, pas Michelin/g) ?? []).length >= 3);
+  // Divergences et absences franches affichées.
+  for (const frag of ['2009 ou 2010 selon les sources', 'Absence franche de plat unique', 'Absence de plat unique revendiquée', 'pas fondée par lui', 'Aucun téléphone publié', 'Garde-fou découvertes : 12/15']) {
+    assert.ok(lotHorsMichelin.includes(frag), frag);
+  }
+  // Contacts vérifiés/datés 22/12/2026.
+  for (const frag of ['Av. Pedro de Osma 301', '+51 1 242 8575', 'Av. San José María Escrivá de Balaguer 5970', '+56 22 953 8893', '74 Glen Eira Road', '+61 3 9530 0111', '10 Sampson Street', 'diewolfgat@gmail.com']) {
+    assert.ok(lotHorsMichelin.includes(frag), frag);
+  }
+  // Filtre « Hors Michelin » et badge à la place des étoiles.
+  assert.ok(searchBarHors.includes('Hors Michelin'));
+  assert.match(app, /selectedHorsMichelin && !chef\.guideStatus/);
+  assert.match(card, /chef\.guideBadge \?\? chef\.distinctionLabel/);
+  assert.match(types, /guideStatus\?: GuideStatus/);
+  assert.match(types, /distinctions\?: DatedDistinction\[\]/);
 });

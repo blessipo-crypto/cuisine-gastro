@@ -1,7 +1,7 @@
 /** Distinction actuelle : 0 = sans étoile aujourd’hui (Bib, Selected, fermé, historique daté). */
 export type StarCount = 0 | 1 | 2 | 3;
 
-export type ContinentZone = 'France' | 'Europe' | 'Asie' | 'Amériques';
+export type ContinentZone = 'France' | 'Europe' | 'Asie' | 'Amériques' | 'Océanie' | 'Afrique';
 
 export type CuisineCategory =
   | 'Haute Gastronomie Française'
@@ -98,6 +98,16 @@ export interface SignatureRecipe {
 
 export type FicheStatus = 'monographie' | 'a-completer';
 
+/** Statut au Guide Michelin (1.8.0) : hors-guide = aucune sélection restaurants dans le pays ; hors-perimetre = sélection limitée à une autre région du pays, maison non évaluée (jamais « non sélectionné »). */
+export type GuideStatus = 'hors-guide' | 'hors-perimetre';
+
+/** Distinction datée hors Michelin (1.8.0) : jamais convertie en étoile. */
+export interface DatedDistinction {
+  label: string;
+  year: number;
+  source: string;
+}
+
 /** Statut de contact (1.5.3) : actif = maison joignable ; ferme/historique = pas d'action trompeuse ; sans-etablissement = parcours daté. */
 export type ContactStatus = 'actif' | 'ferme' | 'historique' | 'sans-etablissement';
 
@@ -142,6 +152,10 @@ export interface Chef {
   houseStatus?: string;
   /** Badge court de distinction actuelle (ex. « Bib Gourmand », « Selected », « Fermé en 2026 »). */
   distinctionLabel?: string;
+  /** Hors Michelin (1.8.0) : statut au Guide, badge daté affiché à la place des étoiles, distinctions datées séparées. */
+  guideStatus?: GuideStatus;
+  guideBadge?: string;
+  distinctions?: DatedDistinction[];
   /** Sources vérifiées de la fiche (lot 1 tranche 3 et suivants). */
   sources?: SourceRef[];
   verifiedAt?: string;

@@ -12,7 +12,8 @@ export const CulinaryJourneySection: React.FC<CulinaryJourneySectionProps> = ({
   chefs,
   onSelectChef,
 }) => {
-  const chronologicalChefs = [...chefs]
+  const chronologicalChefs = chefs
+    .filter((chef) => chef.starYear > 0 && !chef.guideStatus)
     .sort((a, b) => a.starYear - b.starYear)
     .slice(0, 8);
 
@@ -49,7 +50,7 @@ export const CulinaryJourneySection: React.FC<CulinaryJourneySectionProps> = ({
                   {chef.starYear}
                 </span>
                 <MichelinStars
-                  stars={chef.stars} zeroLabel={chef.distinctionLabel}
+                  stars={chef.stars} zeroLabel={chef.guideBadge ?? chef.distinctionLabel}
                   greenStar={chef.greenStar}
                   size="xs"
                   variant="carmine"

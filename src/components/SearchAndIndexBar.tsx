@@ -43,6 +43,8 @@ interface SearchAndIndexBarProps {
   onStarsChange: (stars: StarCount | 'all') => void;
   selectedGreenStar?: boolean;
   onGreenStarChange?: (green: boolean) => void;
+  selectedHorsMichelin?: boolean;
+  onHorsMichelinChange?: (horsMichelin: boolean) => void;
   selectedZone: ContinentZone | 'all';
   onZoneChange: (zone: ContinentZone | 'all') => void;
   selectedCuisine: CuisineCategory | 'all';
@@ -116,6 +118,8 @@ export const SearchAndIndexBar: React.FC<SearchAndIndexBarProps> = ({
   onStarsChange,
   selectedGreenStar = false,
   onGreenStarChange,
+  selectedHorsMichelin = false,
+  onHorsMichelinChange,
   selectedZone,
   onZoneChange,
   selectedCuisine,
@@ -145,6 +149,7 @@ export const SearchAndIndexBar: React.FC<SearchAndIndexBarProps> = ({
     selectedRegion !== 'all' ||
     selectedStars !== 'all' ||
     selectedGreenStar ||
+    selectedHorsMichelin ||
     selectedZone !== 'all' ||
     selectedCuisine !== 'all' ||
     selectedSpecialty !== 'all';
@@ -171,6 +176,8 @@ export const SearchAndIndexBar: React.FC<SearchAndIndexBarProps> = ({
           ? selectedStars === 0 ? 'Historique' : `${selectedStars}★`
           : selectedGreenStar
           ? 'Verte'
+          : selectedHorsMichelin
+          ? 'Hors Michelin'
           : selectedZone !== 'all'
           ? selectedZone
           : undefined,
@@ -232,7 +239,7 @@ export const SearchAndIndexBar: React.FC<SearchAndIndexBarProps> = ({
     updateIndicator();
     window.addEventListener('resize', updateIndicator);
     return () => window.removeEventListener('resize', updateIndicator);
-  }, [activeIdx, selectedStars, selectedGreenStar, selectedZone, selectedCity, selectedDepartment, selectedRegion, selectedCuisine, selectedSpecialty]);
+  }, [activeIdx, selectedStars, selectedGreenStar, selectedHorsMichelin, selectedZone, selectedCity, selectedDepartment, selectedRegion, selectedCuisine, selectedSpecialty]);
 
   // Scroll the CSS Scroll-Snap container when activeSearchTab is changed via button click or external action
   useEffect(() => {
@@ -498,6 +505,20 @@ export const SearchAndIndexBar: React.FC<SearchAndIndexBarProps> = ({
                     <span>Étoile Verte historique</span>
                   </button>
                 )}
+
+                {onHorsMichelinChange && (
+                  <button
+                    type="button"
+                    onClick={() => onHorsMichelinChange(!selectedHorsMichelin)}
+                    className={`min-h-[48px] min-w-[48px] inline-flex items-center gap-2 px-4 py-2 text-xs uppercase tracking-[0.13em] font-medium border transition-all duration-300 ease-out whitespace-nowrap shrink-0 cursor-pointer ${
+                      selectedHorsMichelin
+                        ? 'bg-[#141413] text-[#B89758] border-[#B89758]'
+                        : 'bg-[#FAF9F6] text-[#141413] border-[#E5E2DC] hover:border-[#B89758]'
+                    }`}
+                  >
+                    <span>Hors Michelin</span>
+                  </button>
+                )}
               </div>
             </div>
 
@@ -511,7 +532,7 @@ export const SearchAndIndexBar: React.FC<SearchAndIndexBarProps> = ({
                 onTouchMove={stopNestedTouch}
                 className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 nested-carousel"
               >
-                {(['all', 'France', 'Europe', 'Asie', 'Amériques'] as const).map((zone) => {
+                {(['all', 'France', 'Europe', 'Asie', 'Amériques', 'Océanie', 'Afrique'] as const).map((zone) => {
                   const active = selectedZone === zone;
                   return (
                     <button

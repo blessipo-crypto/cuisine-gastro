@@ -68,6 +68,7 @@ export default function App() {
   const [selectedRegion, setSelectedRegion] = useState<string>('all');
   const [selectedStars, setSelectedStars] = useState<StarCount | 'all'>('all');
   const [selectedGreenStar, setSelectedGreenStar] = useState<boolean>(false);
+  const [selectedHorsMichelin, setSelectedHorsMichelin] = useState<boolean>(false);
   const [selectedZone, setSelectedZone] = useState<ContinentZone | 'all'>('all');
   const [selectedCuisine, setSelectedCuisine] = useState<CuisineCategory | 'all'>('all');
   const [selectedSpecialty, setSelectedSpecialty] = useState<string>('all');
@@ -198,6 +199,7 @@ export default function App() {
     selectedRegion,
     selectedStars,
     selectedGreenStar,
+    selectedHorsMichelin,
     selectedZone,
     selectedCuisine,
     selectedSpecialty,
@@ -444,6 +446,7 @@ export default function App() {
       if (selectedRegion !== 'all' && chef.region !== selectedRegion) return false;
       if (selectedStars !== 'all' && chef.stars !== selectedStars) return false;
       if (selectedGreenStar && !chef.greenStar) return false;
+      if (selectedHorsMichelin && !chef.guideStatus) return false;
       if (selectedZone !== 'all' && chef.zone !== selectedZone) return false;
       if (selectedCuisine !== 'all' && chef.cuisineType !== selectedCuisine) return false;
       if (
@@ -465,6 +468,8 @@ export default function App() {
             chef.country,
             chef.cuisineType,
             chef.specialties.join(' '),
+            chef.guideBadge ?? '',
+            chef.distinctions?.map((d) => `${d.label} ${d.year} ${d.source}`).join(' ') ?? '',
             chef.signatureRecipe?.title ?? '',
             chef.signatureRecipe?.ingredients.map((i) => i.name).join(' ') ?? '',
             String(chef.starYear),
@@ -493,6 +498,7 @@ export default function App() {
     selectedRegion,
     selectedStars,
     selectedGreenStar,
+    selectedHorsMichelin,
     selectedZone,
     selectedCuisine,
     selectedSpecialty,
@@ -529,6 +535,7 @@ export default function App() {
     setSelectedRegion('all');
     setSelectedStars('all');
     setSelectedGreenStar(false);
+    setSelectedHorsMichelin(false);
     setSelectedZone('all');
     setSelectedCuisine('all');
     setSelectedSpecialty('all');
@@ -629,7 +636,7 @@ export default function App() {
           <p className="text-base text-[#5C5B57] max-w-md leading-[1.5]">
             Glissez horizontalement l’écran ou sélectionnez un onglet pour parcourir les rubriques.
           </p>
-          <p className="text-xs text-[#5C5B57]">Version 1.7.1</p>
+          <p className="text-xs text-[#5C5B57]">Version 1.8.0</p>
           <blockquote className="pt-3 max-w-md">
             <p className="font-serif italic text-base leading-[1.55] text-[#141413]">
               « le plat il est plus qu’à moi parce qu’il a été conçu par mon cerveau, il vient de
@@ -793,6 +800,8 @@ export default function App() {
                 onStarsChange={setSelectedStars}
                 selectedGreenStar={selectedGreenStar}
                 onGreenStarChange={setSelectedGreenStar}
+                selectedHorsMichelin={selectedHorsMichelin}
+                onHorsMichelinChange={setSelectedHorsMichelin}
                 selectedZone={selectedZone}
                 onZoneChange={setSelectedZone}
                 selectedCuisine={selectedCuisine}
@@ -830,6 +839,7 @@ export default function App() {
                       ` · Département / Code ${selectedDepartment}`}
                     {selectedCity !== 'all' && ` · Ville : ${selectedCity}`}
                     {selectedGreenStar && ' · Étoile Verte historique'}
+                    {selectedHorsMichelin && ' · Hors Michelin'}
                     {selectedCuisine !== 'all' && ` · ${selectedCuisine}`}
                     {selectedSpecialty !== 'all' && ` · Spécialité : ${selectedSpecialty}`}
                   </p>
