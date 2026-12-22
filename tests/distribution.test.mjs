@@ -34,3 +34,13 @@ test('scripts PowerShell 100 % ASCII (PowerShell 5.1 sans BOM)', () => {
     assert.ok(octets.every((o) => o < 128), `${nom} contient un octet non ASCII`);
   }
 });
+
+test('Publier attend le run du tag et la Release, depuis la racine', () => {
+  const publier = readFileSync(new URL('../scripts/Publier-DesEtoiles.ps1', import.meta.url), 'utf8');
+  assert.match(publier, /Split-Path -Parent \$PSScriptRoot/);
+  assert.match(publier, /gh run list/);
+  assert.match(publier, /headBranch -eq \$Tag/);
+  assert.match(publier, /gh run watch \$RunId/);
+  assert.match(publier, /gh release view \$Tag/);
+  assert.doesNotMatch(publier, /gh run watch --repo/);
+});
