@@ -114,12 +114,15 @@ export default function App() {
     }
   });
 
-  // Sliding horizontal controle (1.9.7) : piste translatee en JS, panneaux
-  // verticaux natifs. Remplace le defilement natif a accrochage neutralise dans la
-  // WebView par le verrou horizontal 1.9.6 (sliding + onglets morts).
+  // Sliding horizontal controle (1.9.7, fluidite 1.9.9) : piste translatee
+  // en JS, panneaux verticaux natifs. Le suivi du doigt ecrit le transform
+  // directement sur le DOM via requestAnimationFrame, sans setState : aucun
+  // re-render React pendant le geste (avant, chaque touchmove re-rendait
+  // toute l'app et ses 6 panneaux, d'ou les saccades sur telephone).
   const panelRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const [dragOffset, setDragOffset] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const dragRafRef = useRef<number | null>(null);
+  const pendingDragRef = useRef<{ index: number; offset: number } | null>(null);
   const touchRef = useRef<{
     startX: number;
     startY: number;
@@ -541,11 +544,42 @@ export default function App() {
     MAIN_SECTION_TABS.findIndex((t) => t.id === activeSection)
   );
 
+  const TRACK_TRANSITION = 'transform 0.32s cubic-bezier(0.25, 1, 0.5, 1)';
+
+  // Ecriture directe du transform de la piste, hors cycle de rendu React.
+  const applyTrackTransform = (index: number, offsetPx: number, animate: boolean) => {
+    const track = trackRef.current;
+    if (!track) return;
+    track.style.transition = animate ? TRACK_TRANSITION : 'none';
+    track.style.transform = `translate3d(calc(${-index * 100}% + ${offsetPx}px), 0, 0)`;
+  };
+
+  const cancelPendingDragFrame = () => {
+    if (dragRafRef.current !== null) {
+      cancelAnimationFrame(dragRafRef.current);
+      dragRafRef.current = null;
+    }
+    pendingDragRef.current = null;
+  };
+
+  // Au plus une ecriture DOM par frame d'affichage pendant le geste.
+  const scheduleDragTransform = (index: number, offsetPx: number) => {
+    pendingDragRef.current = { index, offset: offsetPx };
+    if (dragRafRef.current !== null) return;
+    dragRafRef.current = requestAnimationFrame(() => {
+      dragRafRef.current = null;
+      const pending = pendingDragRef.current;
+      pendingDragRef.current = null;
+      if (pending) applyTrackTransform(pending.index, pending.offset, false);
+    });
+  };
+
   // Navigation par onglet : la piste se translate, aucun scroll natif requis.
   const handleSelectSection = (section: MainSectionTab) => {
+    cancelPendingDragFrame();
+    const track = trackRef.current;
+    if (track) track.style.transition = TRACK_TRANSITION;
     setActiveSection(section);
-    setDragOffset(0);
-    setIsDragging(false);
     const idx = Math.max(
       0,
       MAIN_SECTION_TABS.findIndex((t) => t.id === section)
@@ -582,21 +616,20 @@ export default function App() {
     if (!state.axis) {
       if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
       state.axis = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'h' : 'v';
-      if (state.axis === 'h') setIsDragging(true);
     }
     if (state.axis !== 'h') return;
     const atFirst = activeSectionIndex === 0 && dx > 0;
     const atLast =
       activeSectionIndex === MAIN_SECTION_TABS.length - 1 && dx < 0;
-    setDragOffset(atFirst || atLast ? dx * 0.35 : dx);
+    scheduleDragTransform(activeSectionIndex, atFirst || atLast ? dx * 0.35 : dx);
   };
 
   const handleSwipeTouchEnd = (e: ReactTouchEvent) => {
     const state = touchRef.current;
     touchRef.current = null;
     if (!state || state.ignore || state.axis !== 'h') {
-      setDragOffset(0);
-      setIsDragging(false);
+      cancelPendingDragFrame();
+      applyTrackTransform(activeSectionIndex, 0, true);
       return;
     }
     const touch = e.changedTouches[0];
@@ -609,8 +642,10 @@ export default function App() {
     if (dx <= -threshold) nextIdx = activeSectionIndex + 1;
     if (dx >= threshold) nextIdx = activeSectionIndex - 1;
     nextIdx = Math.max(0, Math.min(MAIN_SECTION_TABS.length - 1, nextIdx));
-    setDragOffset(0);
-    setIsDragging(false);
+    cancelPendingDragFrame();
+    // Transition posee en direct avant le changement de section : la piste
+    // glisse depuis la position du doigt, sans saut ni re-render intermediaire.
+    applyTrackTransform(nextIdx, 0, true);
     if (nextIdx !== activeSectionIndex) {
       handleSelectSection(MAIN_SECTION_TABS[nextIdx].id);
     }
@@ -674,7 +709,7 @@ export default function App() {
           <p className="text-base text-[#5C5B57] max-w-md leading-[1.5]">
             Glissez horizontalement l’écran ou sélectionnez un onglet pour parcourir les rubriques.
           </p>
-          <p className="text-xs text-[#5C5B57]">Version 1.9.8</p>
+          <p className="text-xs text-[#5C5B57]">Version 1.9.9</p>
           <blockquote className="pt-3 max-w-md">
             <p className="font-serif italic text-base leading-[1.55] text-[#141413]">
               « le plat il est plus qu’à moi parce qu’il a été conçu par mon cerveau, il vient de
@@ -780,12 +815,11 @@ export default function App() {
         className="flex-1 min-h-0 min-w-0 max-w-full swipe-tabs-container"
       >
         <div
+          ref={trackRef}
           className="swipe-track"
           style={{
-            transform: `translate3d(calc(${-activeSectionIndex * 100}% + ${dragOffset}px), 0, 0)`,
-            transition: isDragging
-              ? 'none'
-              : 'transform 0.32s cubic-bezier(0.25, 1, 0.5, 1)',
+            transform: `translate3d(calc(${-activeSectionIndex * 100}% + 0px), 0, 0)`,
+            transition: TRACK_TRANSITION,
           }}
         >
         {/* PANEL 1: CHEFS & MAISONS ÉTOILÉES */}

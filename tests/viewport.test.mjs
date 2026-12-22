@@ -55,3 +55,12 @@ test('navigation onglets sans scroll natif, barre mobile non interceptee', () =>
   assert.doesNotMatch(header, /onTouchStart=\{\(e\) => e\.stopPropagation\(\)\}/);
   assert.match(header, /nested-carousel/);
 });
+
+test('fluidite sliding : suivi du doigt sans re-render React (1.9.9)', () => {
+  assert.doesNotMatch(app, /setDragOffset|setIsDragging/);
+  assert.match(app, /const trackRef = useRef/);
+  assert.match(app, /requestAnimationFrame/);
+  assert.match(app, /track\.style\.transform = `translate3d/);
+  assert.match(app, /scheduleDragTransform\(activeSectionIndex/);
+  assert.match(css, /\.swipe-track \{[^}]*will-change: transform;[^}]*backface-visibility: hidden;/s);
+});
