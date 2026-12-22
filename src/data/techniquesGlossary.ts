@@ -221,4 +221,44 @@ export const TECHNIQUES_GLOSSARY: Record<string, TechniqueEntry> = {
     howToPerform:
       'Mixer brièvement des parures de poisson très frais avec glaçons, citron vert pressé à la main, tiges de coriandre, céleri et piment sans graine, laisser reposer 20 min au froid puis passer à l’étamine.',
   },
+  'reduction-condensation': {
+    id: 'reduction-condensation',
+    term: 'Réduction par Condensation',
+    category: 'Sauces & Émulsions',
+    summary:
+      'Concentration d’un jus ou d’un bouillon par évaporation douce et régulière, sans ébullition franche, pour garder les arômes volatils et obtenir une texture sirupeuse sans amertume.',
+    temperatureOrTiming: 'Frémissement 85–92 °C · Réduction au tiers ou au quart',
+    howToPerform:
+      'Réduire à découvert dans un récipient large, feu doux, en écumant ; le liquide doit frémir, jamais bouillir fort. Goûter à chaque palier : la concentration sale et acidifie en même temps qu’elle parfume. Stopper quand la sauce nappe le dos de la cuillère.',
+  },
+  'fumaison-bois': {
+    id: 'fumaison-bois',
+    term: 'Fumaison au Bois (choix de l’essence)',
+    category: 'Cuissons',
+    summary:
+      'Exposition d’un produit à la fumée d’un bois choisi pour son parfum : hêtre doux et rond, chêne plus marqué, bois fruitiers (pommier, cerisier) sucrés, genévrier résineux. L’essence fait partie de la recette, pas du décor.',
+    temperatureOrTiming: 'À froid 20–30 °C · À chaud 60–90 °C selon produit',
+    howToPerform:
+      'Saler ou saumurer d’abord si le produit l’exige, sécher la surface jusqu’à pellicule collante, fumer à la sciure fine sans flamme, puis laisser reposer au froid 12 à 24 h pour que la fumée se fonde. Noter essence, durée et température : c’est reproductible ou ce n’est rien.',
+  },
+  'ecume-iodée': {
+    id: 'ecume-iodée',
+    term: 'Écume Iodée Minute',
+    category: 'Sauces & Émulsions',
+    summary:
+      'Mousse légère d’un bouillon marin (fumet, eau de coquillage, jus d’huître) émulsionné au mixeur plongeant juste avant le service, pour porter l’iode sans alourdir.',
+    temperatureOrTiming: 'Bouillon 60–70 °C · Émulsion à la minute',
+    howToPerform:
+      'Chauffer le bouillon sans le faire bouillir, ajouter une pointe de lécithine ou de crème si la recette le prévoit, mixer en surface pour incorporer l’air, prélever l’écume à la cuillère et dresser aussitôt : elle retombe en quelques minutes.',
+  },
+  'chawanmushi-vapeur': {
+    id: 'chawanmushi-vapeur',
+    term: 'Chawanmushi — Flan Salé à la Vapeur Douce',
+    category: 'Cuissons',
+    summary:
+      'Flan d’œuf et de dashi cuit à la vapeur douce jusqu’à texture soyeuse tremblotante, sans bulles ni grain : le geste japonais de précision par excellence.',
+    temperatureOrTiming: 'Vapeur 85–90 °C · 12 à 18 min selon le bol',
+    howToPerform:
+      'Mélanger œuf et dashi tiède sans fouetter fort, passer au tamis fin, verser dans les bols, couvrir et cuire à vapeur douce sans ébullition. Le flan doit trembler comme une gelée et le cure-dent ressortir avec un jus clair.',
+  },
 };

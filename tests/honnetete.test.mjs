@@ -10,16 +10,18 @@ const app = read('../src/App.tsx');
 const card = read('../src/components/ChefCard.tsx');
 const lot1 = read('../src/data/lot1Monographies.ts');
 const lot2 = read('../src/data/lot2Monographies.ts');
+const lotFrance = read('../src/data/lotFranceMonographies.ts');
+const villaPhotos = read('../src/data/villaMadiePhotos.ts');
 const modal = read('../src/components/ChefMonographModal.tsx');
 
 const countIds = (src) => (src.match(/^ {4}id: '/gm) ?? []).length;
 
-test('compteurs dynamiques après lot 2 : 34 monographies, 74 à compléter, 108 chefs', () => {
-  const monographies = countIds(chefs) + countIds(lot1) + countIds(lot2);
+test('compteurs dynamiques après lot France : 38 monographies, 71 à compléter, 109 chefs', () => {
+  const monographies = countIds(chefs) + countIds(lot1) + countIds(lot2) + countIds(lotFrance);
   const aCompleter = countIds(world);
-  assert.equal(monographies, 34);
-  assert.equal(aCompleter, 74);
-  assert.equal(monographies + aCompleter, 108);
+  assert.equal(monographies, 38);
+  assert.equal(aCompleter, 71);
+  assert.equal(monographies + aCompleter, 109);
 });
 
 test('le statut de fiche est explicite et la recette optionnelle', () => {
@@ -128,4 +130,43 @@ test('Alinea corrigé : 2 étoiles depuis 2025, sans promotion ni exposition', (
   for (const banned of ['signatureRecipe', 'gallery', 'signatureDish']) {
     assert.ok(!exposed.includes(banned));
   }
+});
+
+test('lot France : Villa Madie créée, 3 Bretons promus, sources datées', () => {
+  for (const name of ['Dimitri Droisneau', 'Virginie Giboire', 'Julien Lemarié', 'Lionel Hénaff']) {
+    assert.ok(lotFrance.includes(name), `${name} doit être dans le lot France`);
+  }
+  assert.equal((lotFrance.match(/ficheStatus: 'monographie'/g) ?? []).length, 4);
+  assert.equal((lotFrance.match(/verifiedAt: CHECKED/g) ?? []).length, 4);
+  const urls = lotFrance.match(/url: 'https:\/\/[^']+'/g) ?? [];
+  assert.ok(urls.length >= 16, 'au moins 4 sources par fiche');
+  assert.ok(!lotFrance.includes("url: ''"));
+  for (const id of ['lionel-henaff-allium-quimper', 'virginie-giboire-racines-rennes', 'julien-lemarie-ima-rennes']) {
+    assert.ok(!world.includes(id), `${id} ne doit plus être à compléter`);
+    assert.ok(lotFrance.includes(id), `${id} doit être en monographie lot France`);
+  }
+  // corrections franches
+  assert.ok(lotFrance.includes('racines-restaurant.fr'));
+  assert.ok(!lotFrance.includes('racines-rennes.fr'));
+  assert.match(lotFrance, /birthYear: 1977/);
+  assert.match(lotFrance, /fermeture saisonnière/);
+  assert.match(lotFrance, /21 décembre au 17 mars/);
+});
+
+test('Villa Madie : photos de Phil créditées, galerie à la demande, pigeon pas signature', () => {
+  assert.ok(lotFrance.includes("illustrationLabel: 'Photo : Phil'"));
+  assert.ok(lotFrance.includes('Photo personnelle de Phil'));
+  assert.match(lotFrance, /n’est pas le plat signature/);
+  assert.equal((villaPhotos.match(/PHOTO_VILLA_MADIE_/g) ?? []).length, 5);
+  assert.ok(villaPhotos.includes('EXIF supprimé'));
+  assert.ok(!/GPS|Exif|exif:/.test(villaPhotos.replace('EXIF supprimé', '')));
+  assert.ok(modal.includes("import('../data/villaMadiePhotos')"), 'galerie chargée à la demande');
+  assert.ok(modal.includes('Photo : Phil'));
+});
+
+test('techniques précises par plat : présentes, étiquetées sourcée ou reconstruction', () => {
+  assert.equal((lotFrance.match(/dishTechniques: \[/g) ?? []).length, 4);
+  assert.ok((lotFrance.match(/origin: 'sourcée'/g) ?? []).length >= 8);
+  assert.ok((lotFrance.match(/origin: 'reconstruction'/g) ?? []).length >= 4);
+  assert.ok(modal.includes('Techniques précises du plat'));
 });

@@ -68,6 +68,14 @@ export interface GalleryPhoto {
   focalNote: string;
 }
 
+export interface DishTechnique {
+  name: string;
+  detail: string;
+  /** 'sourcée' = technique documentée pour ce plat/maison ; 'reconstruction' = notre reconstruction de travail. */
+  origin: 'sourcée' | 'reconstruction';
+  glossaryId?: string;
+}
+
 export interface SignatureRecipe {
   title: string;
   subtitle: string;
@@ -82,6 +90,8 @@ export interface SignatureRecipe {
   steps: string[];
   gallery: GalleryPhoto[];
   techniquesUsed: string[];
+  /** Techniques précises du plat, paramètres à l'appui (exigence Phil, lot France 1.4.1). */
+  dishTechniques?: DishTechnique[];
   technicalSheet: TechnicalSheet;
 }
 
@@ -127,6 +137,6 @@ export interface Chef {
   /** Sources vérifiées de la fiche (lot 1 tranche 3 et suivants). */
   sources?: SourceRef[];
   verifiedAt?: string;
-  /** Mention affichée quand l'image est une illustration IA, pas une photo. */
+  /** Étiquette image : « Illustration » (IA) ou « Photo : Phil » (photo personnelle). */
   illustrationLabel?: string;
 }
