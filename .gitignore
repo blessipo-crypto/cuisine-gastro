@@ -1,8 +1,28 @@
+# Dépendances et sorties de build
 node_modules/
-build/
 dist/
+build/
 coverage/
+
+# Environnement local (jamais de secret dans le repo)
+.env
+.env.*
+!.env.example
+
+# Système et journaux
 .DS_Store
 *.log
-.env*
-!.env.example
+
+# Android / Capacitor : régénérés par `npx cap sync android`
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/app/src/main/res/xml/config.xml
+*.apk
+*.aab
+*.keystore
+*.jks

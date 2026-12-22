@@ -577,11 +577,12 @@ export default function App() {
             </p>
           </div>
           <p className="font-serif text-2xl font-normal text-[#141413]">
-            Atlas de la Haute Gastronomie
+            Des étoiles à l’assiette
           </p>
           <p className="text-base text-[#5C5B57] max-w-md leading-[1.5]">
             Glissez horizontalement l’écran ou sélectionnez un onglet pour parcourir les rubriques.
           </p>
+          <p className="text-xs text-[#5C5B57]">Version 1.1.0</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-xs uppercase tracking-[0.15em] text-[#5C5B57]">
@@ -631,7 +632,7 @@ export default function App() {
       <main
         ref={mainSwipeRef}
         onScroll={handleMainSwipeScroll}
-        aria-label="Vues principales de l'Atlas (glissement horizontal)"
+        aria-label="Vues principales de Des étoiles à l’assiette (glissement horizontal)"
         className="flex-1 swipe-tabs-container"
       >
         {/* PANEL 1: CHEFS & MAISONS ÉTOILÉES */}
