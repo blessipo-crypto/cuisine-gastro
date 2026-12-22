@@ -1,7 +1,7 @@
 import { ContactStatus } from '../types/chef';
 
 /**
- * Coordonnées cliquables (1.5.3), contacts cœur revérifiés (1.5.4), lot France 1.6.0 : statut de contact, liens Michelin sortants
+ * Coordonnées cliquables (1.5.3), contacts cœur revérifiés (1.5.4), lots France 1.6.0 et monde 1.6.1 : statut de contact, liens Michelin sortants
  * et absences dites franchement, par fiche. Les URL Michelin sont des liens
  * vers les fiches officielles du Guide (contrôlées le 22/12/2026, 101/101
  * résolues) : aucune donnée du Guide n'est publiée ici.
@@ -102,7 +102,7 @@ export const CONTACT_META: Record<string, ChefContactInfo> = {
   'alexandre-bourdas-saquana-honfleur': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/normandie/honfleur/restaurant/saquana'], contactVerifiedAt: '2026-12-22' },
   'olivier-da-silva-odas-rouen': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/normandie/rouen/restaurant/l-odas'] },
   'fabio-bragagnolo-casadelmar-corse': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/corse/porto-vecchio/restaurant/casadelmar'] },
-  'dabiz-munoz-diverxo': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/comunidad-de-madrid/madrid/restaurant/diverxo'] },
+  'dabiz-munoz-diverxo': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/comunidad-de-madrid/madrid/restaurant/diverxo'], contactVerifiedAt: '2026-12-22' },
   'martin-berasategui-lasarte': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/pais-vasco/lasarte-oria/restaurant/martin-berasategui'] },
   'niko-romito-reale': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/abruzzo/castel-di-sangro/restaurant/reale'] },
   'enrico-bartolini-mudec': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/lombardia/milano/restaurant/enrico-bartolini-al-mudec'] },
@@ -118,7 +118,7 @@ export const CONTACT_META: Record<string, ChefContactInfo> = {
   'viki-geunes-zilte-anvers': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/antwerpen/be-antwerpen/restaurant/zilte'] },
   'jonnie-boer-de-librije': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/overijssel/zwolle/restaurant/de-librije'] },
   'juan-amador-vienne': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/vienna/wien/restaurant/amador'] },
-  'shuzo-kishida-quintessence-tokyo': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/tokyo-region/tokyo/restaurant/quintessence-1193907'] },
+  'shuzo-kishida-quintessence-tokyo': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/tokyo-region/tokyo/restaurant/quintessence-1193907'], contactVerifiedAt: '2026-12-22' },
   'tristin-farmer-zen-singapour': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/singapore-region/singapore/restaurant/zen'] },
   'freres-suhring-bangkok': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/bangkok-region/bangkok/restaurant/suhring'] },
   'gaggan-anand-bangkok': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/bangkok-region/bangkok/restaurant/gaggan-anand'] },
@@ -127,7 +127,7 @@ export const CONTACT_META: Record<string, ChefContactInfo> = {
   'thomas-keller-french-laundry': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/california/yountville/restaurant/the-french-laundry', 'https://guide.michelin.com/en/new-york-state/new-york/restaurant/per-se'] },
   'grant-achatz-alinea-chicago': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/illinois/chicago/restaurant/alinea'] },
   'corey-lee-benu-san-francisco': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/california/san-francisco/restaurant/benu'] },
-  'kyle-connaughton-singlethread': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/california/healdsburg/restaurant/singlethread'] },
-  'alex-atala-dom-sao-paulo': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/sao-paulo-region/sao-paulo/restaurant/d-o-m'] },
+  'kyle-connaughton-singlethread': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/california/healdsburg/restaurant/singlethread'], contactVerifiedAt: '2026-12-22' },
+  'alex-atala-dom-sao-paulo': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/sao-paulo-region/sao-paulo/restaurant/d-o-m'], contactVerifiedAt: '2026-12-22' },
   'patrick-kriss-alo-toronto': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/ontario/toronto/restaurant/alo'] },
 };

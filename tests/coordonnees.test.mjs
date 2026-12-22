@@ -16,7 +16,7 @@ const types = read('../src/types/chef.ts');
 
 const entries = [...meta.matchAll(/^ {2}'([^']+)': \{ contactStatus: '([^']+)', michelinUrls: \[([^\]]*)\](.*)\},$/gm)];
 
-test('coordonnées : modèle explicite, 111 fiches couvertes (1.6.0)', () => {
+test('coordonnées : modèle explicite, 111 fiches couvertes (1.6.1)', () => {
   assert.match(types, /contactStatus\?: ContactStatus/);
   assert.match(types, /michelinUrls\?: string\[\]/);
   assert.match(types, /contactVerifiedAt\?: string/);
@@ -75,9 +75,9 @@ test('absences franches et coordonnées non revérifiées dites', () => {
   ]) {
     assert.ok(actions.includes(phrase) || meta.includes(phrase), phrase);
   }
-  // 56 fiches aux coordonnées vérifiées/datées (52 en 1.5.4 + 4 du lot
-  // France 1.6.0), 55 restantes dites non revérifiées.
-  assert.equal((meta.match(/contactVerifiedAt: '2026-12-22'/g) ?? []).length, 56);
+  // 60 fiches aux coordonnées vérifiées/datées (52 en 1.5.4 + 4 du lot
+  // France 1.6.0 + 4 du lot monde 1.6.1), 51 restantes dites non revérifiées.
+  assert.equal((meta.match(/contactVerifiedAt: '2026-12-22'/g) ?? []).length, 60);
 });
 
 test('Bellin aligné : 0 étoile actuelle, badge fermé, monographie 1.6.0', () => {

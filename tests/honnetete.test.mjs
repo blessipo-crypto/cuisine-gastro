@@ -13,17 +13,18 @@ const lot2 = read('../src/data/lot2Monographies.ts');
 const lotFrance = read('../src/data/lotFranceMonographies.ts');
 const lotMonde = read('../src/data/lotMondeMonographies.ts');
 const lotFrance2 = read('../src/data/lotFrance2Monographies.ts');
+const lotMonde2 = read('../src/data/lotMonde2Monographies.ts');
 const carroPhoto = read('../src/data/carroPhoto.ts');
 const villaPhotos = read('../src/data/villaMadiePhotos.ts');
 const modal = read('../src/components/ChefMonographModal.tsx');
 
 const countIds = (src) => (src.match(/^ {4}id: '/gm) ?? []).length;
 
-test('compteurs dynamiques après lot France 1.6.0 : 46 monographies, 65 à compléter, 111 chefs', () => {
-  const monographies = countIds(chefs) + countIds(lot1) + countIds(lot2) + countIds(lotFrance) + countIds(lotMonde) + countIds(lotFrance2);
+test('compteurs dynamiques après lot monde 1.6.1 : 50 monographies, 61 à compléter, 111 chefs', () => {
+  const monographies = countIds(chefs) + countIds(lot1) + countIds(lot2) + countIds(lotFrance) + countIds(lotMonde) + countIds(lotFrance2) + countIds(lotMonde2);
   const aCompleter = countIds(world);
-  assert.equal(monographies, 46);
-  assert.equal(aCompleter, 65);
+  assert.equal(monographies, 50);
+  assert.equal(aCompleter, 61);
   assert.equal(monographies + aCompleter, 111);
 });
 
@@ -292,4 +293,35 @@ test('Carro : photo de Phil créditée, artichaut pas signature, EXIF supprimé'
   assert.match(lotFrance2, /ce n’est pas le plat signature sourcé/);
   assert.ok(carroPhoto.includes('EXIF supprimé'));
   assert.ok(!/GPS|exif:/.test(carroPhoto.replace('EXIF supprimé', '')));
+});
+
+test('lot monde 1.6.1 : Quintessence, DiverXO, SingleThread, D.O.M. promus, sources datées', () => {
+  for (const name of ['Shuzo Kishida', 'Dabiz Muñoz', 'Kyle Connaughton', 'Alex Atala']) {
+    assert.ok(lotMonde2.includes(name), `${name} doit être dans le lot monde 1.6.1`);
+  }
+  assert.equal((lotMonde2.match(/ficheStatus: 'monographie'/g) ?? []).length, 4);
+  assert.equal((lotMonde2.match(/verifiedAt: CHECKED/g) ?? []).length, 4);
+  assert.equal((lotMonde2.match(/illustrationLabel: 'Illustration'/g) ?? []).length, 4);
+  assert.equal((lotMonde2.match(/Illustration IA originale/g) ?? []).length, 4);
+  const urls = lotMonde2.match(/url: 'https:\/\/[^']+'/g) ?? [];
+  assert.ok(urls.length >= 12, 'au moins 3 sources par fiche');
+  assert.ok(!lotMonde2.includes("url: ''"));
+  assert.equal((lotMonde2.match(/Reconstruction technique/g) ?? []).length, 4);
+  assert.equal((lotMonde2.match(/dishTechniques: \[/g) ?? []).length, 4);
+  for (const id of ['shuzo-kishida-quintessence-tokyo', 'dabiz-munoz-diverxo', 'kyle-connaughton-singlethread', 'alex-atala-dom-sao-paulo']) {
+    assert.ok(!world.includes(id), `${id} ne doit plus être à compléter`);
+    assert.ok(lotMonde2.includes(id));
+  }
+  // honnêteté : signatures template supprimées, absences et divergences dites
+  for (const banned of ['Saint-Jacques Nacrée, Emulsion Safran', 'Langoustine Glacée au Mole', 'Couronne de Légumes de Sonoma', 'Langoustine Grillée au Tucupi']) {
+    assert.ok(!lotMonde2.includes(banned) && !world.includes(banned), `signature gabarit encore présente : ${banned}`);
+  }
+  assert.match(lotMonde2, /signatures de la presse/);
+  assert.match(lotMonde2, /Absence franche de signature/);
+  assert.match(lotMonde2, /guide suspendu/);
+  assert.match(lotMonde2, /jamais cru/);
+  assert.match(lotMonde2, /La Finca a été abandonné/);
+  assert.match(lotMonde2, /\+81 3 6277 0090/);
+  assert.match(lotMonde2, /\+55 11 96918-9947/);
+  assert.match(lotMonde2, /birthYear: 1976/);
 });
