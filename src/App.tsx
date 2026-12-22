@@ -629,7 +629,7 @@ export default function App() {
           <p className="text-base text-[#5C5B57] max-w-md leading-[1.5]">
             Glissez horizontalement l’écran ou sélectionnez un onglet pour parcourir les rubriques.
           </p>
-          <p className="text-xs text-[#5C5B57]">Version 1.7.0</p>
+          <p className="text-xs text-[#5C5B57]">Version 1.7.1</p>
           <blockquote className="pt-3 max-w-md">
             <p className="font-serif italic text-base leading-[1.55] text-[#141413]">
               « le plat il est plus qu’à moi parce qu’il a été conçu par mon cerveau, il vient de

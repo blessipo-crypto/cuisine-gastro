@@ -132,10 +132,10 @@ export const WORLD_REGION_DEFINITIONS: RegionDefinition[] = [
   { name: 'Italie', zone: 'Monde', subtitle: 'Lombardie, Émilie-Romagne, Vénétie & Abruzzes' },
   { name: 'Europe du Nord (Scandinavie)', zone: 'Monde', subtitle: 'Danemark, Suède & Norvège' },
   { name: 'Royaume-Uni', zone: 'Monde', subtitle: 'Londres & Cumbrie' },
-  { name: 'Europe Centrale & Alpine', zone: 'Monde', subtitle: 'Suisse, Allemagne & Autriche' },
+  { name: 'Europe Centrale & Alpine', zone: 'Monde', subtitle: 'Suisse, Allemagne, Autriche & Slovénie' },
   { name: 'Benelux', zone: 'Monde', subtitle: 'Belgique & Pays-Bas' },
   { name: 'Asie de l’Est', zone: 'Monde', subtitle: 'Japon, Corée du Sud & Hong Kong' },
-  { name: 'Asie du Sud-Est', zone: 'Monde', subtitle: 'Singapour & Thaïlande' },
+  { name: 'Asie du Sud-Est', zone: 'Monde', subtitle: 'Singapour, Thaïlande & Vietnam' },
   { name: 'Amérique du Nord', zone: 'Monde', subtitle: 'États-Unis, Canada & Mexique' },
   { name: 'Amérique du Sud', zone: 'Monde', subtitle: 'Pérou & Brésil' },
 ];
@@ -204,6 +204,7 @@ export function resolveChefRegion(chef: Pick<Chef, 'departmentCode' | 'country' 
     case 'Suisse':
     case 'Allemagne':
     case 'Autriche':
+    case 'Slovénie':
       return 'Europe Centrale & Alpine';
     case 'Belgique':
     case 'Pays-Bas':
@@ -214,6 +215,7 @@ export function resolveChefRegion(chef: Pick<Chef, 'departmentCode' | 'country' 
       return 'Asie de l’Est';
     case 'Singapour':
     case 'Thaïlande':
+    case 'Vietnam':
       return 'Asie du Sud-Est';
     case 'États-Unis':
     case 'Canada':
