@@ -26,7 +26,9 @@ const SHOPPING_STORAGE_KEY = 'atlas_chefs_etoiles_shopping_v1';
 // v2 : le sombre noir et or devient le défaut (Phil, 2026-12-22) ; l'ancien choix v1 est ignoré.
 const THEME_STORAGE_KEY = 'atlas_chefs_etoiles_theme_v2';
 const INTRO_STORAGE_KEY = 'des_etoiles_intro_v1';
-const INTRO_SOUND_STORAGE_KEY = 'des_etoiles_intro_son_v1';
+// v2 : cliquetis actifs par defaut (Phil, 2026-12-22) ; l'ancien choix v1
+// 'off' ecrit automatiquement par les versions precedentes est ignore.
+const INTRO_SOUND_STORAGE_KEY = 'des_etoiles_intro_son_v2';
 const ITEMS_PER_PAGE = 9;
 
 const DEFAULT_SHOPPING_ITEMS: ShoppingListItem[] = [
@@ -98,12 +100,13 @@ export default function App() {
       return true;
     }
   });
-  // Clinks discrets : option réglable, désactivée par défaut (Phil explore, pas encore tranché).
+  // Clinks discrets : actifs par défaut (Phil, 2026-12-22), coupables dans
+  // les réglages du pied de page ; le choix explicite est mémorisé.
   const [introSound, setIntroSound] = useState<boolean>(() => {
     try {
-      return localStorage.getItem(INTRO_SOUND_STORAGE_KEY) === 'on';
+      return localStorage.getItem(INTRO_SOUND_STORAGE_KEY) !== 'off';
     } catch {
-      return false;
+      return true;
     }
   });
   const [showIntro, setShowIntro] = useState<boolean>(() => {
@@ -120,6 +123,14 @@ export default function App() {
   // re-render React pendant le geste (avant, chaque touchmove re-rendait
   // toute l'app et ses 6 panneaux, d'ou les saccades sur telephone).
   const panelRefs = useRef<(HTMLDivElement | null)[]>([]);
+  // Fenetre de montage (1.10.0) : seuls le panneau actif et ses voisins
+  // directs sont rendus. Avant, les 6 panneaux (cartes, illustrations
+  // data-URI, footer x6) etaient montes en permanence : la piste de 600 %
+  // devait rasteriser tout ce contenu pendant le geste, d'ou l'arret a
+  // demi-page sur telephone malgre le suivi du doigt hors re-render.
+  // Les voisins sont pre-montes a l'idle apres la transition, donc deja
+  // prets quand le doigt part ; les panneaux lointains sont demontes.
+  const [mountedPanels, setMountedPanels] = useState<number[]>(() => (showIntro ? [] : [0]));
   const trackRef = useRef<HTMLDivElement | null>(null);
   const dragRafRef = useRef<number | null>(null);
   const pendingDragRef = useRef<{ index: number; offset: number } | null>(null);
@@ -546,10 +557,39 @@ export default function App() {
 
   const TRACK_TRANSITION = 'transform 0.32s cubic-bezier(0.25, 1, 0.5, 1)';
 
+  // Pre-montage idle des voisins, elagage des panneaux lointains.
+  useEffect(() => {
+    if (showIntro) return;
+    setMountedPanels((prev) =>
+      prev.includes(activeSectionIndex) ? prev : [...prev, activeSectionIndex]
+    );
+    const timer = window.setTimeout(() => {
+      setMountedPanels(
+        [activeSectionIndex - 1, activeSectionIndex, activeSectionIndex + 1].filter(
+          (idx) => idx >= 0 && idx < MAIN_SECTION_TABS.length
+        )
+      );
+    }, 380);
+    return () => window.clearTimeout(timer);
+  }, [activeSectionIndex, showIntro]);
+
+  // will-change seulement pendant le geste/la transition : une couche
+  // permanente de 600 % de large coute trop cher en raster WebView.
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const clear = () => {
+      if (!touchRef.current) track.style.willChange = 'auto';
+    };
+    track.addEventListener('transitionend', clear);
+    return () => track.removeEventListener('transitionend', clear);
+  }, []);
+
   // Ecriture directe du transform de la piste, hors cycle de rendu React.
   const applyTrackTransform = (index: number, offsetPx: number, animate: boolean) => {
     const track = trackRef.current;
     if (!track) return;
+    track.style.willChange = 'transform';
     track.style.transition = animate ? TRACK_TRANSITION : 'none';
     track.style.transform = `translate3d(calc(${-index * 100}% + ${offsetPx}px), 0, 0)`;
   };
@@ -578,7 +618,10 @@ export default function App() {
   const handleSelectSection = (section: MainSectionTab) => {
     cancelPendingDragFrame();
     const track = trackRef.current;
-    if (track) track.style.transition = TRACK_TRANSITION;
+    if (track) {
+      track.style.willChange = 'transform';
+      track.style.transition = TRACK_TRANSITION;
+    }
     setActiveSection(section);
     const idx = Math.max(
       0,
@@ -586,7 +629,9 @@ export default function App() {
     );
     const targetPanel = panelRefs.current[idx];
     if (targetPanel) {
-      targetPanel.scrollTo({ top: 0, behavior: 'smooth' });
+      // Instantane : un scroll vertical anime pendant la transition
+      // horizontale se battait avec elle et saccadait le geste.
+      targetPanel.scrollTop = 0;
     }
   };
 
@@ -709,7 +754,7 @@ export default function App() {
           <p className="text-base text-[#5C5B57] max-w-md leading-[1.5]">
             Glissez horizontalement l’écran ou sélectionnez un onglet pour parcourir les rubriques.
           </p>
-          <p className="text-xs text-[#5C5B57]">Version 1.9.9</p>
+          <p className="text-xs text-[#5C5B57]">Version 1.10.0</p>
           <blockquote className="pt-3 max-w-md">
             <p className="font-serif italic text-base leading-[1.55] text-[#141413]">
               « le plat il est plus qu’à moi parce qu’il a été conçu par mon cerveau, il vient de
@@ -831,6 +876,8 @@ export default function App() {
           aria-label="Chefs et Maisons Étoilées"
           className="swipe-tab-panel h-full pb-safe-bottom-nav"
         >
+          {mountedPanels.includes(0) && (
+            <>
           {/* In Fullscreen mode, hide HeroSection and SearchAndIndexBar to maximize reading space */}
           {!isFullscreen && (
             <HeroSection
@@ -1090,6 +1137,8 @@ export default function App() {
           </div>
 
           {renderPanelFooter()}
+            </>
+          )}
         </div>
 
         {/* PANEL 2: GRANDES RECETTES PAR CATÉGORIE */}
@@ -1101,12 +1150,16 @@ export default function App() {
           aria-label="Grandes Recettes par Catégorie"
           className="swipe-tab-panel h-full pb-safe-bottom-nav"
         >
+          {mountedPanels.includes(1) && (
+            <>
           <BestRecipesByCategorySection
             chefs={monographChefs}
             onSelectRecipe={(chef) => handleOpenChef(chef, 'recipe')}
             onSelectGallery={(chef) => handleOpenChef(chef, 'gallery')}
           />
           {renderPanelFooter()}
+            </>
+          )}
         </div>
 
         {/* PANEL 3: PLATS SIGNATURES & GALERIES PHOTOGRAPHIQUES */}
@@ -1118,12 +1171,16 @@ export default function App() {
           aria-label="Plats Signatures"
           className="swipe-tab-panel h-full pb-safe-bottom-nav"
         >
+          {mountedPanels.includes(2) && (
+            <>
           <FeaturedDishesGallery
             chefs={monographChefs}
             onSelectDishGallery={(chef) => handleOpenChef(chef, 'gallery')}
             onSelectDishRecipe={(chef) => handleOpenChef(chef, 'recipe')}
           />
           {renderPanelFooter()}
+            </>
+          )}
         </div>
 
         {/* PANEL 4: SAVOIR-FAIRE & GLOSSAIRE TECHNIQUE */}
@@ -1135,11 +1192,15 @@ export default function App() {
           aria-label="Savoir-Faire et Gestes Techniques"
           className="swipe-tab-panel h-full pb-safe-bottom-nav"
         >
+          {mountedPanels.includes(3) && (
+            <>
           <TechniquesGlossarySection
             chefs={monographChefs}
             onSelectChefRecipe={(chef) => handleOpenChef(chef, 'recipe')}
           />
           {renderPanelFooter()}
+            </>
+          )}
         </div>
 
         {/* PANEL 5: PALMARÈS HISTORIQUE & CHRONOLOGIE */}
@@ -1151,11 +1212,15 @@ export default function App() {
           aria-label="Palmarès Historique"
           className="swipe-tab-panel h-full pb-safe-bottom-nav"
         >
+          {mountedPanels.includes(4) && (
+            <>
           <CulinaryJourneySection
             chefs={ALL_CHEFS_DATA}
             onSelectChef={(chef) => handleOpenChef(chef, 'bio')}
           />
           {renderPanelFooter()}
+            </>
+          )}
         </div>
 
         {/* PANEL 6: PANTHÉON — HOMMAGE AUX GRANDS DISPARUS */}
@@ -1167,8 +1232,12 @@ export default function App() {
           aria-label="Panthéon, hommage aux grands chefs disparus"
           className="swipe-tab-panel h-full pb-safe-bottom-nav"
         >
+          {mountedPanels.includes(5) && (
+            <>
           <PantheonSection />
           {renderPanelFooter()}
+            </>
+          )}
         </div>
         </div>
       </main>

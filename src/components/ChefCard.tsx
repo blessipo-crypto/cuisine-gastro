@@ -25,7 +25,7 @@ export const ChefCard: React.FC<ChefCardProps> = ({
   const totalTimeMinutes = recipe ? recipe.prepTimeMinutes + recipe.cookTimeMinutes : 0;
 
   return (
-    <article className="group bg-white border border-[#E5E2DC] flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#B89758]/70 shadow-[0_6px_28px_-16px_rgba(20,20,19,0.06)] hover:shadow-[0_20px_44px_-18px_rgba(20,20,19,0.10)]">
+    <article className="group bg-white border border-[#E5E2DC] flex flex-col justify-between transition-colors duration-300 ease-out hover:border-[#B89758]/70 shadow-[0_6px_28px_-16px_rgba(20,20,19,0.06)] hover:shadow-[0_20px_44px_-18px_rgba(20,20,19,0.10)]">
       <div>
         {recipe && coverImage ? (
         <>
@@ -48,7 +48,7 @@ export const ChefCard: React.FC<ChefCardProps> = ({
           )}
 
           {/* Top-left Distinction Ribbon on Image */}
-          <div className="absolute top-4 left-4 px-3 py-1.5 bg-[#FAF9F6]/95 backdrop-blur-xs border border-[#E5E2DC] flex items-center gap-2">
+          <div className="absolute top-4 left-4 px-3 py-1.5 bg-[#FAF9F6] border border-[#E5E2DC] flex items-center gap-2">
             <MichelinStars
               stars={chef.stars}
               greenStar={chef.greenStar}

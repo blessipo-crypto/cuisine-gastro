@@ -8,6 +8,8 @@ const css = read('src/index.css');
 const intro = read('src/components/IntroOverlay.tsx');
 const header = read('src/components/Header.tsx');
 const app = read('src/App.tsx');
+const mainActivity = read('android/app/src/main/java/com/atlas/chefsetoiles/MainActivity.java');
+const headerBlur = read('src/components/Header.tsx');
 
 test('viewport verrouille : pas de zoom/pan parasite dans la WebView', () => {
   assert.match(index, /width=device-width, initial-scale=1\.0, maximum-scale=1\.0, user-scalable=no/);
@@ -62,5 +64,26 @@ test('fluidite sliding : suivi du doigt sans re-render React (1.9.9)', () => {
   assert.match(app, /requestAnimationFrame/);
   assert.match(app, /track\.style\.transform = `translate3d/);
   assert.match(app, /scheduleDragTransform\(activeSectionIndex/);
-  assert.match(css, /\.swipe-track \{[^}]*will-change: transform;[^}]*backface-visibility: hidden;/s);
+  // will-change pose pendant le geste seulement, jamais permanent (1.10.0)
+  assert.doesNotMatch(css, /\.swipe-track \{[^}]*will-change: transform;/s);
+  assert.match(css, /\.swipe-track \{[^}]*backface-visibility: hidden;/s);
+  assert.match(app, /track\.style\.willChange = 'transform'/);
+});
+
+test('fluidite 1.10.0 : fenetre de montage actif et voisins, pre-montage idle', () => {
+  assert.match(app, /const \[mountedPanels, setMountedPanels\]/);
+  for (let i = 0; i < 6; i += 1) {
+    assert.match(app, new RegExp(`mountedPanels\\.includes\\(${i}\\)`));
+  }
+  assert.match(app, /activeSectionIndex - 1, activeSectionIndex, activeSectionIndex \+ 1/);
+  assert.match(app, /window\.setTimeout/);
+  assert.match(css, /content-visibility: auto;/);
+  assert.doesNotMatch(headerBlur, /backdrop-blur/);
+});
+
+test('son intro 1.10.0 : cliquetis actifs par defaut, autoplay natif Android', () => {
+  assert.match(app, /des_etoiles_intro_son_v2/);
+  assert.match(app, /getItem\(INTRO_SOUND_STORAGE_KEY\) !== 'off'/);
+  assert.match(intro, /video\.volume = 0\.55/);
+  assert.match(mainActivity, /setMediaPlaybackRequiresUserGesture\(false\)/);
 });

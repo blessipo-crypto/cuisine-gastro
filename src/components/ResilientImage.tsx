@@ -43,6 +43,7 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
       style={style}
       loading="lazy"
       decoding="async"
+      fetchPriority="low"
     />
   );
 };

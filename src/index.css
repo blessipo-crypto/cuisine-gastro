@@ -264,7 +264,9 @@ html.dark svg g[stroke="#E5E2DC"] {
   width: 100%;
   height: 100%;
   min-height: 0;
-  will-change: transform;
+  /* Pas de will-change permanent : la piste fait 600 % de large, une
+     couche GPU permanente force la rasterisation des 6 panneaux.
+     App.tsx pose will-change pendant le geste puis le retire. */
   backface-visibility: hidden;
 }
 
@@ -281,6 +283,21 @@ html.dark svg g[stroke="#E5E2DC"] {
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
+}
+
+/* Cartes hors ecran : ni layout ni peinture tant qu'elles sont loin du
+   viewport (vertical comme horizontal), taille intrinseque memorisee. */
+.swipe-tab-panel article {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 480px;
+}
+
+/* Tactile : pas d'etat hover colle apres un tap, qui declenchait ombres
+   et zooms d'images pendant le sliding. */
+@media (hover: none) {
+  .group:hover img {
+    transform: none !important;
+  }
 }
 
 /* Sliding Gold/Carmine Tab Indicator */

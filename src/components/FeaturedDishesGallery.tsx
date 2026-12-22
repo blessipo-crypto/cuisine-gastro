@@ -58,7 +58,7 @@ export const FeaturedDishesGallery: React.FC<FeaturedDishesGalleryProps> = ({
             return (
               <article
                 key={chef.id}
-                className="group border border-[#E5E2DC] bg-[#FAF9F6] flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#B89758]/70 hover:shadow-[0_18px_40px_-16px_rgba(20,20,19,0.08)]"
+                className="group border border-[#E5E2DC] bg-[#FAF9F6] flex flex-col justify-between transition-colors duration-300 ease-out hover:border-[#B89758]/70"
               >
                 <div>
                   {/* Strict 4:3 Dish Photo Aspect Ratio with object-cover */}

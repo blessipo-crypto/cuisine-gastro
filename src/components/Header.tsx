@@ -141,7 +141,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header
       style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
-      className="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E5E2DC] transition-all duration-300"
+      className="sticky top-0 z-40 bg-[#FAF9F6] border-b border-[#E5E2DC]"
     >
       {/* Top Bar: Brand Wordmark + Desktop Section Tabs + Dark Mode/Fullscreen/Carnet/Courses Actions */}
       <div className="max-w-[1340px] mx-auto px-3 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
