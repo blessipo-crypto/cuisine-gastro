@@ -2,11 +2,12 @@ import { Chef } from '../types/chef';
 import { CHEFS_DATA } from './chefs';
 import { WORLD_CHEFS_DATA } from './worldRestaurants';
 import { LOT1_MONOGRAPHIES } from './lot1Monographies';
+import { LOT2_MONOGRAPHIES } from './lot2Monographies';
 import { resolveChefRegion } from './regions';
 
 // Combine core monographs and expanded global Michelin-starred establishments without circular imports
 const seenIds = new Set<string>();
-export const ALL_CHEFS_DATA: Chef[] = [...CHEFS_DATA, ...LOT1_MONOGRAPHIES, ...WORLD_CHEFS_DATA]
+export const ALL_CHEFS_DATA: Chef[] = [...CHEFS_DATA, ...LOT1_MONOGRAPHIES, ...LOT2_MONOGRAPHIES, ...WORLD_CHEFS_DATA]
   .filter((chef) => {
     if (seenIds.has(chef.id)) return false;
     seenIds.add(chef.id);
