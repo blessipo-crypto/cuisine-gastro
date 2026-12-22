@@ -6,27 +6,51 @@ const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const index = read('index.html');
 const css = read('src/index.css');
 const intro = read('src/components/IntroOverlay.tsx');
+const header = read('src/components/Header.tsx');
 const app = read('src/App.tsx');
 
-test('viewport verrouille : pas de zoom/pan horizontal dans la WebView (1.9.6)', () => {
+test('viewport verrouille : pas de zoom/pan parasite dans la WebView', () => {
   assert.match(index, /width=device-width, initial-scale=1\.0, maximum-scale=1\.0, user-scalable=no/);
 });
 
-test('html, body et #root clips horizontalement, sans overscroll lateral', () => {
-  assert.ok((css.match(/overflow-x: clip;/g) ?? []).length >= 3);
-  assert.ok((css.match(/overscroll-behavior-x: none;/g) ?? []).length >= 3);
-  assert.match(css, /#root \{\s+width: 100%;\s+max-width: 100%;/);
+test('page figee sans verrou qui tue le geste interne (regression 1.9.6)', () => {
+  assert.doesNotMatch(css, /overflow-x: clip;/);
+  assert.doesNotMatch(css, /overscroll-behavior-x: none;/);
+  assert.match(css, /#root \{\s+width: 100%;\s+max-width: 100%;\s+height: 100dvh;/);
+  assert.match(app, /h-\[100dvh\] w-full max-w-full flex flex-col[^"]*overflow-hidden/);
 });
 
-test('intro centree sans 100vw, gestes horizontaux neutralises', () => {
+test('intro centree sans 100vw, tap Passer/Entrer fiable', () => {
   assert.doesNotMatch(intro, /100vw/);
   assert.match(intro, /min\(100%, calc\(100dvh \* 9 \/ 16\)\)/);
-  assert.match(intro, /overflow-hidden touch-none/);
+  assert.match(intro, /overflow-hidden touch-manipulation/);
+  assert.doesNotMatch(intro, /touch-none/);
 });
 
-test('racine app et conteneur swipe bornes a la largeur ecran', () => {
-  assert.match(app, /h-\[100dvh\] w-full max-w-full/);
-  assert.match(app, /flex-1 min-w-0 max-w-full swipe-tabs-container/);
-  assert.match(css, /\.swipe-tabs-container \{[^}]*max-width: 100%;[^}]*min-width: 0;/s);
-  assert.match(css, /\.swipe-tab-panel \{[^}]*max-width: 100%;/s);
+test('sliding controle : piste translatee, plus de scroll-snap natif', () => {
+  assert.doesNotMatch(css, /scroll-snap-type/);
+  assert.match(css, /\.swipe-tabs-container \{[^}]*overflow: hidden;[^}]*touch-action: pan-y;/s);
+  assert.match(css, /\.swipe-track \{[^}]*display: flex;[^}]*height: 100%;/s);
+  assert.match(css, /\.swipe-tab-panel \{[^}]*overflow-y: auto;[^}]*touch-action: pan-y;/s);
+  assert.match(app, /className="swipe-track"/);
+  assert.match(app, /translate3d\(calc\(\$\{-activeSectionIndex \* 100\}%/);
+});
+
+test('gestes : axe verrouille, seuil, extremites, carrousels ignores', () => {
+  assert.match(app, /onTouchStart=\{handleSwipeTouchStart\}/);
+  assert.match(app, /onTouchMove=\{handleSwipeTouchMove\}/);
+  assert.match(app, /onTouchEnd=\{handleSwipeTouchEnd\}/);
+  assert.match(app, /Math\.abs\(dx\) > Math\.abs\(dy\) \* 1\.2/);
+  assert.match(app, /const threshold = 56;/);
+  assert.match(app, /dx \* 0\.35/);
+  assert.match(app, /closest\('\.nested-carousel, input, select, textarea/);
+  assert.match(app, /suppressClickUntilRef/);
+});
+
+test('navigation onglets sans scroll natif, barre mobile non interceptee', () => {
+  assert.doesNotMatch(app, /mainSwipeRef/);
+  assert.doesNotMatch(app, /scroll-snap/);
+  assert.match(app, /const handleSelectSection = \(section: MainSectionTab\)/);
+  assert.doesNotMatch(header, /onTouchStart=\{\(e\) => e\.stopPropagation\(\)\}/);
+  assert.match(header, /nested-carousel/);
 });

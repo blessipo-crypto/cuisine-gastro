@@ -303,8 +303,6 @@ export const Header: React.FC<HeaderProps> = ({
           ref={mobileNavRef}
           role="tablist"
           aria-label="Sélection des rubriques de Des étoiles à l’assiette (glissez ou touchez)"
-          onTouchStart={(e) => e.stopPropagation()}
-          onTouchMove={(e) => e.stopPropagation()}
           className="relative max-w-[1340px] mx-auto px-3 sm:px-8 pt-1.5 pb-2 flex items-center gap-2 overflow-x-auto no-scrollbar nested-carousel"
         >
           {MAIN_SECTION_TABS.map((tab, idx) => {
