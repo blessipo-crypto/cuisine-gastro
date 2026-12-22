@@ -147,7 +147,7 @@ export const Header: React.FC<HeaderProps> = ({
             <MichelinStarIcon className="w-3.5 h-3.5" variant="carmine" />
           </span>
           <span className="font-serif text-lg sm:text-2xl lg:text-[24px] font-medium tracking-tight text-[#141413]">
-            Atlas des Chefs Étoilés
+            Des étoiles à l’assiette
           </span>
         </button>
 
@@ -155,7 +155,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div
           ref={desktopNavRef}
           role="tablist"
-          aria-label="Rubriques principales de l'Atlas"
+          aria-label="Rubriques principales de Des étoiles à l’assiette"
           className="hidden xl:flex relative items-center gap-2 py-1"
         >
           {MAIN_SECTION_TABS.map((tab, idx) => {
@@ -296,7 +296,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div
           ref={mobileNavRef}
           role="tablist"
-          aria-label="Sélection des rubriques de l'Atlas (glissez ou touchez)"
+          aria-label="Sélection des rubriques de Des étoiles à l’assiette (glissez ou touchez)"
           onTouchStart={(e) => e.stopPropagation()}
           onTouchMove={(e) => e.stopPropagation()}
           className="relative max-w-[1340px] mx-auto px-3 sm:px-8 pt-1.5 pb-2 flex items-center gap-2 overflow-x-auto no-scrollbar nested-carousel"

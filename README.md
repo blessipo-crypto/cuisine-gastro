@@ -1,6 +1,6 @@
-# Atlas des Chefs Étoilés
+# Des étoiles à l’assiette
 
-Une encyclopédie gastronomique, franche et directe. Sans chichis — avec, quand même, une pincée de poésie : la cuisine, c'est aussi du rêve.
+Une encyclopédie gastronomique, franche et directe. *(Anciennement « Atlas des Chefs Étoilés ».)* Sans chichis — avec, quand même, une pincée de poésie : la cuisine, c'est aussi du rêve.
 
 On y cherche par thème, par cuisine, par chef. Chaque fiche va à l'essentiel : biographie, vignette, cursus, restaurant où le chef exerce, recettes phares et techniques utilisées. Assez technique pour les cuisiniers qui savent déjà, assez clair pour ceux qui veulent apprendre.
 

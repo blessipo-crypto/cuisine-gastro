@@ -20,8 +20,8 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: '/',
-          name: 'Atlas des Chefs Étoilés',
-          short_name: 'Atlas Chefs',
+          name: 'Des étoiles à l’assiette',
+          short_name: 'Des étoiles',
           description:
             'Encyclopédie gastronomique mondiale des chefs et restaurants étoilés, recettes phares, fiches techniques et galeries interactives.',
           theme_color: '#1C1917',
