@@ -41,6 +41,11 @@ export const ChefCard: React.FC<ChefCardProps> = ({
             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/85 via-[#141413]/20 to-transparent" />
+          {chef.illustrationLabel && (
+            <span className="absolute bottom-4 right-4 px-2.5 py-1 bg-[#141413]/70 text-[#FAF9F6] border border-white/20 text-[10px] uppercase tracking-[0.16em]">
+              {chef.illustrationLabel}
+            </span>
+          )}
 
           {/* Top-left Distinction Ribbon on Image */}
           <div className="absolute top-4 left-4 px-3 py-1.5 bg-[#FAF9F6]/95 backdrop-blur-xs border border-[#E5E2DC] flex items-center gap-2">
@@ -147,6 +152,11 @@ export const ChefCard: React.FC<ChefCardProps> = ({
           <p className="mt-0.5 font-serif italic text-lg text-[#5C5B57] line-clamp-1">
             {chef.restaurant}
           </p>
+          {chef.houseStatus && (
+            <p className="mt-2 inline-flex px-2.5 py-1 border border-[#B89758] text-[#9E1B24] text-[10px] uppercase tracking-[0.14em] font-medium">
+              {chef.houseStatus}
+            </p>
+          )}
 
           {/* 3. Discrete Location & Culinary Style */}
           <div className="mt-3 pt-3 border-t border-[#E5E2DC] flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.14em] text-[#5C5B57]">

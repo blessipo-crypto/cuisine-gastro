@@ -20,7 +20,9 @@ Disons-le franchement : c'est une **sélection curatée, pas un atlas exhaustif*
 
 Le Michelin reste la source officielle pour les étoiles. Les fiches sont écrites dans nos mots, à partir des faits : on ne copie ni leurs textes, ni leurs photos, ni leur base.
 
-État actuel, sans détour : **26 monographies complètes** et **80 fiches courtes « À compléter »**. Les 80 affichent ce qu'on sait (chef, maison, étoiles, ville, spécialités, résumé, maisons formatrices, coordonnées) et rien d'autre : pas de recette par gabarit, pas de fiche technique empruntée à un autre chef, pas de photo recyclée, pas de plat présenté avant vérification. Les sections Grandes Recettes et Plats Signatures ne contiennent que les 26 monographies.
+État actuel, sans détour : **30 monographies** et **78 fiches courtes « À compléter »** (108 chefs). Les 78 affichent ce qu'on sait (chef, maison, étoiles, ville, spécialités, résumé, maisons formatrices, coordonnées) et rien d'autre : pas de recette par gabarit, pas de fiche technique empruntée à un autre chef, pas de photo recyclée, pas de plat présenté avant vérification. Les sections Grandes Recettes et Plats Signatures ne contiennent que les monographies.
+
+**Lot 1 de vérification (1.3.0)** : Gérald Passédat et Édouard Loubet en monographies de parcours datées (maison historique, étoiles avec années, statut actuel dit franchement), Hugo Roellinger et Ronan Kervarrec promus depuis « À compléter ». Chaque fiche du lot porte ses sources avec liens et date de vérification, affichées en bas de fiche (« Vérifié le … · Sources »). Plat signature seulement quand une source le nomme ; recette présentée comme reconstruction technique dans nos mots. Images du lot : illustrations IA originales étiquetées « Illustration », inspirées de l'esprit des plats, jamais copiées d'une photo — les vraies photos restent sur les sites officiels des maisons, liés depuis les fiches. Olivier Bellin : fiche gardée, statut corrigé « fermé en 2026 », monographie de parcours à venir.
 
 La vérification des données (étoiles, restaurants, adresses, cursus, plats) se fait ensuite par lots, avec sources et dates — c'est la tranche 3. Chaque lot vérifié fait passer des fiches de « À compléter » à monographie.
 
@@ -61,5 +63,5 @@ Les assets web copiés dans `android/app/src/main/assets/public/` sont régéné
 
 1. **Base propre** — hygiène du repo, dépendances, README, version. *(fait, 1.1.0)*
 2. **Honnêteté des fiches** — plus aucune recette par gabarit présentée comme plat signature ; 80 fiches courtes « À compléter », sans photo ni plat avant vérification. *(fait, 1.2.0)*
-3. **Vérification des données** — par lots, fiches sourcées et datées, écrites dans nos mots.
+3. **Vérification des données** — par lots, fiches sourcées et datées, écrites dans nos mots. *(lot 1 fait, 1.3.0 : Passédat, Loubet, Roellinger, Kervarrec ; lots suivants en alternant France et monde. À venir aussi : la Villa Madie à Cassis, avec les photos personnelles de Phil.)*
 4. **Distribution propre signée** — un APK signé, installable et mettable à jour proprement.
