@@ -44,7 +44,7 @@ export const IntroOverlay: React.FC<IntroOverlayProps> = ({ soundOn, onEnter }) 
 
   return (
     <div
-      className="fixed inset-0 z-[70] bg-black flex items-center justify-center"
+      className="fixed inset-0 z-[70] bg-black flex items-center justify-center overflow-hidden touch-none"
       role="dialog"
       aria-modal="true"
       aria-label="Intro Des étoiles à l’assiette — touchez pour passer"
@@ -53,7 +53,7 @@ export const IntroOverlay: React.FC<IntroOverlayProps> = ({ soundOn, onEnter }) 
       {/* Cadre 9/16 centré sur fond noir : verticale téléphone, jamais étirée sur PC */}
       <div
         className="relative aspect-[9/16] max-h-full"
-        style={{ width: 'min(100vw, calc(100dvh * 9 / 16))' }}
+        style={{ width: 'min(100%, calc(100dvh * 9 / 16))', maxWidth: '100%' }}
       >
         <video
           ref={videoRef}

@@ -636,7 +636,7 @@ export default function App() {
           <p className="text-base text-[#5C5B57] max-w-md leading-[1.5]">
             Glissez horizontalement l’écran ou sélectionnez un onglet pour parcourir les rubriques.
           </p>
-          <p className="text-xs text-[#5C5B57]">Version 1.9.5</p>
+          <p className="text-xs text-[#5C5B57]">Version 1.9.6</p>
           <blockquote className="pt-3 max-w-md">
             <p className="font-serif italic text-base leading-[1.55] text-[#141413]">
               « le plat il est plus qu’à moi parce qu’il a été conçu par mon cerveau, il vient de
@@ -705,7 +705,7 @@ export default function App() {
   );
 
   return (
-    <div className="h-[100dvh] flex flex-col bg-[#FAF9F6] text-[#141413] overflow-hidden">
+    <div className="h-[100dvh] w-full max-w-full flex flex-col bg-[#FAF9F6] text-[#141413] overflow-hidden">
       {showIntro && (
         <IntroOverlay soundOn={introSound} onEnter={() => setShowIntro(false)} />
       )}
@@ -735,7 +735,7 @@ export default function App() {
         ref={mainSwipeRef}
         onScroll={handleMainSwipeScroll}
         aria-label="Vues principales de Des étoiles à l’assiette (glissement horizontal)"
-        className="flex-1 swipe-tabs-container"
+        className="flex-1 min-w-0 max-w-full swipe-tabs-container"
       >
         {/* PANEL 1: CHEFS & MAISONS ÉTOILÉES */}
         <div
