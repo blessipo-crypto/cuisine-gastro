@@ -265,6 +265,7 @@ html.dark svg g[stroke="#E5E2DC"] {
   height: 100%;
   min-height: 0;
   will-change: transform;
+  backface-visibility: hidden;
 }
 
 /* Individual Tab View Panel with independent vertical scroll */
