@@ -1,4 +1,4 @@
-import { Chef, CuisineCategory } from '../types/chef';
+import { Chef, CuisineCategory, SignatureRecipe } from '../types/chef';
 import { CHEF_TECHNICAL_META } from './chefTechnicalMeta';
 import { CHEF_CONTACT_META } from './chefContactMeta';
 
@@ -111,8 +111,8 @@ export const CUISINE_INDEX_CATEGORIES: {
   },
 ];
 
-type RawChef = Omit<Chef, 'phone' | 'website' | 'signatureRecipe'> & {
-  signatureRecipe: Omit<Chef['signatureRecipe'], 'techniquesUsed' | 'technicalSheet'>;
+type RawChef = Omit<Chef, 'phone' | 'website' | 'signatureRecipe' | 'ficheStatus'> & {
+  signatureRecipe: Omit<SignatureRecipe, 'techniquesUsed' | 'technicalSheet'>;
 };
 
 const RAW_CHEFS_DATA: RawChef[] = [
@@ -3024,6 +3024,7 @@ export const CHEFS_DATA: Chef[] = RAW_CHEFS_DATA.map((chef) => {
   const contactMeta = CHEF_CONTACT_META[chef.id];
   return {
     ...chef,
+    ficheStatus: 'monographie' as const,
     phone: contactMeta?.phone ?? '',
     website: contactMeta?.website ?? '',
     signatureRecipe: {

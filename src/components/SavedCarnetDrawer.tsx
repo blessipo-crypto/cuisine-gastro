@@ -82,13 +82,19 @@ export const SavedCarnetDrawer: React.FC<SavedCarnetDrawerProps> = ({
                 className="bg-white border border-[#E5E2DC] overflow-hidden transition-colors hover:border-[#B89758]/60"
               >
                 <div className="flex gap-4 p-4">
-                  <div className="w-20 aspect-[4/5] bg-[#F3F1EC] overflow-hidden shrink-0">
-                    <ResilientImage
-                      src={chef.signatureRecipe.gallery[0].url}
-                      alt={chef.signatureRecipe.title}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
+                  {chef.signatureRecipe ? (
+                    <div className="w-20 aspect-[4/5] bg-[#F3F1EC] overflow-hidden shrink-0">
+                      <ResilientImage
+                        src={chef.signatureRecipe.gallery[0].url}
+                        alt={chef.signatureRecipe.title}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  ) : (
+                    <div className="w-20 aspect-[4/5] bg-[#FAF9F6] border border-[#E5E2DC] shrink-0 flex items-center justify-center px-1 text-center">
+                      <span className="text-[9px] uppercase tracking-[0.14em] text-[#9E1B24] font-medium">À compléter</span>
+                    </div>
+                  )}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                       <MichelinStars
@@ -107,9 +113,11 @@ export const SavedCarnetDrawer: React.FC<SavedCarnetDrawerProps> = ({
                     <p className="font-serif italic text-sm text-[#5C5B57] truncate">
                       {chef.restaurant}
                     </p>
-                    <p className="text-sm text-[#141413] mt-1.5 line-clamp-1">
-                      {chef.signatureRecipe.title}
-                    </p>
+                    {chef.signatureRecipe && (
+                      <p className="text-sm text-[#141413] mt-1.5 line-clamp-1">
+                        {chef.signatureRecipe.title}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -124,16 +132,18 @@ export const SavedCarnetDrawer: React.FC<SavedCarnetDrawerProps> = ({
                   </button>
 
                   <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onSelectChef(chef, 'recipe');
-                        onClose();
-                      }}
-                      className="min-h-[48px] px-2.5 inline-flex items-center text-xs uppercase tracking-[0.14em] font-medium text-[#5C5B57] hover:text-[#141413] cursor-pointer"
-                    >
-                      Partition
-                    </button>
+                    {chef.signatureRecipe && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onSelectChef(chef, 'recipe');
+                          onClose();
+                        }}
+                        className="min-h-[48px] px-2.5 inline-flex items-center text-xs uppercase tracking-[0.14em] font-medium text-[#5C5B57] hover:text-[#141413] cursor-pointer"
+                      >
+                        Partition
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => {
@@ -142,7 +152,7 @@ export const SavedCarnetDrawer: React.FC<SavedCarnetDrawerProps> = ({
                       }}
                       className="min-h-[48px] px-2.5 inline-flex items-center gap-1 text-xs uppercase tracking-[0.14em] font-medium text-[#141413] hover:text-[#9E1B24] cursor-pointer"
                     >
-                      <span>Monographie</span>
+                      <span>{chef.ficheStatus === 'a-completer' ? 'Fiche' : 'Monographie'}</span>
                       <ArrowUpRight className="w-4 h-4 text-[#B89758]" strokeWidth={1.35} aria-hidden="true" />
                     </button>
                   </div>

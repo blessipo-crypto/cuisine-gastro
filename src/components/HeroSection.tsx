@@ -3,19 +3,19 @@ import { MichelinStarIcon } from './MichelinStars';
 import { MainSectionTab } from './Header';
 
 interface HeroSectionProps {
-  totalChefs: number;
+  totalMonographies: number;
+  totalACompleter: number;
   totalStars: number;
   totalLocations: number;
-  totalGalleryImages: number;
   onSelectSection: (section: MainSectionTab) => void;
   onOpenFeaturedChef: () => void;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
-  totalChefs,
+  totalMonographies,
+  totalACompleter,
   totalStars,
   totalLocations,
-  totalGalleryImages,
   onSelectSection,
   onOpenFeaturedChef,
 }) => {
@@ -36,9 +36,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </h1>
 
             <p className="mt-2.5 text-base leading-[1.55] text-[#5C5B57] max-w-2xl">
-              Sélectionnez un onglet ci-dessous pour parcourir les chefs étoilés, leurs recettes
-              signatures, leurs galeries photographiques et leurs gestes techniques sans défilement
-              superflu.
+              Sélection curatée, pas un atlas exhaustif. {totalMonographies} monographies
+              complètes, {totalACompleter} fiches courtes à compléter — sans recette inventée,
+              sans photo empruntée. Le reste viendra après vérification, par lots.
             </p>
           </div>
 
@@ -47,10 +47,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="flex items-center gap-5 sm:gap-6">
               <div>
                 <p className="font-serif text-2xl sm:text-3xl font-medium text-[#141413] tabular-nums leading-none">
-                  {totalChefs}
+                  {totalMonographies}
                 </p>
                 <p className="mt-1 text-[10px] uppercase tracking-[0.15em] text-[#5C5B57]">
-                  Maisons
+                  Monographies
                 </p>
               </div>
 
@@ -83,10 +83,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
               <div className="hidden sm:block">
                 <p className="font-serif text-2xl sm:text-3xl font-medium text-[#B89758] tabular-nums leading-none">
-                  {totalGalleryImages}
+                  {totalACompleter}
                 </p>
                 <p className="mt-1 text-[10px] uppercase tracking-[0.15em] text-[#5C5B57]">
-                  Planches
+                  À compléter
                 </p>
               </div>
             </div>

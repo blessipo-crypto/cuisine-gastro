@@ -419,8 +419,8 @@ export default function App() {
             chef.country,
             chef.cuisineType,
             chef.specialties.join(' '),
-            chef.signatureRecipe.title,
-            chef.signatureRecipe.ingredients.map((i) => i.name).join(' '),
+            chef.signatureRecipe?.title ?? '',
+            chef.signatureRecipe?.ingredients.map((i) => i.name).join(' ') ?? '',
             String(chef.starYear),
           ].join(' ')
         );
@@ -470,10 +470,11 @@ export default function App() {
     []
   );
 
-  const totalGalleryImages = useMemo(
-    () => ALL_CHEFS_DATA.reduce((sum, chef) => sum + chef.signatureRecipe.gallery.length, 0),
+  const monographChefs = useMemo(
+    () => ALL_CHEFS_DATA.filter((chef) => chef.ficheStatus === 'monographie'),
     []
   );
+  const totalACompleter = ALL_CHEFS_DATA.length - monographChefs.length;
 
   const handleResetFilters = () => {
     setSearchQuery('');
@@ -582,7 +583,7 @@ export default function App() {
           <p className="text-base text-[#5C5B57] max-w-md leading-[1.5]">
             Glissez horizontalement l’écran ou sélectionnez un onglet pour parcourir les rubriques.
           </p>
-          <p className="text-xs text-[#5C5B57]">Version 1.1.0</p>
+          <p className="text-xs text-[#5C5B57]">Version 1.2.0</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-xs uppercase tracking-[0.15em] text-[#5C5B57]">
@@ -647,10 +648,10 @@ export default function App() {
           {/* In Fullscreen mode, hide HeroSection and SearchAndIndexBar to maximize reading space */}
           {!isFullscreen && (
             <HeroSection
-              totalChefs={ALL_CHEFS_DATA.length}
+              totalMonographies={monographChefs.length}
+              totalACompleter={totalACompleter}
               totalStars={totalStars}
               totalLocations={departments.length}
-              totalGalleryImages={totalGalleryImages}
               onSelectSection={handleSelectSection}
               onOpenFeaturedChef={() => {
                 const pic =
@@ -912,7 +913,7 @@ export default function App() {
           className="swipe-tab-panel h-full pb-safe-bottom-nav"
         >
           <BestRecipesByCategorySection
-            chefs={ALL_CHEFS_DATA}
+            chefs={monographChefs}
             onSelectRecipe={(chef) => handleOpenChef(chef, 'recipe')}
             onSelectGallery={(chef) => handleOpenChef(chef, 'gallery')}
           />
@@ -929,7 +930,7 @@ export default function App() {
           className="swipe-tab-panel h-full pb-safe-bottom-nav"
         >
           <FeaturedDishesGallery
-            chefs={ALL_CHEFS_DATA}
+            chefs={monographChefs}
             onSelectDishGallery={(chef) => handleOpenChef(chef, 'gallery')}
             onSelectDishRecipe={(chef) => handleOpenChef(chef, 'recipe')}
           />
@@ -946,7 +947,7 @@ export default function App() {
           className="swipe-tab-panel h-full pb-safe-bottom-nav"
         >
           <TechniquesGlossarySection
-            chefs={ALL_CHEFS_DATA}
+            chefs={monographChefs}
             onSelectChefRecipe={(chef) => handleOpenChef(chef, 'recipe')}
           />
           {renderPanelFooter()}

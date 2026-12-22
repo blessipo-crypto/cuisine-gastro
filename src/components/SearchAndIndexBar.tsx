@@ -402,7 +402,7 @@ export const SearchAndIndexBar: React.FC<SearchAndIndexBarProps> = ({
               htmlFor="chef-search-input"
               className="block text-[11px] uppercase tracking-[0.16em] font-medium text-[#5C5B57] mb-2"
             >
-              Recherche rapide (Chef, Maison, Ville, Plat signature ou Ingrédient)
+              Recherche rapide (Chef, Maison, Ville, Spécialité, ou plat des monographies)
             </label>
             <div className="relative flex items-center">
               <Search
@@ -904,7 +904,7 @@ export const SearchAndIndexBar: React.FC<SearchAndIndexBarProps> = ({
 
           <div className="pt-4 border-t border-[#E5E2DC]">
             <p className="text-[11px] uppercase tracking-[0.18em] text-[#5C5B57] mb-2.5">
-              Signatures & Produits d’Exception :
+              Spécialités & Produits :
             </p>
             <div
               onTouchStart={stopNestedTouch}

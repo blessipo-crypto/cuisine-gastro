@@ -85,8 +85,11 @@ export interface SignatureRecipe {
   technicalSheet: TechnicalSheet;
 }
 
+export type FicheStatus = 'monographie' | 'a-completer';
+
 export interface Chef {
   id: string;
+  ficheStatus: FicheStatus;
   name: string;
   nationality: string;
   birthYear: number;
@@ -98,7 +101,7 @@ export interface Chef {
   greenStar?: boolean;
   starYear: number;
   firstStarYear: number;
-  starHistory: StarTimelineItem[];
+  starHistory?: StarTimelineItem[];
   city: string;
   departmentCode: string;
   departmentName: string;
@@ -109,6 +112,7 @@ export interface Chef {
   specialties: string[];
   quote: string;
   biography: string[];
-  culinaryJourney: CareerMilestone[];
-  signatureRecipe: SignatureRecipe;
+  culinaryJourney?: CareerMilestone[];
+  formerHouses?: string;
+  signatureRecipe?: SignatureRecipe;
 }

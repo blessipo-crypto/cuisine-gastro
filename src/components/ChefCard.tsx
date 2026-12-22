@@ -20,13 +20,15 @@ export const ChefCard: React.FC<ChefCardProps> = ({
   onToggleSave,
   onSelectChef,
 }) => {
-  const coverImage = chef.signatureRecipe.gallery[0];
-  const totalTimeMinutes =
-    chef.signatureRecipe.prepTimeMinutes + chef.signatureRecipe.cookTimeMinutes;
+  const recipe = chef.signatureRecipe;
+  const coverImage = recipe?.gallery[0];
+  const totalTimeMinutes = recipe ? recipe.prepTimeMinutes + recipe.cookTimeMinutes : 0;
 
   return (
     <article className="group bg-white border border-[#E5E2DC] flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#B89758]/70 shadow-[0_6px_28px_-16px_rgba(20,20,19,0.06)] hover:shadow-[0_20px_44px_-18px_rgba(20,20,19,0.10)]">
       <div>
+        {recipe && coverImage ? (
+        <>
         {/* 4:5 Art-Gallery Portrait Ratio for Chef Card */}
         <div
           onClick={() => onSelectChef(chef, 'bio')}
@@ -34,8 +36,8 @@ export const ChefCard: React.FC<ChefCardProps> = ({
         >
           <ResilientImage
             src={coverImage.url}
-            alt={`${chef.name} — ${chef.signatureRecipe.title}`}
-            fallbackTitle={chef.signatureRecipe.title}
+            alt={`${chef.name} — ${recipe.title}`}
+            fallbackTitle={recipe.title}
             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/85 via-[#141413]/20 to-transparent" />
@@ -86,21 +88,47 @@ export const ChefCard: React.FC<ChefCardProps> = ({
                 Création Signature
               </p>
               <p className="font-serif italic text-lg leading-snug text-[#FAF9F6] line-clamp-2 mt-0.5">
-                {chef.signatureRecipe.title}
+                {recipe.title}
               </p>
               <p className="mt-1 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#E5E2DC] tabular-nums">
                 <Clock className="w-3 h-3 text-[#B89758]" strokeWidth={1.35} aria-hidden="true" />
                 <span>
-                  {totalTimeMinutes} min · {chef.signatureRecipe.difficulty}
+                  {totalTimeMinutes} min · {recipe.difficulty}
                 </span>
               </p>
             </div>
             <span className="font-mono text-[11px] text-[#E5E2DC] whitespace-nowrap shrink-0 inline-flex items-center gap-1">
               <Images className="w-3.5 h-3.5 text-[#B89758]" strokeWidth={1.35} aria-hidden="true" />
-              {chef.signatureRecipe.gallery.length}
+              {recipe.gallery.length}
             </span>
           </div>
         </div>
+        </>
+        ) : (
+          /* Fiche à compléter : aucune photo, en-tête sobre, badge franc */
+          <div className="relative bg-[#FAF9F6] border-b border-[#E5E2DC] px-6 sm:px-7 py-6 cursor-pointer" onClick={() => onSelectChef(chef, 'bio')}>
+            <div className="flex items-start justify-between gap-3">
+              <div className="px-3 py-1.5 bg-white border border-[#E5E2DC] flex items-center gap-2">
+                <MichelinStars stars={chef.stars} greenStar={chef.greenStar} size="xs" variant="carmine" />
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5C5B57] tabular-nums">{chef.starYear}</span>
+              </div>
+              <button
+                type="button"
+                onClick={(e) => { e.stopPropagation(); onToggleSave(chef.id); }}
+                aria-label={isSaved ? `Retirer ${chef.name} du carnet` : `Enregistrer ${chef.name} dans le carnet`}
+                className={`min-w-[48px] min-h-[48px] flex items-center justify-center border transition-all duration-300 cursor-pointer ${isSaved ? 'bg-[#9E1B24] text-[#FAF9F6] border-[#9E1B24]' : 'bg-white text-[#5C5B57] border-[#E5E2DC] hover:border-[#B89758] hover:text-[#141413]'}`}
+              >
+                <Bookmark className="w-4 h-4" strokeWidth={1.35} fill={isSaved ? 'currentColor' : 'none'} aria-hidden="true" />
+              </button>
+            </div>
+            <p className="mt-5 inline-flex px-3 py-1.5 border border-[#B89758] text-[#9E1B24] text-[11px] uppercase tracking-[0.18em] font-medium">
+              À compléter
+            </p>
+            <p className="mt-3 text-sm text-[#5C5B57] leading-relaxed">
+              Fiche courte : le chef, la maison, les étoiles. Plat, recette et photos viendront après vérification.
+            </p>
+          </div>
+        )}
 
         {/* Card Body: Strict Editorial Alignment */}
         <div className="p-6 sm:p-7">
@@ -165,40 +193,27 @@ export const ChefCard: React.FC<ChefCardProps> = ({
       </div>
 
       {/* Card Footer Actions (48px+ touch targets & 8px+ gap) */}
+      {recipe ? (
       <div className="px-5 sm:px-7 py-2.5 bg-[#FAF9F6] border-t border-[#E5E2DC] flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => onSelectChef(chef, 'gallery')}
-            className="min-h-[48px] px-2 inline-flex items-center text-[11px] uppercase tracking-[0.14em] font-medium text-[#5C5B57] hover:text-[#141413] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-          >
-            Galerie
-          </button>
-          <span className="text-[#E5E2DC]" aria-hidden="true">
-            ·
-          </span>
-          <button
-            type="button"
-            onClick={() => onSelectChef(chef, 'glossary')}
-            className="min-h-[48px] px-2 inline-flex items-center text-[11px] uppercase tracking-[0.14em] font-medium text-[#5C5B57] hover:text-[#141413] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-          >
-            Savoir-Faire ({chef.signatureRecipe.techniquesUsed.length})
-          </button>
+          <button type="button" onClick={() => onSelectChef(chef, 'gallery')} className="min-h-[48px] px-2 inline-flex items-center text-[11px] uppercase tracking-[0.14em] font-medium text-[#5C5B57] hover:text-[#141413] transition-colors cursor-pointer whitespace-nowrap shrink-0">Galerie</button>
+          <span className="text-[#E5E2DC]" aria-hidden="true">·</span>
+          <button type="button" onClick={() => onSelectChef(chef, 'glossary')} className="min-h-[48px] px-2 inline-flex items-center text-[11px] uppercase tracking-[0.14em] font-medium text-[#5C5B57] hover:text-[#141413] transition-colors cursor-pointer whitespace-nowrap shrink-0">Savoir-Faire ({recipe.techniquesUsed.length})</button>
         </div>
-
-        <button
-          type="button"
-          onClick={() => onSelectChef(chef, 'recipe')}
-          className="group/btn min-h-[48px] px-2 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.15em] font-medium text-[#141413] hover:text-[#9E1B24] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-        >
+        <button type="button" onClick={() => onSelectChef(chef, 'recipe')} className="group/btn min-h-[48px] px-2 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.15em] font-medium text-[#141413] hover:text-[#9E1B24] transition-colors cursor-pointer whitespace-nowrap shrink-0">
           <span>Recette</span>
-          <ArrowUpRight
-            className="w-3.5 h-3.5 text-[#B89758] transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
-            strokeWidth={1.35}
-            aria-hidden="true"
-          />
+          <ArrowUpRight className="w-3.5 h-3.5 text-[#B89758] transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" strokeWidth={1.35} aria-hidden="true" />
         </button>
       </div>
+      ) : (
+      <div className="px-5 sm:px-7 py-2.5 bg-[#FAF9F6] border-t border-[#E5E2DC] flex items-center justify-between gap-2">
+        <span className="text-[11px] uppercase tracking-[0.14em] text-[#5C5B57]">À compléter</span>
+        <button type="button" onClick={() => onSelectChef(chef, 'bio')} className="group/btn min-h-[48px] px-2 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.15em] font-medium text-[#141413] hover:text-[#9E1B24] transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          <span>Ouvrir la fiche</span>
+          <ArrowUpRight className="w-3.5 h-3.5 text-[#B89758] transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" strokeWidth={1.35} aria-hidden="true" />
+        </button>
+      </div>
+      )}
     </article>
   );
 };

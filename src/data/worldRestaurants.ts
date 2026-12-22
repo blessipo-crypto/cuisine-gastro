@@ -1,6 +1,4 @@
 import { Chef, ContinentZone, CuisineCategory, StarCount } from '../types/chef';
-import { ASSETS } from './chefs';
-import { CHEF_TECHNICAL_META } from './chefTechnicalMeta';
 
 interface CompactWorldRestaurant {
   id: string;
@@ -28,8 +26,6 @@ interface CompactWorldRestaurant {
   signatureDish: string;
   dishSubtitle: string;
   winePairing: string;
-  photoUrl: string;
-  templateMetaId: string;
 }
 
 const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
@@ -59,8 +55,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Extraction Moderne de Céleri-Rave, Truffe Noire & Jus Fermenté',
     dishSubtitle: 'Cryoconcentration végétale, émulsion iodée et lamelles de Melanosporum',
     winePairing: 'Chassagne-Montrachet 1er Cru Blanc',
-    photoUrl: ASSETS.hummRacines,
-    templateMetaId: 'daniel-humm',
   },
   {
     id: 'guy-savoy-monnaie',
@@ -87,8 +81,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Soupe d’Artichaut à la Truffe Noire & Brioche Feuilletée aux Champignons',
     dishSubtitle: 'Velouté profond d’artichaut poivrade, truffe râpée et beurre truffé',
     winePairing: 'Meursault « Les Charmes » 1er Cru',
-    photoUrl: ASSETS.viannayVolaille,
-    templateMetaId: 'nicolas-magaud-lyon-mathieu-viannay',
   },
   {
     id: 'jerome-banctel-gabriel',
@@ -115,8 +107,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Saint-Jacques de Plongée, Fleur de Cerisier & Bouillon Dashi Breton',
     dishSubtitle: 'Cuisson nacrée au binchotan et algues de Bretagne',
     winePairing: 'Puligny-Montrachet 1er Cru',
-    photoUrl: ASSETS.scallopCitrus,
-    templateMetaId: 'arnaud-donckele',
   },
   {
     id: 'kei-kobayashi',
@@ -143,8 +133,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Jardin de Légumes Croquants, Espuma de Saumon Fumé & Citron',
     dishSubtitle: 'Trente variétés de jeunes pousses, racines et crumble d’olives noires',
     winePairing: 'Sancerre Blanc « Chêne Marchand »',
-    photoUrl: ASSETS.botanicalTart,
-    templateMetaId: 'alain-passard',
   },
   {
     id: 'alain-ducasse-louis-xv',
@@ -171,8 +159,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Gamberoni de San Remo, Gelée de Poisson de Roche & Caviar',
     dishSubtitle: 'Crustacés crus de Ligurie et jus de têtes corsé au safran',
     winePairing: 'Cassis Blanc « Clos Sainte-Magdeleine »',
-    photoUrl: ASSETS.crennScallop,
-    templateMetaId: 'dominique-crenn',
   },
   {
     id: 'arnaud-lallement-assiette-champenoise',
@@ -199,8 +185,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Homard Bleu Breton « En Hommage à Mon Père » & Jus Acidulé',
     dishSubtitle: 'Chair nacrée rôtie au beurre et émulsion réduite au Champagne',
     winePairing: 'Champagne Krug Grande Cuvée ou Blanc de Noirs',
-    photoUrl: ASSETS.bacquieCabillaud,
-    templateMetaId: 'christophe-bacquie',
   },
   {
     id: 'gilles-goujon-vieux-puits',
@@ -227,8 +211,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Œuf Poule « Carrus » en Brioche Feuilletée & Cappuccino de Truffe Noire',
     dishSubtitle: 'Jaune coulant parfumé à la truffe Melanosporum et mouillette dorée',
     winePairing: 'Corbières-Boutenac Rouge de garde',
-    photoUrl: ASSETS.poultryTruffle,
-    templateMetaId: 'regis-jacques-marcon',
   },
   {
     id: 'georges-blanc-vonnas',
@@ -255,8 +237,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Poularde de Bresse AOP à la Crème, Morilles & Crêpes Vonnassiennes',
     dishSubtitle: 'Fricassée classique au vin jaune du Jura et crème double de Bresse',
     winePairing: 'Pouilly-Fuissé 1er Cru ou Château-Chalon',
-    photoUrl: ASSETS.viannayVolaille,
-    templateMetaId: 'nicolas-magaud-lyon-mathieu-viannay',
   },
   {
     id: 'glenn-viel-baumaniere',
@@ -284,8 +264,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Millefeuille de Légumes des Alpilles & Jus Concentré aux Cailloux d’Herbes',
     dishSubtitle: 'Potager bio de Baumanière et émulsion à l’huile d’olive vierge',
     winePairing: 'Les Baux-de-Provence Blanc « Château Romanin »',
-    photoUrl: ASSETS.colagrecoBetterave,
-    templateMetaId: 'mauro-colagreco',
   },
   {
     id: 'alexandre-couillon-marine',
@@ -313,8 +291,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Maquereau Brûlé au Charbon, Huître de Vendée & Crème de Pomme de Terre Bonnotte',
     dishSubtitle: 'Fumaison marine et réduction de coquillages de l’Atlantique',
     winePairing: 'Fiefs Vendéens Brem Blanc ou Muscadet Cru Goulaine',
-    photoUrl: ASSETS.rosierMerlu,
-    templateMetaId: 'christophe-hay-andree-rosier',
   },
   {
     id: 'christopher-coutanceau-la-rochelle',
@@ -342,8 +318,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Langoustine Royale de Charente, Émulsion de Carapaces & Citron Noir',
     dishSubtitle: 'Cuisson nacrée sur pierre chaude face à l’Atlantique',
     winePairing: 'Vin de Pays Charentais Blanc ou Savennières',
-    photoUrl: ASSETS.mazziaLangoustine,
-    templateMetaId: 'alexandre-mazzia',
   },
   {
     id: 'fabien-ferre-castellet',
@@ -371,8 +345,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Rouget Barbet de Méditerranée, Fenouil Confit & Bouillon Safrané',
     dishSubtitle: 'Écailles croustillantes et extraction iodée du littoral varois',
     winePairing: 'Bandol Blanc « Château de Pibarnon »',
-    photoUrl: ASSETS.bacquieCabillaud,
-    templateMetaId: 'christophe-bacquie',
   },
   {
     id: 'michel-guerard-eugenie',
@@ -399,8 +371,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Poulet Fermier des Landes Rôti au Feu de Bois & Jus aux Morilles',
     dishSubtitle: 'Cuisson à la broche de cheminée et herbes du jardin thermal',
     winePairing: 'Tursan Blanc « Baron de Bachen » ou Saint-Émilion Grand Cru',
-    photoUrl: ASSETS.poultryTruffle,
-    templateMetaId: 'regis-jacques-marcon',
   },
   {
     id: 'christophe-hay-fleur-de-loire',
@@ -428,8 +398,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Sandre de Loire Nacré, Beurre Blanc au Romorantin & Caviar de Sologne',
     dishSubtitle: 'Cuisson douce à l’unilatérale et légumes anciens du Val de Loire',
     winePairing: 'Cour-Cheverny Blanc « Romorantin »',
-    photoUrl: ASSETS.renautOmble,
-    templateMetaId: 'emmanuel-renaut',
   },
   {
     id: 'eric-pras-lameloise',
@@ -456,8 +424,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Pigeonneau de Bresse Rôti, Betterave de Bourgogne & Jus au Cassis',
     dishSubtitle: 'Cuisson rosée sur coffre et croustillant d’abats nobles',
     winePairing: 'Meursault ou Pommard 1er Cru « Les Rugiens »',
-    photoUrl: ASSETS.caminadaPigeonneau,
-    templateMetaId: 'andreas-caminada',
   },
   {
     id: 'yoann-conte-annecy',
@@ -485,8 +451,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Féra du Lac d’Annecy Nacrée, Émulsion de Sapin & Herbes des Aravis',
     dishSubtitle: 'Peau croustillante et fraîcheur acidulée d’oxalis alpin',
     winePairing: 'Savoie Jongieux Blanc « Jacquère »',
-    photoUrl: ASSETS.renautOmble,
-    templateMetaId: 'emmanuel-renaut',
   },
   {
     id: 'jean-sulpice-talloires',
@@ -513,8 +477,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Omble Chevalier de Talloires, Beurre Blanc au Génépi & Oseille',
     dishSubtitle: 'Chair nacrée et infusion végétale de haute montagne',
     winePairing: 'Chignin-Bergeron Vieilles Vignes',
-    photoUrl: ASSETS.renautOmble,
-    templateMetaId: 'emmanuel-renaut',
   },
   {
     id: 'stephanie-le-quellec-scene',
@@ -541,8 +503,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Noix de Saint-Jacques Dorée, Champagne & Caviar Osciètre',
     dishSubtitle: 'Saisie au beurre clarifié et sauce réduction marine',
     winePairing: 'Champagne Blanc de Blancs Grand Cru',
-    photoUrl: ASSETS.scallopCitrus,
-    templateMetaId: 'arnaud-donckele',
   },
   {
     id: 'helene-darroze-marsan',
@@ -569,8 +529,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Merlu de Ligne Basque, Chipirons & Crème au Piment d’Espelette',
     dishSubtitle: 'Hommage aux côtes atlantiques et aux pêcheurs basques',
     winePairing: 'Jurançon Sec « Domaine Cauhapé »',
-    photoUrl: ASSETS.rosierMerlu,
-    templateMetaId: 'christophe-hay-andree-rosier',
   },
   {
     id: 'nicolas-masse-sources-caudalie',
@@ -598,8 +556,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Pigeonneau Fumé aux Sarments de Vigne, Betterave & Jus Réduit',
     dishSubtitle: 'Cuisson rosée et accords bordelais subtils',
     winePairing: 'Pessac-Léognan Rouge « Château Smith Haut Lafitte »',
-    photoUrl: ASSETS.caminadaPigeonneau,
-    templateMetaId: 'andreas-caminada',
   },
   {
     id: 'florent-ladeyn-auberge-vert-mont',
@@ -627,8 +583,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Tarte de Racines des Flandres Fermentées & Huile d’Herbes Sauvages',
     dishSubtitle: 'Betteraves du Mont Noir et condiments lacto-fermentés',
     winePairing: 'Bière artisanale flamande de garde ou Cidre fermier',
-    photoUrl: ASSETS.botanicalTart,
-    templateMetaId: 'alain-passard',
   },
   {
     id: 'olivier-nasti-chambard',
@@ -655,8 +609,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Truite des Vosges Soufflée & Sabayon au Riesling Grand Cru',
     dishSubtitle: 'Mousseline fine et poireaux confits sur porcelaine alsacienne',
     winePairing: 'Riesling Grand Cru « Schlossberg »',
-    photoUrl: ASSETS.haeberlinSaumon,
-    templateMetaId: 'paul-pairet-marc-haeberlin',
   },
   {
     id: 'lionel-giraud-maison-saint-crescent',
@@ -683,8 +635,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Cabillaud Nacré d’Occitanie, Légumes du Jardin & Aïoli Safrané',
     dishSubtitle: 'Bouillon méditerranéen clair et fenouil confit',
     winePairing: 'La Clape Blanc « Château l’Hospitalet »',
-    photoUrl: ASSETS.bacquieCabillaud,
-    templateMetaId: 'christophe-bacquie',
   },
   {
     id: 'laurent-petit-julien-machet-annecy-courchevel',
@@ -711,8 +661,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Tartelette Cacao Cru, Sarrasin Torréfié & Emulsion Pralinée',
     dishSubtitle: 'Architecture pâtissière sans excès de sucre et herbes d’altitude',
     winePairing: 'Vin de Paille du Jura ou Rhum vieux agricole',
-    photoUrl: ASSETS.chocolateSouffle,
-    templateMetaId: 'jessica-prealpato',
   },
   {
     id: 'christophe-petit-chateau-gaillard-bordeaux-toulouse-michel-sarran',
@@ -739,8 +687,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Volaille Gasconne Rôtie aux Truffes & Morilles Sauvages',
     dishSubtitle: 'Jus corsé et légumes racines glacés du potager',
     winePairing: 'Fronton Rouge « Château Bellevue la Forêt »',
-    photoUrl: ASSETS.poultryTruffle,
-    templateMetaId: 'regis-jacques-marcon',
   },
   {
     id: 'guillaume-gomez-christophe-pelle-et-nantes-ludovic-pouzelgues',
@@ -767,8 +713,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Merlu Nacré de Loire-Atlantique, Coques & Crème d’Algues',
     dishSubtitle: 'Cuisson unilatérale et herbes des marais salants',
     winePairing: 'Muscadet Sèvre et Maine « Château-Thébaud »',
-    photoUrl: ASSETS.rosierMerlu,
-    templateMetaId: 'christophe-hay-andree-rosier',
   },
   {
     id: 'hugo-roellinger-coquillage',
@@ -796,8 +740,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Saint-Jacques de la Baie de Saint-Malo, Cidre Réduit & Poudre d’Algues',
     dishSubtitle: 'Épices corsaires et œufs de truite fumée',
     winePairing: 'Savennières ou Cidre du Domaine Bordatto',
-    photoUrl: ASSETS.crennScallop,
-    templateMetaId: 'dominique-crenn',
   },
   {
     id: 'ronan-kervarrec-saison-rennes',
@@ -824,8 +766,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Langoustine Bretonne Rôtie, Blé Noir & Jus Corsé aux Agrumes',
     dishSubtitle: 'Sauce extraction marine et beurre demi-sel de baratte',
     winePairing: 'Muscadet Cru Clisson ou Chardonnay breton',
-    photoUrl: ASSETS.arzakLangoustine,
-    templateMetaId: 'elena-arzak',
   },
   {
     id: 'olivier-bellin-glazicks-plomodiern',
@@ -852,8 +792,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Homard Bleu de Bretagne, Croustillant de Blé Noir & Jus de Carapaces au Sarrasin',
     dishSubtitle: 'Émulsion iodée au beurre demi-sel et tuile de sarrasin torréfié',
     winePairing: 'Savennières Roche aux Moines',
-    photoUrl: ASSETS.arzakLangoustine,
-    templateMetaId: 'christopher-coutanceau',
   },
   {
     id: 'jeremie-le-calvez-pomme-api',
@@ -880,8 +818,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Lieu Jaune de Ligne de Roscoff, Oignons Roses Confits & Beurre Blanc aux Algues',
     dishSubtitle: 'Nage légère aux agrumes et légumes primeurs du Léon',
     winePairing: 'Muscadet Sèvre et Maine sur lie',
-    photoUrl: ASSETS.rosierMerlu,
-    templateMetaId: 'arnaud-donckele',
   },
   {
     id: 'lionel-henaff-allium-quimper',
@@ -908,8 +844,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Langoustines Royales du Guilvinec, Bouillon d’Herbes Maritimes & Légumes Racines',
     dishSubtitle: 'Cuisson nacrée à la nacre et huile de livèche',
     winePairing: 'Menetou-Salon Blanc',
-    photoUrl: ASSETS.mazziaLangoustine,
-    templateMetaId: 'alexandre-mazzia',
   },
   {
     id: 'sebastien-martinez-rosmadec-pont-aven',
@@ -936,8 +870,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Turbot Sauvage de Concarneau Rôti sur l’Arête & Beurre Rouge aux Échalotes',
     dishSubtitle: 'Pommes fondantes au fumet de coquillages',
     winePairing: 'Meursault Blanc',
-    photoUrl: ASSETS.bacquieCabillaud,
-    templateMetaId: 'arnaud-donckele',
   },
   {
     id: 'mathieu-aumont-aux-pesked-saint-brieuc',
@@ -964,8 +896,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Noix de Saint-Jacques de la Baie de Saint-Brieuc Snackées, Panais & Émulsion Iodée',
     dishSubtitle: 'Jus de barbes infusé au cidre fermier et blé noir',
     winePairing: 'Chablis 1er Cru Montmains',
-    photoUrl: ASSETS.scallopCitrus,
-    templateMetaId: 'arnaud-donckele',
   },
   {
     id: 'nicolas-le-tirrand-ville-blanche-rospez',
@@ -992,8 +922,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Pigeonneau du Trégor Rôti sur le Coffre, Salsifis Caramélisés & Jus au Poivre Marin',
     dishSubtitle: 'Déclinaison d’abats nobles et condimenterie aux algues',
     winePairing: 'Gevrey-Chambertin',
-    photoUrl: ASSETS.caminadaPigeonneau,
-    templateMetaId: 'nicolas-magaud-lyon-mathieu-viannay',
   },
   {
     id: 'pierre-yves-le-guellec-coatguelen',
@@ -1020,8 +948,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Homard du Goëlo Poché au Beurre d’Algues & Velouté de Coco de Paimpol',
     dishSubtitle: 'Huile de corail et herbes du potager de Pléhédel',
     winePairing: 'Pouilly-Fumé Silex',
-    photoUrl: ASSETS.crennScallop,
-    templateMetaId: 'dominique-crenn',
   },
   {
     id: 'thierry-seychelles-roscanvec-vannes',
@@ -1048,8 +974,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Bar Sauvage du Golfe du Morbihan en Croûte de Sel aux Algues & Beurre Blanc',
     dishSubtitle: 'Fenouil braisé aux agrumes et jus iodé réduit',
     winePairing: 'Muscadet Cru Goulaine',
-    photoUrl: ASSETS.rosierMerlu,
-    templateMetaId: 'arnaud-donckele',
   },
   {
     id: 'mickael-le-meur-pressoir-saint-ave',
@@ -1076,8 +1000,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Pigeon Fermier du Morbihan Rôti, Croustillant de Cuisse & Jus Réduit au Cidre',
     dishSubtitle: 'Mousseline de panais au blé noir et figues rôties',
     winePairing: 'Côte-Rôtie',
-    photoUrl: ASSETS.poultryTruffle,
-    templateMetaId: 'nicolas-magaud-lyon-mathieu-viannay',
   },
   {
     id: 'herve-bourdon-grand-large-quiberon',
@@ -1104,8 +1026,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Saint-Pierre de Criée de Quiberon Maturé, Dashi d’Algues Nori & Coquillages',
     dishSubtitle: 'Cuisson nacrée sur peau et émulsion au citron confit',
     winePairing: 'Chablis Grand Cru Les Clos',
-    photoUrl: ASSETS.haeberlinSaumon,
-    templateMetaId: 'christopher-coutanceau',
   },
   {
     id: 'virginie-giboire-racines-rennes',
@@ -1132,8 +1052,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Langoustine Poêlée, Raviole de Céleri-Rave & Bouillon Citronnelle-Gingembre',
     dishSubtitle: 'Finesse aromatique et herbes du bassin rennais',
     winePairing: 'Sancerre Blanc Chavignol',
-    photoUrl: ASSETS.mazziaLangoustine,
-    templateMetaId: 'anne-sophie-pic',
   },
   {
     id: 'julien-lemarie-ima-rennes',
@@ -1160,8 +1078,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Chawanmushi aux Oursins de Bretagne & Dashi de Kombu de Roscoff',
     dishSubtitle: 'Flan salé soyeux, œufs de truite et huile de ciboulette',
     winePairing: 'Saké Junmai Daiginjo ou Champagne Extra-Brut',
-    photoUrl: ASSETS.japaneseKaiseki,
-    templateMetaId: 'yoshihiro-murata',
   },
   {
     id: 'mathieu-guibert-anne-de-bretagne',
@@ -1188,8 +1104,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Araignée de Mer de la Côte de Jade, Gelée de Crustacés & Plantes du Rivage',
     dishSubtitle: 'Salicorne, obione et condiment citron confit',
     winePairing: 'Muscadet Cru Clisson',
-    photoUrl: ASSETS.crennScallop,
-    templateMetaId: 'christopher-coutanceau',
   },
   {
     id: 'eric-guerin-mare-aux-oiseaux',
@@ -1216,8 +1130,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Anguille Fumée de Brière, Betterave Laquée & Raifort Frais',
     dishSubtitle: 'Contraste terre-marais et jus acide au sureau',
     winePairing: 'Coteaux du Layon sec ou Savennières',
-    photoUrl: ASSETS.colagrecoBetterave,
-    templateMetaId: 'mauro-colagreco',
   },
   {
     id: 'alexandre-bourdas-saquana-honfleur',
@@ -1244,8 +1156,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Pascade Normande à l’Huître de Saint-Vaast & Huile d’Herbes Maritimes',
     dishSubtitle: 'Soufflé croustillant et iode pure de la Manche',
     winePairing: 'Champagne Blanc de Blancs Extra-Brut',
-    photoUrl: ASSETS.scallopCitrus,
-    templateMetaId: 'sebastien-bras',
   },
   {
     id: 'olivier-da-silva-odas-rouen',
@@ -1272,8 +1182,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Saint-Jacques de Dieppe Rôties, Chou-Fleur Fumé & Sauce Cidre-Vanille',
     dishSubtitle: 'Contraste lacté et douceur acidulée de Normandie',
     winePairing: 'Cidre de Glace ou Pouilly-Fuissé',
-    photoUrl: ASSETS.renautOmble,
-    templateMetaId: 'emmanuel-renaut',
   },
   {
     id: 'fabio-bragagnolo-casadelmar-corse',
@@ -1300,8 +1208,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Langouste Rouge de Corse Glacée au Maquis, Agrumes & Emulsion d’Huile d’Olive',
     dishSubtitle: 'Notes d’immortelle, myrte et cédrat corse',
     winePairing: 'Patrimonio Blanc Vermentinu',
-    photoUrl: ASSETS.italianParmigiano,
-    templateMetaId: 'massimo-bottura',
   },
 
   // --- EUROPE (Espagne, Italie, Royaume-Uni, Nordiques, Allemagne, Belgique, Pays-Bas, Suisse, Autriche) ---
@@ -1330,8 +1236,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Langoustine au Beurre de Cidre, Bouillon d’Algues & Poudre de Cacao',
     dishSubtitle: 'Jeux de textures aériennes et acidités méditerranéennes',
     winePairing: 'Corpinnat Brut Nature Gran Reserva',
-    photoUrl: ASSETS.arzakLangoustine,
-    templateMetaId: 'elena-arzak',
   },
   {
     id: 'dabiz-munoz-diverxo',
@@ -1358,8 +1262,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Langoustine Glacée au Mole Fumée, Pimentón & Baies Acides',
     dishSubtitle: 'Fumaison intense et explosion aromatique franco-asiatique',
     winePairing: 'Jerez Amontillado VORS',
-    photoUrl: ASSETS.mazziaLangoustine,
-    templateMetaId: 'alexandre-mazzia',
   },
   {
     id: 'martin-berasategui-lasarte',
@@ -1386,8 +1288,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Poularde Basse Température, Morilles des Pyrénées & Jus Truffé',
     dishSubtitle: 'Cuisson millimétrée et garniture sylvestre basque',
     winePairing: 'Rioja Gran Reserva Blanco',
-    photoUrl: ASSETS.rocaPoularde,
-    templateMetaId: 'joan-roca',
   },
   {
     id: 'victor-arguinzoniz-etxebarri',
@@ -1414,8 +1314,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Gambas Rouges de Palamós à la Braise de Chêne Vert',
     dishSubtitle: 'Chaleur rayonnante directe sans flamme et fleur de sel',
     winePairing: 'Champagne Extra-Brut de vigneron',
-    photoUrl: ASSETS.mazziaLangoustine,
-    templateMetaId: 'alexandre-mazzia',
   },
   {
     id: 'niko-romito-reale',
@@ -1442,8 +1340,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Parmigiano Reggiano & Bouillon d’Oignon Doré en Essences Pures',
     dishSubtitle: 'Équilibre minimaliste d’extractions à froid et textures aériennes',
     winePairing: 'Trebbiano d’Abruzzo « Valentini »',
-    photoUrl: ASSETS.italianParmigiano,
-    templateMetaId: 'massimo-bottura',
   },
   {
     id: 'enrico-bartolini-mudec',
@@ -1470,8 +1366,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Les Cinq Textures de Fromage Affiné, Betterave & Balsamique',
     dishSubtitle: 'Interprétation contemporaine du patrimoine laitier d’Italie du Nord',
     winePairing: 'Franciacorta Riserva « Annamaria Clementi »',
-    photoUrl: ASSETS.italianParmigiano,
-    templateMetaId: 'massimo-bottura',
   },
   {
     id: 'massimiliano-alajmo-calandre',
@@ -1498,8 +1392,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Berlingots & Cappuccino de Fromage Affiné aux Infusions',
     dishSubtitle: 'Légèreté vénitienne et précision de texture',
     winePairing: 'Soave Classico « La Rocca »',
-    photoUrl: ASSETS.picBerlingots,
-    templateMetaId: 'anne-sophie-pic',
   },
   {
     id: 'rasmus-kofoed-geranium',
@@ -1526,8 +1418,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Langoustine Glacée de Mer du Nord, Jus de Groseille & Huile de Pin',
     dishSubtitle: 'Précision géométrique nordique et acidités végétales',
     winePairing: 'Riesling Trockenbeerenauslese ou Champagne Extra-Brut',
-    photoUrl: ASSETS.nordicFerment,
-    templateMetaId: 'rene-redzepi',
   },
   {
     id: 'bjorn-frantzen-stockholm',
@@ -1554,8 +1444,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Langoustine Royale Saisie, Bouillon Dashi & Groseille Fermentée',
     dishSubtitle: 'Contraste nordique-japonais servi dans un hôtel particulier de Stockholm',
     winePairing: 'Champagne Dom Pérignon ou Saké Junmai',
-    photoUrl: ASSETS.nordicFerment,
-    templateMetaId: 'rene-redzepi',
   },
   {
     id: 'esben-holmboe-bang-maaemo',
@@ -1583,8 +1471,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Langoustine des Fjords Norvégiens, Huile d’Aiguilles de Pin & Argousier',
     dishSubtitle: 'Chair translucide glacée aux baies arctiques',
     winePairing: 'Chablis Grand Cru « Les Preuses »',
-    photoUrl: ASSETS.nordicFerment,
-    templateMetaId: 'rene-redzepi',
   },
   {
     id: 'simon-rogan-lenclume',
@@ -1612,8 +1498,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Rosace de Légumes Racines d’Our Farm & Huile de Livèche',
     dishSubtitle: 'Récolte matinale de Cumbria et fermentation douce',
     winePairing: 'Vin blanc anglais de Sussex ou Chenin de Loire',
-    photoUrl: ASSETS.botanicalTart,
-    templateMetaId: 'alain-passard',
   },
   {
     id: 'matt-abe-gordon-ramsay-chelsea',
@@ -1640,8 +1524,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Saint-Jacques d’Écosse Rôtie, Beurre Blanc Champagne & Dulse',
     dishSubtitle: 'Coquillage de plongée et sauce classique de haute précision',
     winePairing: 'Meursault « Genevrières » 1er Cru',
-    photoUrl: ASSETS.smythScallop,
-    templateMetaId: 'clare-smyth',
   },
   {
     id: 'sven-elverfeld-aqua-wolfsburg',
@@ -1668,8 +1550,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Langoustine Glacée, Emulsion d’Agrumes & Poudre Torréfiée',
     dishSubtitle: 'Précision géométrique et jeu d’acidités nettes',
     winePairing: 'Riesling GG « Morstein » Rheinhessen',
-    photoUrl: ASSETS.arzakLangoustine,
-    templateMetaId: 'elena-arzak',
   },
   {
     id: 'jan-hartwig-jan-munich',
@@ -1696,8 +1576,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Poularde Basse Température, Morilles & Jus Truffé Concentré',
     dishSubtitle: 'Peau croustillante et sauce brillante d’extraction lente',
     winePairing: 'Spätburgunder GG du Bade',
-    photoUrl: ASSETS.rocaPoularde,
-    templateMetaId: 'joan-roca',
   },
   {
     id: 'peter-knogl-cheval-blanc-bale',
@@ -1724,8 +1602,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Noix de Saint-Jacques Rôtie, Champagne & Dentelle de Corail',
     dishSubtitle: 'Classicisme français d’une grande finesse au bord du Rhin',
     winePairing: 'Montrachet Grand Cru',
-    photoUrl: ASSETS.scallopCitrus,
-    templateMetaId: 'arnaud-donckele',
   },
   {
     id: 'franck-giovannini-crissier',
@@ -1752,8 +1628,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Volaille Fermière en Demi-Deuil, Truffe Noire & Morilles',
     dishSubtitle: 'Sauces d’orfèvre et garniture de saison romande',
     winePairing: 'Dézaley Grand Cru ou Côte-Rôtie',
-    photoUrl: ASSETS.poultryTruffle,
-    templateMetaId: 'regis-jacques-marcon',
   },
   {
     id: 'tim-boury-roeselare',
@@ -1780,8 +1654,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Saint-Jacques de Mer du Nord, Beurre Blanc Champagne & Algues',
     dishSubtitle: 'Cuisson nacrée et émulsion acidulée',
     winePairing: 'Champagne Blanc de Blancs Extra-Brut',
-    photoUrl: ASSETS.smythScallop,
-    templateMetaId: 'clare-smyth',
   },
   {
     id: 'viki-geunes-zilte-anvers',
@@ -1808,8 +1680,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Langoustine de l’Escaut, Bouillon d’Algues & Agrumes',
     dishSubtitle: 'Pureté marine et contrastes croquants',
     winePairing: 'Chablis 1er Cru « Montée de Tonnerre »',
-    photoUrl: ASSETS.arzakLangoustine,
-    templateMetaId: 'elena-arzak',
   },
   {
     id: 'jonnie-boer-de-librije',
@@ -1837,8 +1707,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Langoustine du Nord, Groseille Fermentée & Huile d’Herbes',
     dishSubtitle: 'Fermentations maisons et fraîcheur des polders',
     winePairing: 'Riesling Moselle Spätlese trocken',
-    photoUrl: ASSETS.nordicFerment,
-    templateMetaId: 'rene-redzepi',
   },
   {
     id: 'juan-amador-vienne',
@@ -1865,8 +1733,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Pigeonneau Rôti, Tartare de Betterave & Réduction Genièvre',
     dishSubtitle: 'Chair rosée et intensité aromatique viennoise',
     winePairing: 'Blaufränkisch du Burgenland',
-    photoUrl: ASSETS.caminadaPigeonneau,
-    templateMetaId: 'andreas-caminada',
   },
 
   // --- ASIE (Japon, Singapour, Thaïlande, Corée du Sud, Hong Kong, Taïwan) ---
@@ -1895,8 +1761,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Noix de Saint-Jacques Nacrée, Emulsion Safran & Huile Vierge',
     dishSubtitle: 'Cuisson fractionnée haute précision de Tokyo',
     winePairing: 'Chablis Grand Cru « Valmur »',
-    photoUrl: ASSETS.scallopCitrus,
-    templateMetaId: 'arnaud-donckele',
   },
   {
     id: 'julien-royer-odette-singapour',
@@ -1923,8 +1787,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Pigeonneau au Poivre de Kampot, Betterave & Jus Réduit',
     dishSubtitle: 'Fumaison au foin et épices d’Asie du Sud-Est',
     winePairing: 'Gevrey-Chambertin Vieilles Vignes',
-    photoUrl: ASSETS.caminadaPigeonneau,
-    templateMetaId: 'andreas-caminada',
   },
   {
     id: 'tristin-farmer-zen-singapour',
@@ -1951,8 +1813,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Thon Rouge Saisi au Binchotan, Dashi Glacé & Yuzu',
     dishSubtitle: 'Fusion nordique et japonaise dans un écrin sur trois niveaux',
     winePairing: 'Saké Daiginjo ou Champagne millésimé',
-    photoUrl: ASSETS.yamamotoTuna,
-    templateMetaId: 'jiro-ono-ken-jiro-ishikawa-seiji-yamamoto',
   },
   {
     id: 'mingoo-kang-mingles-seoul',
@@ -1979,8 +1839,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Otoro Saisi, Gelée de Dashi Fermenté & Agrumes Coréens',
     dishSubtitle: 'Équilibre d’umami coréen et finesse kaiseki',
     winePairing: 'Saké ou Soju artisanal vieilli en jarre',
-    photoUrl: ASSETS.japaneseKaiseki,
-    templateMetaId: 'yoshihiro-murata',
   },
   {
     id: 'gaggan-anand-bangkok',
@@ -2007,8 +1865,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Langoustine Glacée aux Agrumes Tropicaux & Bouillon Fermenté',
     dishSubtitle: 'Acidité vive et parfum de citronnelle sauvage',
     winePairing: 'Riesling Kabinett de Moselle',
-    photoUrl: ASSETS.martinezLima,
-    templateMetaId: 'virgilio-martinez',
   },
   {
     id: 'umberto-bombana-hong-kong',
@@ -2035,8 +1891,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Spaghettis Artisanaux, Truffe Noire & Émulsion de Parmesan Affiné',
     dishSubtitle: 'Architecture de pâtes fraîches et crème fromagère italienne',
     winePairing: 'Barolo Riserva « Monfortino »',
-    photoUrl: ASSETS.lesquerSpaghetti,
-    templateMetaId: 'christian-le-squer',
   },
   {
     id: 'hideaki-sato-ta-vie-hong-kong',
@@ -2063,8 +1917,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Otoro Saisi & Gelée Cristalline de Dashi aux Agrumes',
     dishSubtitle: 'Umami limpide et découpe millimétrée',
     winePairing: 'Saké Junmai Daiginjo servi frais',
-    photoUrl: ASSETS.yamamotoTuna,
-    templateMetaId: 'jiro-ono-ken-jiro-ishikawa-seiji-yamamoto',
   },
 
   // --- AMÉRIQUES (États-Unis, Canada, Mexique, Brésil) ---
@@ -2094,8 +1946,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: '« Oysters and Pearls » : Sabayon de Tapioca, Huîtres & Caviar',
     dishSubtitle: 'Émulsion tiède nacrée et perles iodées sur porcelaine blanche',
     winePairing: 'Chardonnay de Napa Valley ou Champagne Dom Pérignon',
-    photoUrl: ASSETS.scallopCitrus,
-    templateMetaId: 'arnaud-donckele',
   },
   {
     id: 'eric-ripert-le-bernardin',
@@ -2122,8 +1972,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Thon Rouge Cru Finement Tranché, Toast & Ciboulette au Huile Vierge',
     dishSubtitle: 'Pureté marine absolue de Manhattan',
     winePairing: 'Chablis Grand Cru « Bougros »',
-    photoUrl: ASSETS.japaneseKaiseki,
-    templateMetaId: 'yoshihiro-murata',
   },
   {
     id: 'grant-achatz-alinea-chicago',
@@ -2150,8 +1998,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: '« Peinture de Table » Grand Dessert Chocolat, Praliné & Caramel',
     dishSubtitle: 'Composition sucrée architecturale dressée à même la table',
     winePairing: 'Banyuls Vintage ou Porto Tawny 30 ans',
-    photoUrl: ASSETS.gagnaireDessert,
-    templateMetaId: 'christophe-et-christian-tedeschi-et-bordeaux-pascal',
   },
   {
     id: 'corey-lee-benu-san-francisco',
@@ -2178,8 +2024,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Toro Saisi, Bouillon Dashi Clair & Oursin de Californie',
     dishSubtitle: 'Rencontre entre côte pacifique et tradition asiatique',
     winePairing: 'Saké Daiginjo ou Champagne Blanc de Blancs',
-    photoUrl: ASSETS.japaneseKaiseki,
-    templateMetaId: 'yoshihiro-murata',
   },
   {
     id: 'kyle-connaughton-singlethread',
@@ -2207,8 +2051,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Couronne de Légumes de Sonoma & Fleurs Comestibles du Jardin',
     dishSubtitle: 'Récolte matinale de Healdsburg en assiette botanique',
     winePairing: 'Pinot Noir de Russian River Valley',
-    photoUrl: ASSETS.botanicalTart,
-    templateMetaId: 'alain-passard',
   },
   {
     id: 'enrique-olvera-pujol-mexico',
@@ -2236,8 +2078,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Mole Madre & Langoustine du Pacifique au Maïs Violet',
     dishSubtitle: 'Fermentations lentes de piments et tortillas de maïs ancien',
     winePairing: 'Mezcal artisanal de Oaxaca ou Chenin de Valle de Guadalupe',
-    photoUrl: ASSETS.martinezLima,
-    templateMetaId: 'virgilio-martinez',
   },
   {
     id: 'alex-atala-dom-sao-paulo',
@@ -2264,8 +2104,6 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Langoustine Grillée au Tucupi Fermenté & Huile de Coriandre',
     dishSubtitle: 'Racines amazoniennes et fraîcheur acidulée de manioc sauvage',
     winePairing: 'Sauvignon Blanc brésilien de Serra Gaúcha',
-    photoUrl: ASSETS.martinezLima,
-    templateMetaId: 'virgilio-martinez',
   },
   {
     id: 'patrick-kriss-alo-toronto',
@@ -2292,141 +2130,36 @@ const COMPACT_WORLD_RESTAURANTS: CompactWorldRestaurant[] = [
     signatureDish: 'Noix de Saint-Jacques Rôtie, Sauce Safranée & Caviar',
     dishSubtitle: 'Précision française au cœur de l’Ontario',
     winePairing: 'Chardonnay de la péninsule du Niagara',
-    photoUrl: ASSETS.scallopCitrus,
-    templateMetaId: 'arnaud-donckele',
   },
 ];
 
-export const WORLD_CHEFS_DATA: Chef[] = COMPACT_WORLD_RESTAURANTS.map((item) => {
-  const techMeta = CHEF_TECHNICAL_META[item.templateMetaId];
-  return {
-    id: item.id,
-    name: item.name,
-    nationality: item.nationality,
-    birthYear: item.birthYear,
-    restaurant: item.restaurant,
-    restaurantAddress: item.restaurantAddress,
-    phone: item.phone,
-    website: item.website,
-    stars: item.stars,
-    greenStar: item.greenStar,
-    starYear: item.starYear,
-    firstStarYear: item.firstStarYear,
-    starHistory: [
-      {
-        stars: item.stars,
-        year: item.starYear,
-        restaurant: `${item.restaurant} (${item.city})`,
-        note: `Distinction ${item.stars} ${item.stars > 1 ? 'étoiles' : 'étoile'} au Guide Michelin`,
-      },
-    ],
-    city: item.city,
-    departmentCode: item.departmentCode,
-    departmentName: item.departmentName,
-    country: item.country,
-    zone: item.zone,
-    cuisineType: item.cuisineType,
-    specialties: item.specialties,
-    quote: item.quote,
-    biography: [
-      item.bioSummary,
-      `À la tête de ${item.restaurant} à ${item.city} (${item.departmentName}), ${item.name} inscrit sa signature dans la famille « ${item.cuisineType} » autour de spécialités reconnues : ${item.specialties.join(', ')}.`,
-    ],
-    culinaryJourney: [
-      {
-        period: 'Formation & Maisons Formatrices',
-        house: item.formerHouses,
-        city: item.country,
-        role: 'Parcours d’apprentissage et d’excellence',
-        description: `Passage déterminant au sein de maisons de référence (${item.formerHouses}) avant de forger sa propre écriture.`,
-      },
-      {
-        period: `${item.starYear} — Présent`,
-        house: item.restaurant,
-        city: `${item.city} (${item.departmentName})`,
-        role: `Chef ${item.stars} ${item.stars > 1 ? 'Étoiles' : 'Étoile'} Michelin`,
-        description: `Consécration à ${item.city} et maintien au plus haut niveau de la gastronomie internationale.`,
-      },
-    ],
-    signatureRecipe: {
-      title: item.signatureDish,
-      subtitle: item.dishSubtitle,
-      story: `Création emblématique servie chez ${item.restaurant} à ${item.city}, illustrant le style de ${item.name} (${item.specialties[0]}).`,
-      prepTimeMinutes: 45,
-      cookTimeMinutes: 20,
-      difficulty: 'Technique',
-      baseServings: 4,
-      winePairing: item.winePairing,
-      chefTip: `Respectez scrupuleusement les températures d’infusion et de repos indiquées dans la fiche technique pour préserver la netteté des textures.`,
-      ingredients: [
-        { name: 'Produit principal noble de saison (calibre restaurant)', amount: 600, unit: 'g' },
-        { name: 'Garniture aromatique & légumes de terroir', amount: 250, unit: 'g' },
-        { name: 'Fond clair ou bouillon réduit maison', amount: 250, unit: 'ml' },
-        { name: 'Beurre fermier ou huile vierge de première pression', amount: 60, unit: 'g' },
-        { name: 'Herbes fraîches et condiments d’assaisonnement', amount: 20, unit: 'g' },
-      ],
-      steps: [
-        `Préparer la mise en place et les bases aromatiques selon le protocole de ${item.restaurant}.`,
-        'Réaliser la réduction de sauce ou le bouillon clair à température maîtrisée sans ébullition forte.',
-        'Cuire la pièce principale au degré près selon les repères thermiques de la fiche technique.',
-        'Laisser reposer si nécessaire, dresser harmonieusement sur assiette préchauffée et lustrer à la minute.',
-      ],
-      gallery: [
-        {
-          id: `${item.id}-1`,
-          url: item.photoUrl,
-          title: item.signatureDish,
-          caption: `Fig. 1 — ${item.dishSubtitle} (${item.restaurant}, ${item.city}).`,
-          angle: 'Dressage signature',
-          focalNote: '50mm · Lumière naturelle',
-        },
-        {
-          id: `${item.id}-2`,
-          url: ASSETS.chefPlating,
-          title: 'Précision du Passe',
-          caption: `Fig. 2 — Finition minute au passe de ${item.restaurant}.`,
-          angle: 'Gros plan mains',
-          focalNote: 'Documentaire atelier',
-        },
-        {
-          id: `${item.id}-3`,
-          url: ASSETS.heroAtelier,
-          title: 'Travail de la Brigade',
-          caption: `Fig. 3 — Préparation des réductions et cuissons au piano.`,
-          angle: 'Cuisine centrale',
-          focalNote: 'Leica 35mm',
-        },
-        {
-          id: `${item.id}-4`,
-          url: ASSETS.diningRoom,
-          title: `La Salle de ${item.restaurant}`,
-          caption: `Fig. 4 — Arts de la table et service en salle à ${item.city}.`,
-          angle: 'Vue salle',
-          focalNote: 'Architecture intérieure',
-        },
-      ],
-      techniquesUsed: techMeta?.techniquesUsed ?? ['extraction-sauce-absolue'],
-      technicalSheet: techMeta?.technicalSheet ?? {
-        yieldLabel: '4 couverts',
-        serviceTemp: 'Chaud à la minute',
-        equipment: ['Sautoir fond épais', 'Chinois étamine', 'Sonde thermique'],
-        criticalTemperatures: [{ label: 'Cuisson principale', value: '58 °C – 64 °C selon pièce' }],
-        phases: [
-          {
-            phase: '01. Mise en place & Sauces',
-            duration: '30 min',
-            details: 'Taille des garnitures et extraction douce du jus ou bouillon.',
-          },
-          {
-            phase: '02. Cuisson & Dressage minute',
-            duration: '15 min',
-            details: 'Cuisson contrôlée, repos et finition au passe.',
-          },
-        ],
-        qualityCheckpoints: [
-          'Assiette chaude, sauce brillante et assaisonnement net à l’envoi.',
-        ],
-      },
-    },
-  };
-});
+// Fiches courtes factuelles (tranche 2, option B de Phil) : on expose uniquement
+// les données manuscrites. Le plat emblématique, son sous-titre et l'accord vin
+// restent dans les données sources ci-dessus pour la tranche 3, mais ne sont ni
+// affichés ni indexés tant qu'ils n'ont pas été vérifiés. Aucune recette, aucune
+// fiche technique empruntée, aucune photo, aucun cursus ni historique fabriqués.
+export const WORLD_CHEFS_DATA: Chef[] = COMPACT_WORLD_RESTAURANTS.map((item) => ({
+  id: item.id,
+  ficheStatus: 'a-completer' as const,
+  name: item.name,
+  nationality: item.nationality,
+  birthYear: item.birthYear,
+  restaurant: item.restaurant,
+  restaurantAddress: item.restaurantAddress,
+  phone: item.phone,
+  website: item.website,
+  stars: item.stars,
+  greenStar: item.greenStar,
+  starYear: item.starYear,
+  firstStarYear: item.firstStarYear,
+  city: item.city,
+  departmentCode: item.departmentCode,
+  departmentName: item.departmentName,
+  country: item.country,
+  zone: item.zone,
+  cuisineType: item.cuisineType,
+  specialties: item.specialties,
+  quote: item.quote,
+  biography: [item.bioSummary],
+  formerHouses: item.formerHouses,
+}));
