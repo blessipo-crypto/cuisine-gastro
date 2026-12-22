@@ -309,7 +309,7 @@ test('lot monde 1.6.1 : Quintessence, DiverXO, SingleThread, D.O.M. promus, sour
   assert.equal((lotMonde2.match(/ficheStatus: 'monographie'/g) ?? []).length, 4);
   assert.equal((lotMonde2.match(/verifiedAt: CHECKED/g) ?? []).length, 4);
   assert.equal((lotMonde2.match(/illustrationLabel: 'Illustration'/g) ?? []).length, 4);
-  assert.equal((lotMonde2.match(/Illustration IA originale/g) ?? []).length, 4);
+  assert.equal((lotMonde2.match(/title: 'Illustration IA originale/g) ?? []).length, 4);
   const urls = lotMonde2.match(/url: 'https:\/\/[^']+'/g) ?? [];
   assert.ok(urls.length >= 12, 'au moins 3 sources par fiche');
   assert.ok(!lotMonde2.includes("url: ''"));
@@ -342,7 +342,7 @@ test('lot France régions 1.7.0 : 4 créations sourcées, datées, illustration 
   assert.equal((lotRegions.match(/illustrationLabel: 'Illustration'/g) ?? []).length, 4);
   assert.equal((lotRegions.match(/dishTechniques: \[/g) ?? []).length, 4);
   assert.ok((lotRegions.match(/origin: 'sourcée'/g) ?? []).length >= 8);
-  assert.ok((lotRegions.match(/origin: 'reconstruction'/g) ?? []).length >= 4);
+  assert.ok((lotRegions.match(/Reconstruction :/g) ?? []).length >= 4, 'chaque fiche étiquette ses paramètres reconstruits');
   // Veyrat : carrière datée, sans étoile actuelle, pas de température inventée en fait
   assert.match(lotRegions, /Sans étoile au guide France 2026/);
   assert.match(lotRegions, /Rural ouvert le 19\/12\/2026/);
@@ -448,8 +448,8 @@ test('lot Liban 1.8.1 : Geaam 1 étoile, Beyrouth hors guide, garde-fou 15/15', 
     assert.ok(lotLiban.includes(`id: '${id}'`), id);
     assert.ok(!world.includes(id), `${id} ne doit plus être à compléter`);
   }
-  assert.equal((lotLiban.match(/stars: 1,/g) ?? []).length, 1);
-  assert.equal((lotLiban.match(/stars: 0,/g) ?? []).length, 2);
+  assert.equal((lotLiban.match(/^ {4}stars: 1,/gm) ?? []).length, 1); // étoile actuelle, hors historique
+  assert.equal((lotLiban.match(/^ {4}stars: 0,/gm) ?? []).length, 2); // étoiles actuelles, hors historique
   assert.equal((lotLiban.match(/guideStatus: 'hors-guide'/g) ?? []).length, 2);
   assert.equal((lotLiban.match(/illustrationLabel: 'Illustration'/g) ?? []).length, 3);
   for (const frag of ['perdue au guide 2024', 'Né à Monrovia', 'seul étoilé d’origine libanaise en France à ce jour', 'aucune sélection restaurants Michelin au Liban', 'prix spécial, pas une étoile', 'Mireille Hayek', 'Garde-fou découvertes : 15/15', '19 rue Lauriston', 'Pasteur Street', 'Damascus Street']) {

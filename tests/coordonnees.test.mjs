@@ -47,7 +47,7 @@ test('statuts de contact : fermées, historique, sans établissement nommés', (
   ].sort());
   assert.deepEqual(byStatus('historique').sort(), ['marc-veyrat-megeve', 'nicolas-le-tirrand-ville-blanche-rospez'].sort());
   assert.deepEqual(byStatus('sans-etablissement'), ['edouard-loubet-capelongue-grizzly']);
-  assert.equal(byStatus('actif').length, 116);
+  assert.equal(byStatus('actif').length, 119); // 126 fiches - 4 fermées - 2 historique - 1 sans établissement
 });
 
 test('aucune fermée/historique avec tel: cliquable, rangée partagée partout', () => {
