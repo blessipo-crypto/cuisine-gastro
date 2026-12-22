@@ -178,7 +178,7 @@ export const ChefCard: React.FC<ChefCardProps> = ({
 
           {(chef.phone || chef.website) && (
             <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-[#5C5B57]">
-              {chef.phone && (
+              {chef.phone && chef.contactStatus === 'actif' && (
                 <a
                   href={`tel:${chef.phone.replace(/\s+/g, '')}`}
                   onClick={(e) => e.stopPropagation()}
@@ -196,7 +196,7 @@ export const ChefCard: React.FC<ChefCardProps> = ({
                   onClick={(e) => e.stopPropagation()}
                   className="min-h-[48px] px-2.5 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.12em] font-medium text-[#5C5B57] hover:text-[#9E1B24] bg-[#FAF9F6] border border-[#E5E2DC] transition-all"
                 >
-                  <span>Maison officielle</span>
+                  <span>{chef.contactStatus === 'actif' ? (chef.contactVerifiedAt ? 'Site officiel' : 'Site de la maison') : 'Dernier site connu'}</span>
                   <ExternalLink className="w-3.5 h-3.5 text-[#B89758]" strokeWidth={1.35} aria-hidden="true" />
                 </a>
               )}

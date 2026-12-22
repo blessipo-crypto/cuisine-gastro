@@ -23,7 +23,7 @@ export const WorldDirectoryTable: React.FC<WorldDirectoryTableProps> = ({
       <div className="md:hidden divide-y divide-[#E5E2DC]">
         {chefs.map((chef) => {
           const isSaved = savedChefIds.includes(chef.id);
-          const telHref = chef.phone
+          const telHref = chef.phone && chef.contactStatus === 'actif'
             ? `tel:${chef.phone.replace(/[^+\d]/g, '')}`
             : undefined;
 
@@ -160,7 +160,7 @@ export const WorldDirectoryTable: React.FC<WorldDirectoryTableProps> = ({
           <tbody className="divide-y divide-[#E5E2DC] text-sm">
             {chefs.map((chef) => {
               const isSaved = savedChefIds.includes(chef.id);
-              const telHref = chef.phone
+              const telHref = chef.phone && chef.contactStatus === 'actif'
                 ? `tel:${chef.phone.replace(/[^+\d]/g, '')}`
                 : undefined;
 
@@ -246,7 +246,7 @@ export const WorldDirectoryTable: React.FC<WorldDirectoryTableProps> = ({
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.12em] text-[#5C5B57] hover:text-[#9E1B24] border-b border-transparent hover:border-[#9E1B24] transition-all"
                         >
-                          <span>Maison officielle</span>
+                          <span>{chef.contactStatus === 'actif' ? (chef.contactVerifiedAt ? 'Site officiel' : 'Site de la maison') : 'Dernier site connu'}</span>
                           <ExternalLink
                             className="w-3 h-3 text-[#B89758] shrink-0"
                             strokeWidth={1.35}

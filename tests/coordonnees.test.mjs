@@ -1,0 +1,83 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const read = (rel) => readFileSync(new URL(rel, import.meta.url), 'utf8');
+const meta = read('../src/data/contactMeta.ts');
+const actions = read('../src/components/ContactActions.tsx');
+const modal = read('../src/components/ChefMonographModal.tsx');
+const card = read('../src/components/ChefCard.tsx');
+const directory = read('../src/components/WorldDirectoryTable.tsx');
+const world = read('../src/data/worldRestaurants.ts');
+const types = read('../src/types/chef.ts');
+
+const entries = [...meta.matchAll(/^ {2}'([^']+)': \{ contactStatus: '([^']+)', michelinUrls: \[([^\]]*)\](.*)\},$/gm)];
+
+test('coordonnées 1.5.3 : modèle explicite, 110 fiches couvertes', () => {
+  assert.match(types, /contactStatus\?: ContactStatus/);
+  assert.match(types, /michelinUrls\?: string\[\]/);
+  assert.match(types, /contactVerifiedAt\?: string/);
+  assert.match(types, /contactAbsence\?:/);
+  assert.equal(entries.length, 110);
+  assert.equal(new Set(entries.map((e) => e[1])).size, 110);
+});
+
+test('URL Michelin ou absence datée, jamais un blanc', () => {
+  const withUrls = entries.filter((e) => e[3].includes('guide.michelin.com'));
+  const without = entries.filter((e) => !e[3].includes('guide.michelin.com'));
+  assert.equal(withUrls.length, 99);
+  assert.equal((meta.match(/https:\/\/guide\.michelin\.com\//g) ?? []).length, 101);
+  assert.equal(without.length, 11);
+  for (const e of without) {
+    assert.match(e[4], /michelin: 'Pas de fiche Michelin actuelle/, e[1]);
+    assert.match(e[4], /22\/12\/2026/, e[1]);
+  }
+});
+
+test('statuts de contact : fermées, historique, sans établissement nommés', () => {
+  const byStatus = (s) => entries.filter((e) => e[2] === s).map((e) => e[1]);
+  assert.deepEqual(byStatus('ferme').sort(), [
+    'christophe-hay-andree-rosier',
+    'laurent-petit-julien-machet-annecy-courchevel',
+    'olivier-bellin-glazicks-plomodiern',
+    'sven-elverfeld-aqua-wolfsburg',
+  ].sort());
+  assert.deepEqual(byStatus('historique'), ['nicolas-le-tirrand-ville-blanche-rospez']);
+  assert.deepEqual(byStatus('sans-etablissement'), ['edouard-loubet-capelongue-grizzly']);
+  assert.equal(byStatus('actif').length, 104);
+});
+
+test('aucune fermée/historique avec tel: cliquable, rangée partagée partout', () => {
+  // Le tel: n'existe que derrière le garde contactStatus actif.
+  assert.match(actions, /actif && chef\.phone/);
+  assert.match(card, /chef\.contactStatus === 'actif'/);
+  assert.ok((directory.match(/chef\.contactStatus === 'actif'/g) ?? []).length >= 2);
+  assert.ok(!modal.includes('tel:'), 'la fiche passe par ContactActions');
+  assert.equal((modal.match(/<ContactActions chef=\{chef\} \/>/g) ?? []).length, 2);
+  for (const label of ['Site officiel de la maison', 'Site de la maison', 'Dernier site connu', 'Appeler', 'Itinéraire', 'Fiche Michelin']) {
+    assert.ok(actions.includes(label), label);
+  }
+  assert.match(actions, /google\.com\/maps\/search\/\?api=1&query=/);
+  assert.match(actions, /min-h-\[48px\]/);
+});
+
+test('absences franches et coordonnées non revérifiées dites', () => {
+  for (const phrase of [
+    'Pas de site officiel trouvé',
+    'Pas de fiche Michelin actuelle',
+    'Coordonnées non revérifiées',
+    'Coordonnées vérifiées le',
+    'Sans établissement étoilé actuellement',
+    'Dernier téléphone connu, non cliquable',
+  ]) {
+    assert.ok(actions.includes(phrase) || meta.includes(phrase), phrase);
+  }
+  // 26 fiches aux coordonnées vérifiées/datées, 84 anciennes dites non revérifiées.
+  assert.equal((meta.match(/contactVerifiedAt: '2026-12-22'/g) ?? []).length, 26);
+});
+
+test('Bellin aligné : 0 étoile actuelle, badge fermé, compteurs inchangés', () => {
+  const bellin = world.slice(world.indexOf("id: 'olivier-bellin-glazicks-plomodiern'"));
+  assert.match(bellin.slice(0, 1200), /stars: 0,/);
+  assert.match(bellin.slice(0, 1600), /distinctionLabel: 'Fermé en 2026'/);
+});

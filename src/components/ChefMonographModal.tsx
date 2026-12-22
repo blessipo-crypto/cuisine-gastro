@@ -28,6 +28,7 @@ import { TECHNIQUES_GLOSSARY } from '../data/techniquesGlossary';
 import { InteractivePhotoGallery } from './InteractivePhotoGallery';
 import { MichelinStars, GreenStarIcon } from './MichelinStars';
 import { ResilientImage } from './ResilientImage';
+import { ContactActions } from './ContactActions';
 import { ShoppingListItem } from './ShoppingListDrawer';
 
 export type MonographTab = 'bio' | 'gallery' | 'recipe' | 'glossary';
@@ -158,7 +159,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                 <div className="py-3"><dt className="text-[11px] uppercase tracking-[0.14em] text-[#5C5B57]">Spécialités</dt><dd className="mt-1 flex flex-wrap gap-2">{chef.specialties.map((spec) => (<button key={spec} type="button" onClick={() => { onFilterBySpecialty(spec); onClose(); }} className="min-h-[48px] px-3.5 py-2 text-xs bg-[#FAF9F6] border border-[#E5E2DC] text-[#141413] hover:border-[#B89758] hover:text-[#9E1B24] transition-colors cursor-pointer">{spec}</button>))}</dd></div>
                 {chef.formerHouses && (<div className="py-3"><dt className="text-[11px] uppercase tracking-[0.14em] text-[#5C5B57]">Maisons formatrices</dt><dd className="mt-0.5 text-[#141413]">{chef.formerHouses}</dd></div>)}
                 <div className="py-3"><dt className="text-[11px] uppercase tracking-[0.14em] text-[#5C5B57]">Première étoile · Origine</dt><dd className="mt-0.5 font-mono text-sm text-[#141413] tabular-nums">{chef.firstStarYear > 0 ? chef.firstStarYear : 'Non vérifiée / aucune retrouvée — voir statut daté'} · Nationalité {chef.nationality}{chef.birthYear > 0 ? ` · Né(e) en ${chef.birthYear}` : ' · Année de naissance non vérifiée'}</dd></div>
-                {(chef.phone || chef.website) && (<div className="py-3"><dt className="text-[11px] uppercase tracking-[0.14em] text-[#5C5B57]">Coordonnées</dt><dd className="mt-2 flex flex-wrap gap-2">{chef.phone && (<a href={`tel:${chef.phone.replace(/\s+/g, '')}`} className="min-h-[48px] px-3.5 inline-flex items-center gap-2 font-mono text-xs font-medium text-[#141413] bg-[#FAF9F6] border border-[#E5E2DC] hover:border-[#B89758] tabular-nums"><Phone className="w-3.5 h-3.5 text-[#B89758]" strokeWidth={1.35} aria-hidden="true" /><span>{chef.phone}</span></a>)}{chef.website && (<a href={chef.website} target="_blank" rel="noopener noreferrer" className="min-h-[48px] px-3.5 inline-flex items-center gap-1.5 text-xs font-medium text-[#9E1B24] bg-[#FAF9F6] border border-[#E5E2DC] hover:border-[#B89758] break-all"><span>{chef.website.replace(/^https?:\/\//, '')}</span><ExternalLink className="w-3.5 h-3.5 text-[#B89758] shrink-0" strokeWidth={1.35} aria-hidden="true" /></a>)}</dd></div>)}
+                <div className="py-3"><dt className="text-[11px] uppercase tracking-[0.14em] text-[#5C5B57]">Coordonnées</dt><dd className="mt-2"><ContactActions chef={chef} /></dd></div>
               </dl>
             </section>
             {chef.houseStatus && (
@@ -640,47 +641,14 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                       </dd>
                     </div>
 
-                    {(chef.phone || chef.website) && (
-                      <div className="py-3.5 space-y-2">
+                    <div className="py-3.5 space-y-2">
                         <dt className="text-[11px] uppercase tracking-[0.14em] text-[#5C5B57]">
                           Réservations & Coordonnées
                         </dt>
-                        <div className="flex flex-wrap gap-2 pt-1">
-                          {chef.phone && (
-                            <dd>
-                              <a
-                                href={`tel:${chef.phone.replace(/\s+/g, '')}`}
-                                className="min-h-[48px] px-3.5 inline-flex items-center gap-2 font-mono text-xs font-medium text-[#141413] bg-[#FAF9F6] border border-[#E5E2DC] hover:border-[#B89758] tabular-nums"
-                              >
-                                <Phone
-                                  className="w-3.5 h-3.5 text-[#B89758]"
-                                  strokeWidth={1.35}
-                                  aria-hidden="true"
-                                />
-                                <span>{chef.phone}</span>
-                              </a>
-                            </dd>
-                          )}
-                          {chef.website && (
-                            <dd>
-                              <a
-                                href={chef.website}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="min-h-[48px] px-3.5 inline-flex items-center gap-1.5 text-xs font-medium text-[#9E1B24] bg-[#FAF9F6] border border-[#E5E2DC] hover:border-[#B89758] break-all"
-                              >
-                                <span>{chef.website.replace(/^https?:\/\//, '')}</span>
-                                <ExternalLink
-                                  className="w-3.5 h-3.5 text-[#B89758] shrink-0"
-                                  strokeWidth={1.35}
-                                  aria-hidden="true"
-                                />
-                              </a>
-                            </dd>
-                          )}
-                        </div>
+                        <dd className="pt-1">
+                          <ContactActions chef={chef} />
+                        </dd>
                       </div>
-                    )}
 
                     <div className="py-3.5">
                       <dt className="text-[11px] uppercase tracking-[0.14em] text-[#5C5B57] mb-2">
