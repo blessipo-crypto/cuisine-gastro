@@ -113,6 +113,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
               <h2 className="font-serif font-normal text-3xl sm:text-5xl text-[#141413] mt-2">{chef.name}</h2>
               <p className="font-serif italic text-xl text-[#141413] mt-1">{chef.restaurant}</p>
               <p className="text-sm text-[#5C5B57] mt-1">{chef.restaurantAddress} · {chef.city} ({chef.departmentCode}), {chef.country}</p>
+              {chef.houseStatus && (<p className="mt-2 inline-flex px-2.5 py-1 border border-[#B89758] text-[#9E1B24] text-[11px] uppercase tracking-[0.14em] font-medium">{chef.houseStatus}</p>)}
             </div>
             <div className="flex items-center gap-2 shrink-0">
               <button type="button" onClick={() => onToggleSave(chef.id)} className={`min-h-[48px] min-w-[48px] inline-flex items-center justify-center gap-2 px-3.5 py-2 text-[11px] uppercase tracking-[0.15em] font-medium border transition-all duration-300 cursor-pointer ${isSaved ? 'bg-[#9E1B24] text-[#FAF9F6] border-[#9E1B24]' : 'bg-[#FAF9F6] text-[#141413] border-[#E5E2DC] hover:border-[#B89758]'}`}>
@@ -253,6 +254,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
             </h2>
 
             {!isFullscreen && (
+              <>
               <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[#5C5B57]">
                 <span className="font-serif italic text-lg sm:text-xl text-[#141413]">
                   {chef.restaurant}
@@ -261,6 +263,12 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                   {chef.restaurantAddress}
                 </span>
               </div>
+              {chef.houseStatus && (
+                <p className="mt-2 inline-flex px-2.5 py-1 border border-[#B89758] text-[#9E1B24] text-[11px] uppercase tracking-[0.14em] font-medium">
+                  {chef.houseStatus}
+                </p>
+              )}
+              </>
             )}
           </div>
 
@@ -463,6 +471,29 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                     ))}
                   </div>
                 </section>
+
+                {chef.sources && chef.sources.length > 0 && (
+                  <section aria-label="Sources et vérification" className="border border-[#E5E2DC] bg-white p-6">
+                    <details>
+                      <summary className="cursor-pointer text-[11px] uppercase tracking-[0.2em] font-medium text-[#B89758]">
+                        Vérifié le {chef.verifiedAt ? new Date(chef.verifiedAt + 'T00:00:00').toLocaleDateString('fr-FR') : ''} · Sources
+                      </summary>
+                      <ul className="mt-4 space-y-2.5 text-sm">
+                        {chef.sources.map((source) => (
+                          <li key={source.url + source.label}>
+                            <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-[#9E1B24] hover:underline break-words">
+                              {source.label}
+                            </a>
+                            <span className="text-[#5C5B57]"> · consultée le {new Date(source.checkedAt + 'T00:00:00').toLocaleDateString('fr-FR')}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="mt-4 text-sm text-[#5C5B57] leading-[1.55]">
+                        Fiche écrite dans nos mots à partir des faits. Plat signature seulement quand une source le nomme ; recette présentée comme reconstruction technique. Image étiquetée « Illustration » : illustration IA originale, inspirée, jamais copiée — les vraies photos sont sur le site officiel de la maison.
+                      </p>
+                    </details>
+                  </section>
+                )}
               </div>
 
               {/* Right Column (5 columns): Signature & Créations + Informations & Distinctions */}

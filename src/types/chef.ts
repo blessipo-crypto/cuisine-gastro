@@ -87,6 +87,13 @@ export interface SignatureRecipe {
 
 export type FicheStatus = 'monographie' | 'a-completer';
 
+export interface SourceRef {
+  label: string;
+  url: string;
+  kind: 'michelin' | 'maison' | 'bio' | 'presse';
+  checkedAt: string;
+}
+
 export interface Chef {
   id: string;
   ficheStatus: FicheStatus;
@@ -115,4 +122,11 @@ export interface Chef {
   culinaryJourney?: CareerMilestone[];
   formerHouses?: string;
   signatureRecipe?: SignatureRecipe;
+  /** Statut daté de la maison quand elle a fermé ou changé de chef. */
+  houseStatus?: string;
+  /** Sources vérifiées de la fiche (lot 1 tranche 3 et suivants). */
+  sources?: SourceRef[];
+  verifiedAt?: string;
+  /** Mention affichée quand l'image est une illustration IA, pas une photo. */
+  illustrationLabel?: string;
 }
