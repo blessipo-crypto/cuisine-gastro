@@ -17,6 +17,7 @@ const lotMonde2 = read('../src/data/lotMonde2Monographies.ts');
 const lotRegions = read('../src/data/lotRegionsMonographies.ts');
 const lotMondeDecouverte = read('../src/data/lotMondeDecouverteMonographies.ts');
 const lotHorsMichelin = read('../src/data/lotHorsMichelinMonographies.ts');
+const lotLiban = read('../src/data/lotLibanMonographies.ts');
 const searchBarHors = read('../src/components/SearchAndIndexBar.tsx');
 const michelinStars = read('../src/components/MichelinStars.tsx');
 const searchBar = read('../src/components/SearchAndIndexBar.tsx');
@@ -26,12 +27,12 @@ const modal = read('../src/components/ChefMonographModal.tsx');
 
 const countIds = (src) => (src.match(/^ {4}id: '/gm) ?? []).length;
 
-test('compteurs dynamiques après lot monde hors Michelin 1.8.0 : 62 monographies, 61 à compléter, 123 chefs', () => {
-  const monographies = countIds(chefs) + countIds(lot1) + countIds(lot2) + countIds(lotFrance) + countIds(lotMonde) + countIds(lotFrance2) + countIds(lotMonde2) + countIds(lotRegions) + countIds(lotMondeDecouverte) + countIds(lotHorsMichelin);
+test('compteurs dynamiques après lot Liban 1.8.1 : 65 monographies, 61 à compléter, 126 chefs', () => {
+  const monographies = countIds(chefs) + countIds(lot1) + countIds(lot2) + countIds(lotFrance) + countIds(lotMonde) + countIds(lotFrance2) + countIds(lotMonde2) + countIds(lotRegions) + countIds(lotMondeDecouverte) + countIds(lotHorsMichelin) + countIds(lotLiban);
   const aCompleter = countIds(world);
-  assert.equal(monographies, 62);
+  assert.equal(monographies, 65);
   assert.equal(aCompleter, 61);
-  assert.equal(monographies + aCompleter, 123);
+  assert.equal(monographies + aCompleter, 126);
 });
 
 test('le statut de fiche est explicite et la recette optionnelle', () => {
@@ -440,4 +441,18 @@ test('lot monde hors Michelin 1.8.0 : 4 créations, 0 étoile, badge daté, dist
   assert.match(card, /chef\.guideBadge \?\? chef\.distinctionLabel/);
   assert.match(types, /guideStatus\?: GuideStatus/);
   assert.match(types, /distinctions\?: DatedDistinction\[\]/);
+});
+
+test('lot Liban 1.8.1 : Geaam 1 étoile, Beyrouth hors guide, garde-fou 15/15', () => {
+  for (const id of ['alan-geaam-paris', 'tarek-alameddine-beihouse-beyrouth', 'yasmina-hayek-em-sherif-beyrouth']) {
+    assert.ok(lotLiban.includes(`id: '${id}'`), id);
+    assert.ok(!world.includes(id), `${id} ne doit plus être à compléter`);
+  }
+  assert.equal((lotLiban.match(/stars: 1,/g) ?? []).length, 1);
+  assert.equal((lotLiban.match(/stars: 0,/g) ?? []).length, 2);
+  assert.equal((lotLiban.match(/guideStatus: 'hors-guide'/g) ?? []).length, 2);
+  assert.equal((lotLiban.match(/illustrationLabel: 'Illustration'/g) ?? []).length, 3);
+  for (const frag of ['perdue au guide 2024', 'Né à Monrovia', 'seul étoilé d’origine libanaise en France à ce jour', 'aucune sélection restaurants Michelin au Liban', 'prix spécial, pas une étoile', 'Mireille Hayek', 'Garde-fou découvertes : 15/15', '19 rue Lauriston', 'Pasteur Street', 'Damascus Street']) {
+    assert.ok(lotLiban.includes(frag), frag);
+  }
 });
