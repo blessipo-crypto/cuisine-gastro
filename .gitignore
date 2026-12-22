@@ -26,3 +26,9 @@ android/app/src/main/res/xml/config.xml
 *.aab
 *.keystore
 *.jks
+
+# Signature Android : jamais de keystore ni de secret dans le repo
+*.keystore
+*.jks
+keystore.properties
+*.base64
