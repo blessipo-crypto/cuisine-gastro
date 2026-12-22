@@ -120,6 +120,8 @@ export interface Chef {
   website: string;
   stars: StarCount;
   greenStar?: boolean;
+  /** Année d'obtention de l'Étoile Verte, mention historique (fin progressive annoncée le 18/05/2026). */
+  greenStarYear?: number;
   starYear: number;
   firstStarYear: number;
   starHistory?: StarTimelineItem[];

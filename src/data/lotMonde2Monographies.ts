@@ -241,6 +241,7 @@ export const LOT_MONDE2_MONOGRAPHIES: Chef[] = [
     website: 'https://www.singlethreadfarms.com',
     stars: 3,
     greenStar: true,
+    greenStarYear: 2020,
     starYear: 2019,
     firstStarYear: 2018,
     starHistory: [

@@ -255,6 +255,7 @@ export const LOT_FRANCE_MONOGRAPHIES: Chef[] = [
     website: 'https://ima.restaurant/',
     stars: 1,
     greenStar: true,
+    greenStarYear: 2021,
     starYear: 2018,
     firstStarYear: 2018,
     starHistory: [

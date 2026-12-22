@@ -14,18 +14,21 @@ const lotFrance = read('../src/data/lotFranceMonographies.ts');
 const lotMonde = read('../src/data/lotMondeMonographies.ts');
 const lotFrance2 = read('../src/data/lotFrance2Monographies.ts');
 const lotMonde2 = read('../src/data/lotMonde2Monographies.ts');
+const lotRegions = read('../src/data/lotRegionsMonographies.ts');
+const michelinStars = read('../src/components/MichelinStars.tsx');
+const searchBar = read('../src/components/SearchAndIndexBar.tsx');
 const carroPhoto = read('../src/data/carroPhoto.ts');
 const villaPhotos = read('../src/data/villaMadiePhotos.ts');
 const modal = read('../src/components/ChefMonographModal.tsx');
 
 const countIds = (src) => (src.match(/^ {4}id: '/gm) ?? []).length;
 
-test('compteurs dynamiques après lot monde 1.6.1 : 50 monographies, 61 à compléter, 111 chefs', () => {
-  const monographies = countIds(chefs) + countIds(lot1) + countIds(lot2) + countIds(lotFrance) + countIds(lotMonde) + countIds(lotFrance2) + countIds(lotMonde2);
+test('compteurs dynamiques après lot France régions 1.7.0 : 54 monographies, 61 à compléter, 115 chefs', () => {
+  const monographies = countIds(chefs) + countIds(lot1) + countIds(lot2) + countIds(lotFrance) + countIds(lotMonde) + countIds(lotFrance2) + countIds(lotMonde2) + countIds(lotRegions);
   const aCompleter = countIds(world);
-  assert.equal(monographies, 50);
+  assert.equal(monographies, 54);
   assert.equal(aCompleter, 61);
-  assert.equal(monographies + aCompleter, 111);
+  assert.equal(monographies + aCompleter, 115);
 });
 
 test('le statut de fiche est explicite et la recette optionnelle', () => {
@@ -324,4 +327,40 @@ test('lot monde 1.6.1 : Quintessence, DiverXO, SingleThread, D.O.M. promus, sour
   assert.match(lotMonde2, /\+81 3 6277 0090/);
   assert.match(lotMonde2, /\+55 11 96918-9947/);
   assert.match(lotMonde2, /birthYear: 1976/);
+});
+
+test('lot France régions 1.7.0 : 4 créations sourcées, datées, illustration étiquetée', () => {
+  for (const name of ['Marc Veyrat', 'Alexandre Gauthier', 'Fanny Rey', 'Nadia Sammut']) {
+    assert.ok(lotRegions.includes(name), `${name} doit être dans le lot régions`);
+  }
+  assert.equal((lotRegions.match(/ficheStatus: 'monographie'/g) ?? []).length, 4);
+  assert.equal((lotRegions.match(/verifiedAt: CHECKED/g) ?? []).length, 4);
+  assert.equal((lotRegions.match(/illustrationLabel: 'Illustration'/g) ?? []).length, 4);
+  assert.equal((lotRegions.match(/dishTechniques: \[/g) ?? []).length, 4);
+  assert.ok((lotRegions.match(/origin: 'sourcée'/g) ?? []).length >= 8);
+  assert.ok((lotRegions.match(/origin: 'reconstruction'/g) ?? []).length >= 4);
+  // Veyrat : carrière datée, sans étoile actuelle, pas de température inventée en fait
+  assert.match(lotRegions, /Sans étoile au guide France 2026/);
+  assert.match(lotRegions, /Rural ouvert le 19\/12\/2026/);
+  assert.match(lotRegions, /trois fois/);
+  assert.match(lotRegions, /Température non documentée/);
+  // Sammut : étoile maison 1995, pas de raccourci 2017
+  assert.match(lotRegions, /Étoile de la maison depuis 1995/);
+  assert.match(lotRegions, /100 % sans gluten/);
+  // Gauthier : La Madelaine, pas Madeleine
+  assert.ok(lotRegions.includes('La Madelaine-sous-Montreuil'));
+  assert.ok(!lotRegions.includes('La Madeleine-sous-Montreuil'));
+});
+
+test('étoile verte historique datée partout (1.7.0)', () => {
+  assert.match(types, /greenStarYear\?: number/);
+  assert.ok(michelinStars.includes('Étoile Verte historique'));
+  assert.ok(michelinStars.includes('18/05/2026'));
+  assert.ok(searchBar.includes('Étoile Verte historique'));
+  assert.ok(app.includes('Étoile Verte historique'));
+  assert.ok(modal.includes('Étoile Verte historique'));
+  assert.ok(!michelinStars.includes('Étoile Verte Michelin — Gastronomie Durable'));
+  for (const src of [lot1, lotFrance, lotMonde2, lotRegions]) {
+    assert.match(src, /greenStarYear: 20\d\d/);
+  }
 });
