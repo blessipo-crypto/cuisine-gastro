@@ -1,12 +1,13 @@
 import { ContactStatus } from '../types/chef';
 
 /**
- * Coordonnées cliquables (1.5.3) : statut de contact, liens Michelin sortants
+ * Coordonnées cliquables (1.5.3), contacts cœur revérifiés (1.5.4) : statut de contact, liens Michelin sortants
  * et absences dites franchement, par fiche. Les URL Michelin sont des liens
  * vers les fiches officielles du Guide (contrôlées le 22/12/2026, 101/101
  * résolues) : aucune donnée du Guide n'est publiée ici.
  * contactVerifiedAt n'est posé que sur les fiches dont les coordonnées ont
- * été vérifiées et datées (lots de vérification et corrections 1.5.2) ;
+ * été vérifiées et datées (lots de vérification, corrections 1.5.2 et
+ * les 26 monographies d'origine revérifiées en 1.5.4) ;
  * les autres affichent « Coordonnées non revérifiées ».
  */
 export interface ChefContactInfo {
@@ -18,32 +19,32 @@ export interface ChefContactInfo {
 }
 
 export const CONTACT_META: Record<string, ChefContactInfo> = {
-  'anne-sophie-pic': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/auvergne-rhone-alpes/valence/restaurant/pic'] },
-  'alain-passard': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/ile-de-france/paris/restaurant/arpege'] },
-  'arnaud-donckele': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/ile-de-france/paris/restaurant/plenitude-cheval-blanc-paris', 'https://guide.michelin.com/en/provence-alpes-cote-dazur/saint-tropez/restaurant/la-vague-d-or-cheval-blanc-st-tropez'] },
-  'alexandre-mazzia': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/provence-alpes-cote-dazur/marseille/restaurant/am-par-alexandre-mazzia'] },
-  'mauro-colagreco': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/provence-alpes-cote-dazur/menton/restaurant/mirazur'] },
-  'regis-jacques-marcon': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/auvergne-rhone-alpes/saint-bonnet-le-froid/restaurant/restaurant-marcon'] },
-  'emmanuel-renaut': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/auvergne-rhone-alpes/megve/restaurant/flocons-de-sel'] },
-  'christophe-bacquie': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/provence-alpes-cote-dazur/bonnieux/restaurant/la-table-des-amis'] },
-  'paul-pairet-marc-haeberlin': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/grand-est/illhaeusern/restaurant/auberge-de-l-ill'] },
-  'christophe-hay-andree-rosier': { contactStatus: 'ferme', michelinUrls: [], contactAbsence: { phone: 'Pas de téléphone renseigné — coordonnées non revérifiées.', michelin: 'Pas de fiche Michelin actuelle — maison fermée, sortie du guide (vérifié le 22/12/2026).' } },
-  'sebastien-bras': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/occitanie/laguiole/restaurant/le-suquet-sebastien-bras'] },
-  'christian-le-squer': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/ile-de-france/paris/restaurant/le-cinq6102'] },
-  'christophe-et-christian-tedeschi-et-bordeaux-pascal': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/ile-de-france/paris/restaurant/pierre-gagnaire6112'] },
-  'nicolas-magaud-lyon-mathieu-viannay': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/auvergne-rhone-alpes/lyon/restaurant/mere-brazier'] },
-  'massimo-bottura': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/emilia-romagna/modena/restaurant/osteria-francescana'] },
-  'rene-redzepi': { contactStatus: 'actif', michelinUrls: [], contactAbsence: { michelin: 'Pas de fiche Michelin actuelle — maison rouverte en 2026 sans étoile, hors guide (vérifié le 22/12/2026).' } },
-  'joan-roca': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/catalunya/girona/restaurant/el-celler-de-can-roca'] },
-  'clare-smyth': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/greater-london/london/restaurant/core-by-clare-smyth'] },
-  'yoshihiro-murata': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/kyoto-region/kyoto/restaurant/kikunoi-honten'] },
-  'jiro-ono-ken-jiro-ishikawa-seiji-yamamoto': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/tokyo-region/tokyo/restaurant/ryugin-1194232'] },
-  'elena-arzak': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/pais-vasco/es-donostia-san-sebastian/restaurant/arzak'] },
-  'daniel-humm': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/new-york-state/new-york/restaurant/eleven-madison-park'] },
-  'dominique-crenn': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/california/san-francisco/restaurant/atelier-crenn'] },
-  'andreas-caminada': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/graubunden/frstenau/restaurant/schloss-schauenstein'] },
-  'jessica-prealpato': { contactStatus: 'actif', michelinUrls: [], contactAbsence: { michelin: 'Pas de fiche Michelin actuelle — jamais étoilée retrouvée (vérifié le 22/12/2026).' } },
-  'virgilio-martinez': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/tokyo-region/tokyo/restaurant/maz'] },
+  'anne-sophie-pic': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/auvergne-rhone-alpes/valence/restaurant/pic'] , contactVerifiedAt: '2026-12-22' },
+  'alain-passard': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/ile-de-france/paris/restaurant/arpege'] , contactVerifiedAt: '2026-12-22' },
+  'arnaud-donckele': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/ile-de-france/paris/restaurant/plenitude-cheval-blanc-paris', 'https://guide.michelin.com/en/provence-alpes-cote-dazur/saint-tropez/restaurant/la-vague-d-or-cheval-blanc-st-tropez'] , contactVerifiedAt: '2026-12-22' },
+  'alexandre-mazzia': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/provence-alpes-cote-dazur/marseille/restaurant/am-par-alexandre-mazzia'] , contactVerifiedAt: '2026-12-22' },
+  'mauro-colagreco': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/provence-alpes-cote-dazur/menton/restaurant/mirazur'] , contactVerifiedAt: '2026-12-22' },
+  'regis-jacques-marcon': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/auvergne-rhone-alpes/saint-bonnet-le-froid/restaurant/restaurant-marcon'] , contactVerifiedAt: '2026-12-22' },
+  'emmanuel-renaut': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/auvergne-rhone-alpes/megve/restaurant/flocons-de-sel'] , contactVerifiedAt: '2026-12-22' },
+  'christophe-bacquie': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/provence-alpes-cote-dazur/bonnieux/restaurant/la-table-des-amis'] , contactVerifiedAt: '2026-12-22' },
+  'paul-pairet-marc-haeberlin': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/grand-est/illhaeusern/restaurant/auberge-de-l-ill'] , contactVerifiedAt: '2026-12-22' },
+  'christophe-hay-andree-rosier': { contactStatus: 'ferme', michelinUrls: [], contactVerifiedAt: '2026-12-22', contactAbsence: { phone: 'Pas de téléphone — maison fermée (vérifié le 22/12/2026).', michelin: 'Pas de fiche Michelin actuelle — maison fermée, sortie du guide (vérifié le 22/12/2026).' } },
+  'sebastien-bras': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/occitanie/laguiole/restaurant/le-suquet-sebastien-bras'] , contactVerifiedAt: '2026-12-22' },
+  'christian-le-squer': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/ile-de-france/paris/restaurant/le-cinq6102'] , contactVerifiedAt: '2026-12-22' },
+  'christophe-et-christian-tedeschi-et-bordeaux-pascal': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/ile-de-france/paris/restaurant/pierre-gagnaire6112'] , contactVerifiedAt: '2026-12-22' },
+  'nicolas-magaud-lyon-mathieu-viannay': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/auvergne-rhone-alpes/lyon/restaurant/mere-brazier'] , contactVerifiedAt: '2026-12-22' },
+  'massimo-bottura': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/emilia-romagna/modena/restaurant/osteria-francescana'] , contactVerifiedAt: '2026-12-22' },
+  'rene-redzepi': { contactStatus: 'actif', michelinUrls: [], contactVerifiedAt: '2026-12-22', contactAbsence: { michelin: 'Pas de fiche Michelin actuelle — maison rouverte en 2026 sans étoile, hors guide (vérifié le 22/12/2026).' } },
+  'joan-roca': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/catalunya/girona/restaurant/el-celler-de-can-roca'] , contactVerifiedAt: '2026-12-22' },
+  'clare-smyth': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/greater-london/london/restaurant/core-by-clare-smyth'] , contactVerifiedAt: '2026-12-22' },
+  'yoshihiro-murata': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/kyoto-region/kyoto/restaurant/kikunoi-honten'] , contactVerifiedAt: '2026-12-22' },
+  'jiro-ono-ken-jiro-ishikawa-seiji-yamamoto': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/tokyo-region/tokyo/restaurant/ryugin-1194232'] , contactVerifiedAt: '2026-12-22' },
+  'elena-arzak': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/pais-vasco/es-donostia-san-sebastian/restaurant/arzak'] , contactVerifiedAt: '2026-12-22' },
+  'daniel-humm': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/new-york-state/new-york/restaurant/eleven-madison-park'] , contactVerifiedAt: '2026-12-22' },
+  'dominique-crenn': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/california/san-francisco/restaurant/atelier-crenn'] , contactVerifiedAt: '2026-12-22' },
+  'andreas-caminada': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/graubunden/frstenau/restaurant/schloss-schauenstein'] , contactVerifiedAt: '2026-12-22' },
+  'jessica-prealpato': { contactStatus: 'actif', michelinUrls: [], contactVerifiedAt: '2026-12-22', contactAbsence: { michelin: 'Pas de fiche Michelin actuelle — jamais étoilée retrouvée (vérifié le 22/12/2026).' } },
+  'virgilio-martinez': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/tokyo-region/tokyo/restaurant/maz'] , contactVerifiedAt: '2026-12-22' },
   'gerald-passedat-petit-nice': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/provence-alpes-cote-dazur/marseille/restaurant/le-petit-nice'], contactVerifiedAt: '2026-12-22' },
   'edouard-loubet-capelongue-grizzly': { contactStatus: 'sans-etablissement', michelinUrls: [], contactVerifiedAt: '2026-12-22', contactAbsence: { michelin: 'Pas de fiche Michelin actuelle — étoiles historiques, sans établissement étoilé actuellement (vérifié le 22/12/2026).' } },
   'hugo-roellinger-coquillage': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/bretagne/saint-mloir-des-ondes/restaurant/le-coquillage'], contactVerifiedAt: '2026-12-22' },

@@ -13,12 +13,12 @@ export const CHEF_CONTACT_META: Record<string, ChefContactMeta> = {
     website: 'https://www.alain-passard.com',
   },
   'arnaud-donckele': {
-    phone: '+33 1 40 28 00 00',
+    phone: '+33 1 79 35 50 11',
     website: 'https://www.chevalblanc.com/fr/maison/paris/restaurants-et-bars/plenitude',
   },
   'alexandre-mazzia': {
     phone: '+33 4 91 24 83 63',
-    website: 'https://www.alexandremazzia.com',
+    website: 'https://www.alexandre-mazzia.com',
   },
   'mauro-colagreco': {
     phone: '+33 4 92 41 86 86',
@@ -26,15 +26,15 @@ export const CHEF_CONTACT_META: Record<string, ChefContactMeta> = {
   },
   'regis-jacques-marcon': {
     phone: '+33 4 71 59 93 72',
-    website: 'https://www.regismarcon.fr',
+    website: 'https://www.lesmaisonsmarcon.fr',
   },
   'emmanuel-renaut': {
     phone: '+33 4 50 21 49 99',
     website: 'https://www.floconsdesel.com',
   },
   'christophe-bacquie': {
-    phone: '+33 4 90 74 00 32',
-    website: 'https://www.lemasleseydins.com',
+    phone: '+33 6 33 63 81 24',
+    website: 'https://www.leseydins.com',
   },
   'paul-pairet-marc-haeberlin': {
     phone: '+33 3 89 71 89 00',
@@ -54,7 +54,7 @@ export const CHEF_CONTACT_META: Record<string, ChefContactMeta> = {
   },
   'christophe-et-christian-tedeschi-et-bordeaux-pascal': {
     phone: '+33 1 58 36 12 50',
-    website: 'https://www.pierregagnaire.com',
+    website: 'https://www.pierregagnaire-lerestaurant.com',
   },
   'nicolas-magaud-lyon-mathieu-viannay': {
     phone: '+33 4 78 23 17 20',
@@ -78,7 +78,7 @@ export const CHEF_CONTACT_META: Record<string, ChefContactMeta> = {
   },
   'yoshihiro-murata': {
     phone: '+81 75 561 0015',
-    website: 'https://kikunoi.jp/english',
+    website: 'https://kikunoi.jp/en',
   },
   'jiro-ono-ken-jiro-ishikawa-seiji-yamamoto': {
     phone: '+81 3 6630 0007',
@@ -101,7 +101,7 @@ export const CHEF_CONTACT_META: Record<string, ChefContactMeta> = {
     website: 'https://www.schauenstein.ch',
   },
   'jessica-prealpato': {
-    phone: '+33 1 44 95 16 16',
+    phone: '+33 1 44 95 16 00',
     website: 'https://www.hotel-sanregis.fr/fr/page/restaurant-champs-elysees.3029.html',
   },
   'virgilio-martinez': {
