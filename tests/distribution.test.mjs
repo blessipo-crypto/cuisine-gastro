@@ -1,0 +1,29 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+
+const gradle = readFileSync(new URL('../android/app/build.gradle', import.meta.url), 'utf8');
+const gitignore = readFileSync(new URL('../.gitignore', import.meta.url), 'utf8');
+const bouton = readFileSync(new URL('../src/components/PWAInstallButton.tsx', import.meta.url), 'utf8');
+
+test('signature release lue depuis l\'environnement, aucun secret en dur', () => {
+  assert.match(gradle, /signingConfigs/);
+  assert.match(gradle, /System\.getenv\("ANDROID_KEYSTORE_PATH"\)/);
+  assert.doesNotMatch(gradle, /storePassword\s+["'][^"']+["']/);
+});
+
+test('keystore jamais versionné', () => {
+  assert.match(gitignore, /\*\.keystore/);
+  assert.match(gitignore, /\*\.jks/);
+});
+
+test('bouton téléchargement vers les Releases, plus public/downloads', () => {
+  assert.match(bouton, /releases\/latest/);
+  assert.doesNotMatch(bouton, /\/downloads\//);
+  assert.equal(existsSync(new URL('../public/downloads', import.meta.url)), false);
+});
+
+test('scripts de publication présents', () => {
+  assert.ok(existsSync(new URL('../scripts/Publier-DesEtoiles.ps1', import.meta.url)));
+  assert.ok(existsSync(new URL('../scripts/Creer-Keystore-DesEtoiles.ps1', import.meta.url)));
+});
