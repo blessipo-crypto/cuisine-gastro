@@ -49,7 +49,8 @@ test('gestes : axe verrouille, seuil, extremites, carrousels ignores', () => {
 
 test('navigation onglets sans scroll natif, barre mobile non interceptee', () => {
   assert.doesNotMatch(app, /mainSwipeRef/);
-  assert.doesNotMatch(app, /scroll-snap/);
+  assert.doesNotMatch(app, /scroll-snap-(type|align)/);
+  assert.doesNotMatch(css, /scroll-snap-align/);
   assert.match(app, /const handleSelectSection = \(section: MainSectionTab\)/);
   assert.doesNotMatch(header, /onTouchStart=\{\(e\) => e\.stopPropagation\(\)\}/);
   assert.match(header, /nested-carousel/);
