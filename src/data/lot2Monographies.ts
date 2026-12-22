@@ -130,7 +130,7 @@ export const LOT2_MONOGRAPHIES: Chef[] = [
     starHistory: [
       { stars: 2, year: 2012, restaurant: 'Maaemo (Oslo)', note: 'Entrée directe à deux étoiles, première en Norvège à ce niveau' },
       { stars: 3, year: 2016, restaurant: 'Maaemo (Oslo)', note: 'Troisième étoile, premières trois étoiles de Norvège' },
-      { stars: 3, year: 2021, restaurant: 'Maaemo, Bjørvika (Oslo)', note: 'Étoiles perdues lors du déménagement (fermeture décembre 2019), récupérées en septembre 2021 dans la nouvelle maison ; confirmées à la sélection nordique 2025, avec étoile verte' },
+      { stars: 3, year: 2021, restaurant: 'Maaemo, Bjørvika (Oslo)', note: 'Étoiles perdues lors du déménagement (fermeture décembre 2019), récupérées en septembre 2021 dans la nouvelle maison ; confirmées à la sélection nordique 2025 ; étoile verte obtenue en 2021' },
     ],
     city: 'Oslo',
     departmentCode: 'OSL',
@@ -142,7 +142,7 @@ export const LOT2_MONOGRAPHIES: Chef[] = [
     quote: 'Maaemo, la terre mère en vieux norrois.',
     biography: [
       "Esben Holmboe Bang est danois, mais sa cuisine est norvégienne jusqu’à l’os. Maaemo ouvre à Oslo en 2010 avec une règle simple : uniquement des produits norvégiens, bio, sauvages quand c’est possible. En 2012, le guide entre directement à deux étoiles ; en 2016, la troisième fait de Maaemo la première table trois étoiles de Norvège.",
-      "La maison déménage ensuite vers Bjørvika, au bord du fjord : fermeture en décembre 2019, étoiles perdues le temps du chantier, récupérées en septembre 2021 dans la nouvelle salle de Dronning Eufemias gate. Confirmées à la sélection nordique 2025, avec l’étoile verte. Un parcours qui dit tout : ici, on ne triche ni avec le produit, ni avec les règles.",
+      "La maison déménage ensuite vers Bjørvika, au bord du fjord : fermeture en décembre 2019, étoiles perdues le temps du chantier, récupérées en septembre 2021 dans la nouvelle salle de Dronning Eufemias gate. Confirmées à la sélection nordique 2025 ; l’étoile verte, elle, date de 2021. Un parcours qui dit tout : ici, on ne triche ni avec le produit, ni avec les règles.",
       "La langoustine au beurre de pin, épicéa mariné et huile de colza pressée à froid est citée comme plat signature. Eaux glacées, forêt, gras doux : c’est le cousin nordique de la cuisine iodée bretonne, avec des aiguilles de pin à la place des algues. Même franchise, autre latitude.",
     ],
     culinaryJourney: [
@@ -233,12 +233,12 @@ export const LOT2_MONOGRAPHIES: Chef[] = [
     country: 'Singapour',
     zone: 'Asie',
     cuisineType: 'Haute Gastronomie Française',
-    specialties: ['Pigeonneau au poivre de Kampot', 'Technique française, produit asiatique', 'Hommage à sa grand-mère Odette'],
+    specialties: ['Pigeon au poivre de Kampot', 'Technique française, produit asiatique', 'Hommage à sa grand-mère Odette'],
     quote: 'Odette, le prénom de sa grand-mère, en enseigne à Singapour.',
     biography: [
       "Julien Royer vient du Cantal. Formé chez Michel Bras à Laguiole, puis auprès d’Antonin Bonnet à Londres, il part pour Singapour et tient les cuisines de JAAN avant d’ouvrir Odette en 2015, dans la National Gallery. Le nom est celui de sa grand-mère : l’enseigne dit d’où il vient, l’assiette dit où il est.",
       "Deux étoiles dès la première sélection Singapour en 2016, trois en 2019. Sa cuisine tient la ligne française — sauces, cuissons, dressage net — et la nourrit des produits d’Asie : poivre de Kampot, agrumes, herbes, volailles de Bretagne qui traversent la moitié du monde pour finir rôties à Singapour. Le pont entre deux mondes, sans folklore.",
-      "Fermée de septembre à décembre 2025 pour rénovation, la maison a rouvert en décembre 2025 : statut actif, daté. Le pigeonneau en croûte de poivre de Kampot est cité comme plat signature par la maison et la presse. Une croûte d’épice qui croque, une chair rosée, un jus qui tient tout : technique française, accent cambodgien.",
+      "Fermée de septembre à décembre 2025 pour rénovation, la maison a rouvert en décembre 2025 : statut actif, daté. Le pigeon en croûte de poivre de Kampot est cité comme plat signature par la maison et la presse. Une croûte d’épice qui croque, une chair rosée, un jus qui tient tout : technique française, accent cambodgien.",
     ],
     culinaryJourney: [
       { period: 'Formation', house: 'Michel Bras, Antonin Bonnet', city: 'Laguiole, Londres', role: 'Cuisinier', description: 'Le Cantal, l’Aubrac, puis Londres.' },
@@ -252,12 +252,14 @@ export const LOT2_MONOGRAPHIES: Chef[] = [
     sources: [
       { label: 'Odette — site officiel (maison, adresse, photos officielles)', url: 'https://www.odetterestaurant.com', kind: 'maison', checkedAt: CHECKED },
       { label: 'Hashtag Legend — Odette, réouverture et pigeonneau au poivre de Kampot signature', url: 'https://hashtaglegend.com/post/one-restaurant-two-decades-and-three-stars-julien-royer-on-his-next-steps', kind: 'presse', checkedAt: CHECKED },
+      { label: 'Guide Michelin Singapour — sélection 2019, Odette trois étoiles (communiqué, 17 septembre 2019)', url: 'https://dgaddcosprod.blob.core.windows.net/corporate-production/attachments/clktcqd0y06wb2fhhc586a1fn-20190917-pr-michelin-guide-singapore-2019-docx.pdf', kind: 'michelin', checkedAt: CHECKED },
+      { label: 'World’s 50 Best — plats signatures d’Odette, pigeon au poivre de Kampot', url: 'https://www.the50.com/stories/News/odette-four-signature-dishes-chef-julien-royer.html', kind: 'presse', checkedAt: CHECKED },
       { label: 'Tatler Asia — Odette rouvre après trois mois de rénovation (2025)', url: 'https://www.tatlerasia.com/dining/food/odette-reopens-after-a-three-month-renovation', kind: 'presse', checkedAt: CHECKED },
     ],
     signatureRecipe: {
-      title: 'Pigeonneau en croûte de poivre de Kampot',
+      title: 'Pigeon en croûte de poivre de Kampot',
       subtitle: 'Reconstruction technique inspirée du plat signature sourcé de la maison',
-      story: "Le pigeonneau en croûte de poivre de Kampot est nommé plat signature d’Odette. Ce qui suit n’est pas sa recette : c’est notre reconstruction de travail, dans nos mots. L’idée technique : une croûte d’épice fine et croquante, une cuisson rosée tenue au repos, un jus corsé qui ne noie rien.",
+      story: "Le pigeon en croûte de poivre de Kampot est nommé plat signature d’Odette. Ce qui suit n’est pas sa recette : c’est notre reconstruction de travail, dans nos mots. L’idée technique : une croûte d’épice fine et croquante, une cuisson rosée tenue au repos, un jus corsé qui ne noie rien.",
       prepTimeMinutes: 45,
       cookTimeMinutes: 25,
       difficulty: 'Exigeante',
@@ -334,7 +336,7 @@ export const LOT2_MONOGRAPHIES: Chef[] = [
     biography: [
       "Le Bernardin naît à Paris en 1972, fondé par Maguy et Gilbert Le Coze, Bretons, puis traverse l’Atlantique en 1986 pour s’installer à New York. Éric Ripert, né à Antibes, formé à La Tour d’Argent et chez Joël Robuchon, est recruté en 1991 ; à la mort de Gilbert en 1994, il devient chef exécutif. Il n’a jamais quitté la maison depuis.",
       "La devise tient en une phrase : le poisson est la star de l’assiette. Cuissons au degré près, sauces légères qui soutiennent sans couvrir, produit d’une fraîcheur maniaque. Trois étoiles dès la première édition new-yorkaise du guide, confirmées en 2025 : vingt ans au sommet, dans la ville qui ne pardonne rien.",
-      "Le plat nommé exactement par la maison : thon jaune émincé au rouleau, baguette toastée et foie gras. Du cru, du chaud, du gras, du croustillant, en une bouchée. C’est la Bretagne des Le Coze et la précision de Ripert dans la même assiette, à Manhattan.",
+      "Le plat nommé exactement par la maison : thon jaune émincé fin, sur baguette toastée au foie gras. Du cru, du chaud, du gras, du croustillant, en une bouchée. C’est la Bretagne des Le Coze et la précision de Ripert dans la même assiette, à Manhattan.",
     ],
     culinaryJourney: [
       { period: 'Formation', house: 'La Tour d’Argent, Jamin (Joël Robuchon)', city: 'Paris', role: 'Cuisinier', description: 'Formation parisienne, rigueur classique.' },
@@ -346,13 +348,14 @@ export const LOT2_MONOGRAPHIES: Chef[] = [
     illustrationLabel: 'Illustration',
     sources: [
       { label: 'Le Bernardin — site officiel, Éric Ripert (maison, histoire, photos officielles)', url: 'https://www.le-bernardin.com/about/eric-ripert', kind: 'maison', checkedAt: CHECKED },
+      { label: 'Fine Dining Lovers — sélection Michelin Northeast Cities 2025, Le Bernardin trois étoiles', url: 'https://www.finedininglovers.com/explore/articles/michelin-northeast-cities-guide-2025', kind: 'presse', checkedAt: CHECKED },
       { label: 'Le Bernardin — parcours et trois étoiles (piste recoupée)', url: 'https://en.wikipedia.org/wiki/Le_Bernardin', kind: 'bio', checkedAt: CHECKED },
       { label: 'Le Bernardin — site officiel, la maison', url: 'https://www.le-bernardin.com/about', kind: 'maison', checkedAt: CHECKED },
     ],
     signatureRecipe: {
       title: 'Thon jaune émincé, baguette toastée, foie gras',
       subtitle: 'Reconstruction technique inspirée du plat nommé par la maison',
-      story: "La maison nomme exactement son plat : thon jaune émincé au rouleau, baguette toastée et foie gras. Ce qui suit n’est pas sa recette : c’est notre reconstruction de travail, dans nos mots. L’idée technique : un poisson cru impeccable, tranché fin, et le contraste chaud-froid, croustillant-fondant, servi à la minute.",
+      story: "La maison nomme exactement son plat : thon jaune émincé fin, sur baguette toastée au foie gras. Ce qui suit n’est pas sa recette : c’est notre reconstruction de travail, dans nos mots. L’idée technique : un poisson cru impeccable, tranché fin, et le contraste chaud-froid, croustillant-fondant, servi à la minute.",
       prepTimeMinutes: 30,
       cookTimeMinutes: 5,
       difficulty: 'Technique',

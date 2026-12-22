@@ -105,7 +105,7 @@ test('lot 2 : 4 monographies monde sourcées, datées, illustration étiquetée'
   assert.ok(!lot2.includes("url: ''"), 'aucun lien de source vide');
   assert.equal((lot2.match(/Reconstruction technique/g) ?? []).length, 4);
   // plats sourcés nommés
-  for (const dish of ['panchino au caviar', 'langoustine au beurre de pin', 'pigeonneau en croûte de poivre de kampot', 'thon jaune émincé']) {
+  for (const dish of ['panchino au caviar', 'langoustine au beurre de pin', 'pigeon en croûte de poivre de kampot', 'thon jaune émincé']) {
     assert.ok(lot2.toLowerCase().includes(dish), `plat sourcé manquant : ${dish}`);
   }
   // statuts datés francs
