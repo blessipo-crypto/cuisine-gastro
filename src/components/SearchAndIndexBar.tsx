@@ -495,7 +495,7 @@ export const SearchAndIndexBar: React.FC<SearchAndIndexBarProps> = ({
                     }`}
                   >
                     <GreenStarIcon className="w-4 h-4" />
-                    <span>Étoile Verte</span>
+                    <span>Étoile Verte historique</span>
                   </button>
                 )}
               </div>
@@ -970,7 +970,7 @@ export const SearchAndIndexBar: React.FC<SearchAndIndexBarProps> = ({
               onClick={() => onGreenStarChange(false)}
               className="min-h-[40px] px-3 py-1.5 inline-flex items-center gap-1.5 text-xs bg-emerald-900 text-[#FAF9F6] cursor-pointer"
             >
-              <span>Étoile Verte</span>
+              <span>Étoile Verte historique</span>
               <X className="w-3.5 h-3.5" />
             </button>
           )}

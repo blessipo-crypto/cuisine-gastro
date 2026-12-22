@@ -125,6 +125,7 @@ export const LOT2_MONOGRAPHIES: Chef[] = [
     website: 'https://maaemo.no',
     stars: 3,
     greenStar: true,
+    greenStarYear: 2021,
     starYear: 2016,
     firstStarYear: 2012,
     starHistory: [

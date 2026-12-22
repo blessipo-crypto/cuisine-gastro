@@ -126,7 +126,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
           <div className="px-5 sm:px-10 py-6 sm:py-8 bg-white border-b border-[#E5E2DC] flex items-start justify-between gap-4">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] uppercase tracking-[0.16em] text-[#5C5B57]">
-                <MichelinStars stars={chef.stars} greenStar={chef.greenStar} zeroLabel={chef.distinctionLabel} size="sm" variant="carmine" showLabel />
+                <MichelinStars stars={chef.stars} greenStar={chef.greenStar} greenStarYear={chef.greenStarYear} zeroLabel={chef.distinctionLabel} size="sm" variant="carmine" showLabel />
                 {!chef.houseStatus && (
                   <span className="font-mono tabular-nums text-[#B89758]">Étoiles depuis {chef.starYear}</span>
                 )}
@@ -677,7 +677,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                         </dt>
                         <dd className="font-medium text-emerald-800 mt-1 flex items-center gap-2 text-sm">
                           <GreenStarIcon className="w-4 h-4" />
-                          <span>Distinction Étoile Verte Michelin</span>
+                          <span>Étoile Verte historique{chef.greenStarYear ? ` (édition ${chef.greenStarYear})` : ''} — fin progressive annoncée le 18/05/2026</span>
                         </dd>
                       </div>
                     )}

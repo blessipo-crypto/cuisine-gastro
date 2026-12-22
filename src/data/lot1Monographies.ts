@@ -234,6 +234,7 @@ export const LOT1_MONOGRAPHIES: Chef[] = [
     website: 'https://www.roellinger-bricourt.com/fr/page/famille-roellinger',
     stars: 3,
     greenStar: true,
+    greenStarYear: 2020,
     starYear: 2025,
     firstStarYear: 2019,
     starHistory: [

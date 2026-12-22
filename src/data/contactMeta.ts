@@ -130,4 +130,8 @@ export const CONTACT_META: Record<string, ChefContactInfo> = {
   'kyle-connaughton-singlethread': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/california/healdsburg/restaurant/singlethread'], contactVerifiedAt: '2026-12-22' },
   'alex-atala-dom-sao-paulo': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/sao-paulo-region/sao-paulo/restaurant/d-o-m'], contactVerifiedAt: '2026-12-22' },
   'patrick-kriss-alo-toronto': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/ontario/toronto/restaurant/alo'] },
+  'marc-veyrat-megeve': { contactStatus: 'historique', michelinUrls: [], contactVerifiedAt: '2026-12-22', contactAbsence: { michelin: 'Pas de fiche Michelin actuelle retrouvée — sans étoile au guide 2026, gastronomique en pause, Rural ouvert le 19/12/2026 (vérifié le 22/12/2026).' } },
+  'alexandre-gauthier-grenouillere': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/hauts-de-france/la-madelaine-sous-montreuil/restaurant/la-grenouillere'], contactVerifiedAt: '2026-12-22' },
+  'fanny-rey-auberge-saint-remy': { contactStatus: 'actif', michelinUrls: [], contactVerifiedAt: '2026-12-22', contactAbsence: { michelin: 'Lien Michelin non récupéré à la vérification du 22/12/2026 — maison deux étoiles, fiche du Guide à relier, absence dite franchement.' } },
+  'nadia-sammut-feniere-cadenet': { contactStatus: 'actif', michelinUrls: ['https://guide.michelin.com/en/provence-alpes-cote-dazur/cadenet/restaurant/le-gout-du-bonheur-la-feniere'], contactVerifiedAt: '2026-12-22' },
 };

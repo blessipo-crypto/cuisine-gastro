@@ -16,13 +16,13 @@ const types = read('../src/types/chef.ts');
 
 const entries = [...meta.matchAll(/^ {2}'([^']+)': \{ contactStatus: '([^']+)', michelinUrls: \[([^\]]*)\](.*)\},$/gm)];
 
-test('coordonnées : modèle explicite, 111 fiches couvertes (1.6.1)', () => {
+test('coordonnées : modèle explicite, 115 fiches couvertes (1.7.0)', () => {
   assert.match(types, /contactStatus\?: ContactStatus/);
   assert.match(types, /michelinUrls\?: string\[\]/);
   assert.match(types, /contactVerifiedAt\?: string/);
   assert.match(types, /contactAbsence\?:/);
-  assert.equal(entries.length, 111);
-  assert.equal(new Set(entries.map((e) => e[1])).size, 111);
+  assert.equal(entries.length, 115);
+  assert.equal(new Set(entries.map((e) => e[1])).size, 115);
 });
 
 test('URL Michelin ou absence datée, jamais un blanc', () => {

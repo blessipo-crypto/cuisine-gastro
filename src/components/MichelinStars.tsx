@@ -59,6 +59,7 @@ export const GreenStarIcon: React.FC<{ className?: string }> = ({
 interface MichelinStarsProps {
   stars: StarCount;
   greenStar?: boolean;
+  greenStarYear?: number;
   size?: 'xs' | 'sm' | 'md';
   variant?: 'carmine' | 'champagne' | 'light';
   showLabel?: boolean;
@@ -69,6 +70,7 @@ interface MichelinStarsProps {
 export const MichelinStars: React.FC<MichelinStarsProps> = ({
   stars,
   greenStar,
+  greenStarYear,
   size = 'sm',
   variant = 'carmine',
   showLabel = false,
@@ -92,7 +94,7 @@ export const MichelinStars: React.FC<MichelinStarsProps> = ({
   return (
     <span
       className="inline-flex items-center gap-1.5"
-      aria-label={`${stars} ${stars > 1 ? 'Étoiles' : 'Étoile'} Michelin${greenStar ? ' et Étoile Verte' : ''}`}
+      aria-label={`${stars} ${stars > 1 ? 'Étoiles' : 'Étoile'} Michelin${greenStar ? ` et Étoile Verte historique${greenStarYear ? ` (édition ${greenStarYear})` : ''}, dispositif en fin progressive annoncée en 2026` : ''}`}
     >
       <span className="inline-flex items-center gap-0.5">
         {Array.from({ length: stars }).map((_, i) => (
@@ -107,7 +109,7 @@ export const MichelinStars: React.FC<MichelinStarsProps> = ({
       {greenStar && (
         <span
           className="inline-flex items-center gap-1 pl-1 border-l border-[#E5E2DC]/60"
-          title="Étoile Verte Michelin — Gastronomie Durable"
+          title={`Étoile Verte historique${greenStarYear ? ` (édition ${greenStarYear})` : ''} — fin progressive annoncée le 18/05/2026`}
         >
           <GreenStarIcon className={iconSize} />
         </span>
