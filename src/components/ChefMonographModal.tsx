@@ -23,7 +23,7 @@ import {
   Moon,
   Sun,
 } from 'lucide-react';
-import { Chef } from '../types/chef';
+import { Chef, GalleryPhoto } from '../types/chef';
 import { TECHNIQUES_GLOSSARY } from '../data/techniquesGlossary';
 import { InteractivePhotoGallery } from './InteractivePhotoGallery';
 import { MichelinStars, GreenStarIcon } from './MichelinStars';
@@ -70,6 +70,25 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
   const [checkedIngredients, setCheckedIngredients] = useState<Record<number, boolean>>({});
   const [checkedSteps, setCheckedSteps] = useState<Record<number, boolean>>({});
   const [addedBatchNotice, setAddedBatchNotice] = useState(false);
+  const [extraGallery, setExtraGallery] = useState<GalleryPhoto[]>([]);
+
+  // Galerie photos personnelles de Phil (Villa Madie) : module chargé à la demande.
+  useEffect(() => {
+    setExtraGallery([]);
+    if (chef?.id !== 'dimitri-droisneau-villa-madie') return;
+    let cancelled = false;
+    import('../data/villaMadiePhotos').then((m) => {
+      if (cancelled) return;
+      setExtraGallery([
+        { id: 'villa-madie-photo-pigeon', url: m.PHOTO_VILLA_MADIE_PIGEON, title: 'Photo : Phil — pigeon, fruits rouges, sauce sombre', caption: 'Photo personnelle de Phil, prise à la Villa Madie. Pigeon, fruits rouges, sauce sombre : ce qu’on voit, sans nom de plat inventé — ce n’est pas le plat signature sourcé de la maison.', angle: 'Trois-quarts', focalNote: 'Photo : Phil' },
+        { id: 'villa-madie-photo-huitre', url: m.PHOTO_VILLA_MADIE_HUITRE, title: 'Photo : Phil — huître en coquille, sauce crémeuse', caption: 'Photo personnelle de Phil, prise à la Villa Madie. Huître servie en coquille sur glace et herbes marines, sauce crémeuse.', angle: 'Trois-quarts', focalNote: 'Photo : Phil' },
+        { id: 'villa-madie-photo-poisson', url: m.PHOTO_VILLA_MADIE_POISSON, title: 'Photo : Phil — poisson grillé, sauce orangée, verdure', caption: 'Photo personnelle de Phil, prise à la Villa Madie. Pavé de poisson marqué au gril, sauce orangée, verdure et fleurs.', angle: 'Trois-quarts', focalNote: 'Photo : Phil' },
+        { id: 'villa-madie-photo-ecume', url: m.PHOTO_VILLA_MADIE_ECUME, title: 'Photo : Phil — écume blanche, cœur doré', caption: 'Photo personnelle de Phil, prise à la Villa Madie. Écume blanche abondante autour d’un cœur doré en croûte fine.', angle: 'Dessus', focalNote: 'Photo : Phil' },
+        { id: 'villa-madie-photo-bouillon', url: m.PHOTO_VILLA_MADIE_BOUILLON, title: 'Photo : Phil — bouillon doré, fleurs et quenelle', caption: 'Photo personnelle de Phil, prise à la Villa Madie. Bouillon doré clair, fleurs comestibles, herbes et quenelle pâle.', angle: 'Dessus', focalNote: 'Photo : Phil' },
+      ]);
+    }).catch(() => { /* galerie de base conservée si le module échoue */ });
+    return () => { cancelled = true; };
+  }, [chef?.id]);
 
   useEffect(() => {
     setActiveTab(initialTab);
@@ -710,7 +729,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
               </div>
 
               <InteractivePhotoGallery
-                photos={recipe.gallery}
+                photos={extraGallery.length > 0 ? extraGallery : recipe.gallery}
                 dishTitle={recipe.title}
                 chefName={chef.name}
               />
@@ -1172,6 +1191,24 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                   Retour à la Fiche Technique
                 </button>
               </div>
+
+              {recipe.dishTechniques && recipe.dishTechniques.length > 0 && (
+                <section aria-label="Techniques précises du plat" className="bg-white border border-[#B89758] p-6 sm:p-8">
+                  <p className="text-[11px] uppercase tracking-[0.22em] font-medium text-[#9E1B24]">Techniques précises du plat</p>
+                  <p className="mt-2 text-sm text-[#5C5B57] leading-[1.55]">Gestes et paramètres, plat par plat. « Sourcée » : technique documentée pour ce plat ou cette maison. « Reconstruction » : notre reconstruction de travail, pas la technique du chef.</p>
+                  <ul className="mt-5 divide-y divide-[#E5E2DC]">
+                    {recipe.dishTechniques.map((dt) => (
+                      <li key={dt.name} className="py-4">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                          <span className="font-serif text-xl text-[#141413]">{dt.name}</span>
+                          <span className={`px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] border ${dt.origin === 'sourcée' ? 'border-[#B89758] text-[#9E1B24]' : 'border-[#E5E2DC] text-[#5C5B57]'}`}>{dt.origin}</span>
+                        </div>
+                        <p className="mt-1.5 text-base text-[#141413] leading-[1.55]">{dt.detail}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
                 {chefTechniques.map((tech) => (

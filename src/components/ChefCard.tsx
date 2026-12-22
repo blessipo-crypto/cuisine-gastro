@@ -92,7 +92,7 @@ export const ChefCard: React.FC<ChefCardProps> = ({
           <div className="absolute bottom-0 left-0 right-0 p-5 flex items-end justify-between gap-3 text-[#FAF9F6]">
             <div className="min-w-0">
               <p className="text-[10px] uppercase tracking-[0.2em] text-[#B89758]">
-                Création Signature
+                {chef.illustrationLabel?.startsWith('Photo') ? 'Plat de la maison — photo de Phil' : 'Création Signature'}
               </p>
               <p className="font-serif italic text-lg leading-snug text-[#FAF9F6] line-clamp-2 mt-0.5">
                 {recipe.title}
