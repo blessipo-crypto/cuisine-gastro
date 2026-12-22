@@ -29,7 +29,7 @@
 }
 
 html.dark {
-  --bg-alabaster: #111110;
+  --bg-alabaster: #000000;
   --bg-surface: #1A1917;
   --border-pearl: #2E2C28;
   --text-ink: #F4F1EA;
@@ -121,13 +121,13 @@ html.dark {
    MODE OBSCUR ("SALON ÉTOILÉ NOCTURNE") — PALETTE OVERRIDES
    ========================================================================== */
 html.dark .bg-\[\#FAF9F6\] {
-  background-color: #111110 !important;
+  background-color: #000000 !important;
 }
 
 html.dark .bg-\[\#FAF9F6\]\/95,
 html.dark .bg-\[\#FAF9F6\]\/94,
 html.dark .bg-\[\#FAF9F6\]\/90 {
-  background-color: rgba(17, 17, 16, 0.94) !important;
+  background-color: rgba(0, 0, 0, 0.94) !important;
 }
 
 html.dark .bg-white {

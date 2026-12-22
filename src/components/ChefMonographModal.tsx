@@ -107,7 +107,9 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] uppercase tracking-[0.16em] text-[#5C5B57]">
                 <MichelinStars stars={chef.stars} greenStar={chef.greenStar} size="sm" variant="carmine" showLabel />
-                <span className="font-mono tabular-nums text-[#B89758]">Étoiles depuis {chef.starYear}</span>
+                {!chef.houseStatus && (
+                  <span className="font-mono tabular-nums text-[#B89758]">Étoiles depuis {chef.starYear}</span>
+                )}
                 <span className="inline-flex px-2.5 py-1 border border-[#B89758] text-[#9E1B24] font-medium">À compléter</span>
               </div>
               <h2 className="font-serif font-normal text-3xl sm:text-5xl text-[#141413] mt-2">{chef.name}</h2>
@@ -244,7 +246,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
             </div>
 
             <h2
-              className={`font-serif font-normal text-[#141413] mt-1 truncate ${
+              className={`font-serif font-normal text-[#141413] mt-1 leading-[1.12] text-balance ${
                 isFullscreen
                   ? 'text-xl sm:text-3xl lg:text-4xl'
                   : 'text-2xl sm:text-4xl lg:text-5xl'
@@ -279,7 +281,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                 onClick={onToggleDarkMode}
                 aria-pressed={isDarkMode}
                 title={isDarkMode ? 'Passer au Mode Clair' : 'Passer au Mode Obscur'}
-                className="min-h-[48px] min-w-[48px] inline-flex items-center justify-center p-2 bg-[#FAF9F6] text-[#141413] border border-[#E5E2DC] hover:border-[#B89758] transition-all duration-300 cursor-pointer shrink-0"
+                className="hidden sm:inline-flex min-h-[48px] min-w-[48px] items-center justify-center p-2 bg-[#FAF9F6] text-[#141413] border border-[#E5E2DC] hover:border-[#B89758] transition-all duration-300 cursor-pointer shrink-0"
               >
                 {isDarkMode ? (
                   <Sun className="w-4 h-4 text-[#B89758]" strokeWidth={1.35} aria-hidden="true" />
@@ -299,7 +301,7 @@ export const ChefMonographModal: React.FC<ChefMonographModalProps> = ({
                     ? 'Quitter le plein écran'
                     : 'Maximiser la zone de lecture en plein écran'
                 }
-                className={`min-h-[48px] min-w-[48px] inline-flex items-center justify-center gap-2 px-3.5 py-2 text-[11px] uppercase tracking-[0.14em] font-medium border transition-all duration-300 cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`hidden sm:inline-flex min-h-[48px] min-w-[48px] items-center justify-center gap-2 px-3.5 py-2 text-[11px] uppercase tracking-[0.14em] font-medium border transition-all duration-300 cursor-pointer whitespace-nowrap shrink-0 ${
                   isFullscreen
                     ? 'bg-[#9E1B24] text-[#FAF9F6] border-[#9E1B24]'
                     : 'bg-[#FAF9F6] text-[#141413] border-[#E5E2DC] hover:border-[#B89758]'

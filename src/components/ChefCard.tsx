@@ -42,7 +42,7 @@ export const ChefCard: React.FC<ChefCardProps> = ({
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/85 via-[#141413]/20 to-transparent" />
           {chef.illustrationLabel && (
-            <span className="absolute bottom-4 right-4 px-2.5 py-1 bg-[#141413]/70 text-[#FAF9F6] border border-white/20 text-[10px] uppercase tracking-[0.16em]">
+            <span className="absolute top-[4.25rem] left-4 px-2.5 py-1 bg-[#141413]/70 text-[#FAF9F6] border border-white/20 text-[10px] uppercase tracking-[0.16em]">
               {chef.illustrationLabel}
             </span>
           )}
@@ -55,9 +55,11 @@ export const ChefCard: React.FC<ChefCardProps> = ({
               size="xs"
               variant="carmine"
             />
-            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5C5B57] tabular-nums">
-              {chef.starYear}
-            </span>
+            {!chef.houseStatus && (
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5C5B57] tabular-nums">
+                {chef.starYear}
+              </span>
+            )}
           </div>
 
           {/* Top-right Save Bookmark Button (48x48px Touch Target) */}
@@ -115,7 +117,7 @@ export const ChefCard: React.FC<ChefCardProps> = ({
             <div className="flex items-start justify-between gap-3">
               <div className="px-3 py-1.5 bg-white border border-[#E5E2DC] flex items-center gap-2">
                 <MichelinStars stars={chef.stars} greenStar={chef.greenStar} size="xs" variant="carmine" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5C5B57] tabular-nums">{chef.starYear}</span>
+                {!chef.houseStatus && (<span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5C5B57] tabular-nums">{chef.starYear}</span>)}
               </div>
               <button
                 type="button"
