@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { PWAInstallButton } from './PWAInstallButton';
 import { BrandMark } from './BrandMark';
+import { APP_VERSION } from '../version';
 
 export type MainSectionTab =
   | 'repertoire'
@@ -152,8 +153,15 @@ export const Header: React.FC<HeaderProps> = ({
           className="group min-h-[48px] inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#B89758]"
         >
           <BrandMark className="w-9 h-9 shrink-0 rounded-[10px] border border-[#B89758]/50" />
-          <span className="font-serif text-base sm:text-2xl lg:text-[24px] font-medium tracking-tight text-[#141413]">
-            Des étoiles à l’assiette
+          <span className="flex flex-col items-start leading-none">
+            <span className="font-serif text-base sm:text-2xl lg:text-[24px] font-medium tracking-tight text-[#141413]">
+              Des étoiles à l’assiette
+            </span>
+            {/* Version visible sans chercher, discrète, or sur fond clair/noir.
+                Source unique : package.json via src/version.ts. */}
+            <span className="mt-1 font-mono text-[10px] tracking-[0.18em] text-[#B89758]">
+              v{APP_VERSION}
+            </span>
           </span>
         </button>
 

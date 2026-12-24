@@ -62,6 +62,7 @@ La vérification des données (étoiles, restaurants, adresses, cursus, plats) s
 - React 19, TypeScript, Vite 8, Tailwind CSS 4
 - PWA (vite-plugin-pwa), Android via Capacitor 8
 - Gestionnaire de paquets : **npm** (un seul lockfile, `package-lock.json`)
+- **Version** : source unique `package.json`, injectée au build (`vite.config.ts` → `src/version.ts`) et affichée sous le titre dans l'en-tête (toujours visible) ainsi qu'en pied de page. À chaque incrément : `package.json` + `package-lock.json`, et aligner à la main `versionName` / `versionCode` (+1) dans `android/app/build.gradle` — `tests/version.test.mjs` garde l'ensemble cohérent et interdit tout numéro écrit en dur dans l'interface.
 
 ## Lancer en local
 
