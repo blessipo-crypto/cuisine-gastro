@@ -9,7 +9,7 @@ export const CHEF_TECHNICAL_META: Record<string, ChefTechnicalMeta> = {
   'anne-sophie-pic': {
     techniquesUsed: ['impregnation-aromatique', 'laminage-pate-fine', 'extraction-sauce-absolue'],
     technicalSheet: {
-      yieldLabel: '12 berlingots (4 assiettes de 3 pièces)',
+      yieldLabel: '12 berlingots (4 assiettes de 3 pièces) — reconstruction de travail non sourcée',
       serviceTemp: '62 °C (bouillon versé à table à 70 °C)',
       equipment: ['Laminoir à pâtes', 'Pinceau fin', 'Chinois étamine', 'Poche à douille 8 mm', 'Mixeur plongeant'],
       criticalTemperatures: [
@@ -31,7 +31,7 @@ export const CHEF_TECHNICAL_META: Record<string, ChefTechnicalMeta> = {
   'alain-passard': {
     techniquesUsed: ['mandoline-concentrique', 'beurre-noisette-clarifie'],
     technicalSheet: {
-      yieldLabel: '1 tarte de Ø 24 cm (4 à 6 parts)',
+      yieldLabel: '1 tarte de Ø 24 cm (4 à 6 parts) — reconstruction de travail non sourcée',
       serviceTemp: '55 °C (tiède à la sortie du four)',
       equipment: ['Mandoline japonaise', 'Cercle à tarte perforé Ø 24 cm', 'Pinceau soie', 'Pierre de cuisson ou plaque épaisse'],
       criticalTemperatures: [
@@ -52,7 +52,7 @@ export const CHEF_TECHNICAL_META: Record<string, ChefTechnicalMeta> = {
   'arnaud-donckele': {
     techniquesUsed: ['extraction-sauce-absolue', 'cuisson-unilaterale-nacree', 'beurre-noisette-clarifie'],
     technicalSheet: {
-      yieldLabel: '4 assiettes (8 noix de Saint-Jacques)',
+      yieldLabel: '4 assiettes (8 noix de Saint-Jacques) — reconstruction de travail non sourcée',
       serviceTemp: '58 °C (assiette creuse préchauffée)',
       equipment: ['Sautoir cuivre étamé', 'Chinois étamine', 'Mixeur plongeant', 'Sonde thermique', 'Tapis silicone'],
       criticalTemperatures: [
@@ -73,7 +73,7 @@ export const CHEF_TECHNICAL_META: Record<string, ChefTechnicalMeta> = {
   'alexandre-mazzia': {
     techniquesUsed: ['fumaison-a-froid', 'extraction-sauce-absolue', 'cuisson-unilaterale-nacree'],
     technicalSheet: {
-      yieldLabel: '4 portions (8 langoustines royales)',
+      yieldLabel: '4 portions (8 langoustines royales) — reconstruction de travail non sourcée',
       serviceTemp: '44 °C (tiède, texture soyeuse)',
       equipment: ['Cloche de fumaison', 'Fumoir à froid / copeaux de cèdre', 'Cuit-vapeur doux', 'Chinois fin'],
       criticalTemperatures: [
@@ -95,7 +95,7 @@ export const CHEF_TECHNICAL_META: Record<string, ChefTechnicalMeta> = {
   'mauro-colagreco': {
     techniquesUsed: ['croute-de-sel', 'mandoline-concentrique'],
     technicalSheet: {
-      yieldLabel: '4 portions (4 betteraves moyennes)',
+      yieldLabel: '4 portions (4 betteraves moyennes) — reconstruction de travail non sourcée',
       serviceTemp: '22 °C (température de cave ambiante ou tiède)',
       equipment: ['Plaque de four perforée', 'Mandoline', 'Emporte-pièce Ø 6 cm', 'Zesteur Microplane'],
       criticalTemperatures: [
@@ -116,7 +116,7 @@ export const CHEF_TECHNICAL_META: Record<string, ChefTechnicalMeta> = {
   'regis-jacques-marcon': {
     techniquesUsed: ['demi-deuil', 'arrosage-beurre-mousseux', 'extraction-sauce-absolue'],
     technicalSheet: {
-      yieldLabel: '4 à 6 couverts (1 volaille de 1,6 kg)',
+      yieldLabel: '4 à 6 couverts (1 volaille de 1,6 kg) — reconstruction de travail non sourcée',
       serviceTemp: '65 °C à table',
       equipment: ['Cocotte en fonte épaisse', 'Ficelle de boucher', 'Sonde à cœur', 'Pinceau', 'Chinois étamine'],
       criticalTemperatures: [
@@ -137,7 +137,7 @@ export const CHEF_TECHNICAL_META: Record<string, ChefTechnicalMeta> = {
   'emmanuel-renaut': {
     techniquesUsed: ['cuisson-unilaterale-nacree', 'extraction-sauce-absolue'],
     technicalSheet: {
-      yieldLabel: '4 assiettes (4 pavés de 150 g)',
+      yieldLabel: '4 assiettes (4 pavés de 150 g) — reconstruction de travail non sourcée',
       serviceTemp: '54 °C',
       equipment: ['Poêle inox à fond épais', 'Casserole cuivre', 'Chinois fin', 'Mixeur plongeant'],
       criticalTemperatures: [
@@ -158,7 +158,7 @@ export const CHEF_TECHNICAL_META: Record<string, ChefTechnicalMeta> = {
   'christophe-bacquie': {
     techniquesUsed: ['extraction-sauce-absolue', 'cuisson-unilaterale-nacree'],
     technicalSheet: {
-      yieldLabel: '4 assiettes',
+      yieldLabel: '4 assiettes — reconstruction de travail non sourcée',
       serviceTemp: '60 °C',
       equipment: ['Cuit-vapeur', 'Sonde thermique', 'Fouet', 'Siphon ou mixeur plongeant'],
       criticalTemperatures: [
@@ -179,7 +179,7 @@ export const CHEF_TECHNICAL_META: Record<string, ChefTechnicalMeta> = {
   'paul-pairet-marc-haeberlin': {
     techniquesUsed: ['mousseline-soufflee', 'sabayon-monte'],
     technicalSheet: {
-      yieldLabel: '4 assiettes (4 pavés de 140 g)',
+      yieldLabel: '4 assiettes (4 pavés de 140 g) — reconstruction de travail non sourcée',
       serviceTemp: '68 °C',
       equipment: ['Cutter ou robot lame sur bol glacé', 'Bain-marie', 'Fouet ballon', 'Plat à gratin beurré', 'Salamandre ou gril'],
       criticalTemperatures: [
@@ -201,7 +201,7 @@ export const CHEF_TECHNICAL_META: Record<string, ChefTechnicalMeta> = {
   'christophe-hay-andree-rosier': {
     techniquesUsed: ['cuisson-unilaterale-nacree', 'extraction-sauce-absolue'],
     technicalSheet: {
-      yieldLabel: '4 assiettes',
+      yieldLabel: '4 assiettes — reconstruction de travail non sourcée',
       serviceTemp: '58 °C',
       equipment: ['Poêle épaisse', 'Casserole couverte pour coques', 'Chinois', 'Mixeur plongeant'],
       criticalTemperatures: [
@@ -222,7 +222,7 @@ export const CHEF_TECHNICAL_META: Record<string, ChefTechnicalMeta> = {
   'sebastien-bras': {
     techniquesUsed: ['noyau-glace-coulant'],
     technicalSheet: {
-      yieldLabel: '4 biscuits individuels (cercles Ø 7 cm × H 4,5 cm)',
+      yieldLabel: '4 biscuits individuels (cercles Ø 7 cm × H 4,5 cm) — reconstruction de travail non sourcée',
       serviceTemp: '55 °C à cœur / Croustillant chaud extérieur',
       equipment: ['4 cercles inox Ø 7 cm', 'Moules demi-sphères Ø 3 cm', 'Batteur', 'Spatule maryse'],
       criticalTemperatures: [
@@ -243,7 +243,7 @@ export const CHEF_TECHNICAL_META: Record<string, ChefTechnicalMeta> = {
   'christian-le-squer': {
     techniquesUsed: ['chemise-architecture-pates', 'extraction-sauce-absolue'],
     technicalSheet: {
-      yieldLabel: '4 timbales individuelles (cercles Ø 6 cm)',
+      yieldLabel: '4 timbales individuelles (cercles Ø 6 cm) — reconstruction de travail non sourcée',
       serviceTemp: '62 °C',
       equipment: ['4 cercles hauts Ø 6 cm', 'Linge humide propre', 'Mandoline à truffe', 'Sautoir'],
       criticalTemperatures: [
@@ -264,7 +264,7 @@ export const CHEF_TECHNICAL_META: Record<string, ChefTechnicalMeta> = {
   'christophe-et-christian-tedeschi-et-bordeaux-pascal': {
     techniquesUsed: ['desseralite-naturelle', 'extraction-sauce-absolue'],
     technicalSheet: {
-      yieldLabel: '4 compositions multi-assiettes (12 assiettes satellites)',
+      yieldLabel: '4 compositions multi-assiettes (12 assiettes satellites) — reconstruction de travail non sourcée',
       serviceTemp: 'Contrastes : 45 °C (anglaise) / 18 °C (tartelette)',
       equipment: ['Cercles à tartelette Ø 6 cm', 'Tapis silicone', 'Thermomètre à sucre', 'Pinceau'],
       criticalTemperatures: [
@@ -286,7 +286,7 @@ export const CHEF_TECHNICAL_META: Record<string, ChefTechnicalMeta> = {
   'nicolas-magaud-lyon-mathieu-viannay': {
     techniquesUsed: ['demi-deuil', 'extraction-sauce-absolue'],
     technicalSheet: {
-      yieldLabel: '4 à 6 personnes (1 poularde de 1,8 kg)',
+      yieldLabel: '4 à 6 personnes (1 poularde de 1,8 kg) — reconstruction de travail non sourcée',
       serviceTemp: '66 °C',
       equipment: ['Grand faitout ou marmite ovale', 'Vessie de porc ou poche cuisson haute température', 'Sonde à cœur', 'Écumoire'],
       criticalTemperatures: [
@@ -307,7 +307,7 @@ export const CHEF_TECHNICAL_META: Record<string, ChefTechnicalMeta> = {
   'massimo-bottura': {
     techniquesUsed: ['espuma-siphon', 'extraction-sauce-absolue'],
     technicalSheet: {
-      yieldLabel: '4 assiettes (5 textures par assiette)',
+      yieldLabel: '4 assiettes (5 textures par assiette) — reconstruction de travail non sourcée',
       serviceTemp: 'Jeu de températures : 60 °C (soufflé) / 50 °C (espuma) / 20 °C (tuile)',
       equipment: ['Siphon 0,5 L + 2 cartouches N₂O', 'Bain-marie', 'Tapis silicone', 'Râpe Microplane', 'Chinois étamine'],
       criticalTemperatures: [
@@ -329,7 +329,7 @@ export const CHEF_TECHNICAL_META: Record<string, ChefTechnicalMeta> = {
   'rene-redzepi': {
     techniquesUsed: ['lacto-fermentation', 'cuisson-unilaterale-nacree'],
     technicalSheet: {
-      yieldLabel: '4 assiettes',
+      yieldLabel: '4 assiettes — reconstruction de travail non sourcée',
       serviceTemp: '10 °C – 14 °C (frais de cave)',
       equipment: ['Bocal hermétique ou sacs sous vide', 'Mixeur haute vitesse', 'Pince de précision', 'Lit de glace pilée'],
       criticalTemperatures: [
@@ -350,7 +350,7 @@ export const CHEF_TECHNICAL_META: Record<string, ChefTechnicalMeta> = {
   'joan-roca': {
     techniquesUsed: ['cuisson-sous-vide-roner', 'extraction-sauce-absolue'],
     technicalSheet: {
-      yieldLabel: '4 assiettes',
+      yieldLabel: '4 assiettes — reconstruction de travail non sourcée',
       serviceTemp: '62 °C',
       equipment: ['Thermo-plongeur (Roner)', 'Machine à mise sous vide', 'Poêle antiadhésive lourde', 'Couteau trancheur fin'],
       criticalTemperatures: [
@@ -371,7 +371,7 @@ export const CHEF_TECHNICAL_META: Record<string, ChefTechnicalMeta> = {
   'clare-smyth': {
     techniquesUsed: ['beurre-blanc-emulsion', 'cuisson-unilaterale-nacree'],
     technicalSheet: {
-      yieldLabel: '4 portions (8 noix de Saint-Jacques d’Écosse)',
+      yieldLabel: '4 portions (8 noix de Saint-Jacques d’Écosse) — reconstruction de travail non sourcée',
       serviceTemp: '58 °C',
       equipment: ['Coquilles naturelles nettoyées', 'Sautoir fond épais', 'Fouet', 'Thermomètre'],
       criticalTemperatures: [
@@ -392,7 +392,7 @@ export const CHEF_TECHNICAL_META: Record<string, ChefTechnicalMeta> = {
   'yoshihiro-murata': {
     techniquesUsed: ['ichiban-dashi', 'saisie-binchotan'],
     technicalSheet: {
-      yieldLabel: '4 bols kaiseki',
+      yieldLabel: '4 bols kaiseki — reconstruction de travail non sourcée',
       serviceTemp: '12 °C (frais harmonieux)',
       equipment: ['Couteau japonais Yanagiba', 'Gril ou chalumeau / binchotan', 'Casserole émaillée', 'Râpe à wasabi'],
       criticalTemperatures: [
@@ -414,7 +414,7 @@ export const CHEF_TECHNICAL_META: Record<string, ChefTechnicalMeta> = {
   'jiro-ono-ken-jiro-ishikawa-seiji-yamamoto': {
     techniquesUsed: ['ichiban-dashi', 'saisie-binchotan'],
     technicalSheet: {
-      yieldLabel: '4 bols de dégustation',
+      yieldLabel: '4 bols de dégustation — reconstruction de travail non sourcée',
       serviceTemp: '10 °C',
       equipment: ['Couteau Yanagiba', 'Gril brûlant / binchotan', 'Papier étamine', 'Bols laqués'],
       criticalTemperatures: [
@@ -434,7 +434,7 @@ export const CHEF_TECHNICAL_META: Record<string, ChefTechnicalMeta> = {
   'elena-arzak': {
     techniquesUsed: ['cuisson-unilaterale-nacree', 'extraction-sauce-absolue'],
     technicalSheet: {
-      yieldLabel: '4 assiettes',
+      yieldLabel: '4 assiettes — reconstruction de travail non sourcée',
       serviceTemp: '48 °C',
       equipment: ['Plancha haute température', 'Tamiseur poudre fine', 'Chinois étamine'],
       criticalTemperatures: [
@@ -454,7 +454,7 @@ export const CHEF_TECHNICAL_META: Record<string, ChefTechnicalMeta> = {
   'daniel-humm': {
     techniquesUsed: ['lacto-fermentation', 'mandoline-concentrique', 'extraction-sauce-absolue'],
     technicalSheet: {
-      yieldLabel: '4 tartes individuelles',
+      yieldLabel: '4 tartes individuelles — reconstruction de travail non sourcée',
       serviceTemp: '42 °C',
       equipment: ['Centrifugeuse / extracteur', 'Emporte-pièce Ø 8 cm', 'Cercle Ø 9 cm', 'Mixeur haute puissance'],
       criticalTemperatures: [
@@ -474,7 +474,7 @@ export const CHEF_TECHNICAL_META: Record<string, ChefTechnicalMeta> = {
   'dominique-crenn': {
     techniquesUsed: ['cuisson-unilaterale-nacree', 'beurre-blanc-emulsion'],
     technicalSheet: {
-      yieldLabel: '4 bols (8 noix du Pacifique)',
+      yieldLabel: '4 bols (8 noix du Pacifique) — reconstruction de travail non sourcée',
       serviceTemp: '55 °C',
       equipment: ['Poêle acier', 'Sautoir cuivre', 'Bols céramique artisanale'],
       criticalTemperatures: [
@@ -493,7 +493,7 @@ export const CHEF_TECHNICAL_META: Record<string, ChefTechnicalMeta> = {
   'andreas-caminada': {
     techniquesUsed: ['arrosage-beurre-mousseux', 'extraction-sauce-absolue'],
     technicalSheet: {
-      yieldLabel: '4 assiettes (2 pigeonneaux entiers sur coffre)',
+      yieldLabel: '4 assiettes (2 pigeonneaux entiers sur coffre) — reconstruction de travail non sourcée',
       serviceTemp: '58 °C (service rosé saignant)',
       equipment: ['Sautoir épais', 'Grille de repos', 'Sonde à cœur', 'Couteau d’office'],
       criticalTemperatures: [
@@ -514,7 +514,7 @@ export const CHEF_TECHNICAL_META: Record<string, ChefTechnicalMeta> = {
   'jessica-prealpato': {
     techniquesUsed: ['desseralite-naturelle'],
     technicalSheet: {
-      yieldLabel: '4 tartelettes individuelles (Ø 8 cm)',
+      yieldLabel: '4 tartelettes individuelles (Ø 8 cm) — reconstruction de travail non sourcée',
       serviceTemp: '20 °C (ganache souple) / Glace à -12 °C',
       equipment: ['4 cercles à tartelette perforés', 'Thermomètre sonde', 'Poêle sèche pour sarrasin', 'Spatule coudée'],
       criticalTemperatures: [
@@ -535,7 +535,7 @@ export const CHEF_TECHNICAL_META: Record<string, ChefTechnicalMeta> = {
   'virgilio-martinez': {
     techniquesUsed: ['leche-de-tigre-fermente', 'lacto-fermentation'],
     technicalSheet: {
-      yieldLabel: '4 assiettes sur pierre froide',
+      yieldLabel: '4 assiettes sur pierre froide — reconstruction de travail non sourcée',
       serviceTemp: '8 °C (glacé)',
       equipment: ['Mixeur haute vitesse', 'Chinois étamine', 'Lit de glace', 'Pierre d’ardoise refroidie'],
       criticalTemperatures: [

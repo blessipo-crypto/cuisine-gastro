@@ -130,7 +130,7 @@ export const LOT1_MONOGRAPHIES: Chef[] = [
     restaurantAddress: 'Plateau de Beauregard, 74230 Thônes',
     phone: '+33 4 50 23 79 44',
     website: 'https://legrizzlybeauregard.fr/',
-    stars: 2,
+    stars: 0,
     starYear: 1999,
     firstStarYear: 1995,
     starHistory: [

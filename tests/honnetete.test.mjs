@@ -24,15 +24,17 @@ const searchBar = read('../src/components/SearchAndIndexBar.tsx');
 const carroPhoto = read('../src/data/carroPhoto.ts');
 const villaPhotos = read('../src/data/villaMadiePhotos.ts');
 const modal = read('../src/components/ChefMonographModal.tsx');
+const contactMeta = read('../src/data/contactMeta.ts');
+const readme = read('../README.md');
 
 const countIds = (src) => (src.match(/^ {4}id: '/gm) ?? []).length;
 
-test('compteurs dynamiques après lot Liban 1.8.1 : 65 monographies, 61 à compléter, 126 chefs', () => {
+test('compteurs dynamiques après scission Central / Maz : 65 monographies, 62 à compléter, 127 chefs', () => {
   const monographies = countIds(chefs) + countIds(lot1) + countIds(lot2) + countIds(lotFrance) + countIds(lotMonde) + countIds(lotFrance2) + countIds(lotMonde2) + countIds(lotRegions) + countIds(lotMondeDecouverte) + countIds(lotHorsMichelin) + countIds(lotLiban);
   const aCompleter = countIds(world);
   assert.equal(monographies, 65);
-  assert.equal(aCompleter, 61);
-  assert.equal(monographies + aCompleter, 126);
+  assert.equal(aCompleter, 62);
+  assert.equal(monographies + aCompleter, 127);
 });
 
 test('le statut de fiche est explicite et la recette optionnelle', () => {
@@ -86,6 +88,56 @@ test('Passédat et Loubet : parcours datés, statut actuel franc', () => {
   assert.match(lot1, /Cession annoncée en novembre 2026/);
   assert.match(lot1, /Capelongue vendu en 2020/);
   assert.match(lot1, /Le Grizzly/);
+});
+
+const blockById = (src, id) => {
+  const marker = `    id: '${id}',`;
+  const start = src.indexOf(marker);
+  assert.notEqual(start, -1, `fiche introuvable : ${id}`);
+  const rest = src.slice(start + marker.length);
+  const nextRel = rest.search(/\r?\n {4}id: '|\r?\n\];/);
+  return nextRel === -1 ? src.slice(start) : src.slice(start, start + marker.length + nextRel);
+};
+
+test('Édouard Loubet : stars: 0, statut historique conservé et total d’étoiles aligné (audit point 2)', () => {
+  const loubet = blockById(lot1, 'edouard-loubet-capelongue-grizzly');
+  assert.match(loubet, /^ {4}stars: 0,/m);
+  assert.match(loubet, /^ {4}firstStarYear: 1995,/m);
+  assert.match(loubet, /^ {4}starYear: 1999,/m);
+  assert.match(loubet, /Années 2000 — 2020/);
+  assert.match(
+    loubet,
+    /Capelongue vendu en 2020 ; aujourd’hui Le Grizzly, plateau de Beauregard\. Les deux étoiles sont historiques \(1995-2020\), pas actuelles\./,
+  );
+  assert.match(contactMeta, /'edouard-loubet-capelongue-grizzly': \{ contactStatus: 'sans-etablissement', michelinUrls: \[\]/);
+  assert.match(app, /if \(selectedStars !== 'all' && chef\.stars !== selectedStars\) return false;/);
+
+  const sources = [
+    chefs, lot1, lot2, lotFrance, lotMonde, lotFrance2, lotMonde2,
+    lotRegions, lotMondeDecouverte, lotHorsMichelin, lotLiban, world,
+  ];
+  const seen = new Set();
+  let totalStars = 0;
+  const twoStarIds = [];
+  for (const src of sources) {
+    for (const block of src.split(/(?=^ {4}id: ')/gm).slice(1)) {
+      const id = block.match(/^ {4}id: '([^']+)'/)?.[1];
+      if (!id || seen.has(id)) continue;
+      seen.add(id);
+      const starsMatch = block.match(/^ {4}stars: (\d),/m);
+      assert.ok(starsMatch, `stars manquant pour ${id}`);
+      const stars = Number(starsMatch[1]);
+      totalStars += stars;
+      if (stars === 2) twoStarIds.push(id);
+    }
+  }
+  assert.equal(seen.size, 127);
+  assert.ok(!twoStarIds.includes('edouard-loubet-capelongue-grizzly'));
+  const announced = readme.match(/\*\*(\d+) étoiles actuelles\*\*/);
+  assert.ok(announced, 'total d’étoiles actuelles manquant dans README.md');
+  assert.equal(totalStars, Number(announced[1]));
+  assert.equal(totalStars, 257);
+  assert.ok(!readme.includes('259'), 'README.md ne doit plus annoncer 259 étoiles');
 });
 
 test('Bellin gardé, fermé en 2026, monographie de parcours datée (1.6.0)', () => {

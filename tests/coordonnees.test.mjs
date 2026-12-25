@@ -16,13 +16,13 @@ const types = read('../src/types/chef.ts');
 
 const entries = [...meta.matchAll(/^ {2}'([^']+)': \{ contactStatus: '([^']+)', michelinUrls: \[([^\]]*)\](.*)\},$/gm)];
 
-test('coordonnées : modèle explicite, 126 fiches couvertes (1.8.1)', () => {
+test('coordonnées : modèle explicite, 127 fiches couvertes (scission Central / Maz)', () => {
   assert.match(types, /contactStatus\?: ContactStatus/);
   assert.match(types, /michelinUrls\?: string\[\]/);
   assert.match(types, /contactVerifiedAt\?: string/);
   assert.match(types, /contactAbsence\?:/);
-  assert.equal(entries.length, 126);
-  assert.equal(new Set(entries.map((e) => e[1])).size, 126);
+  assert.equal(entries.length, 127);
+  assert.equal(new Set(entries.map((e) => e[1])).size, 127);
 });
 
 test('URL Michelin ou absence datée, jamais un blanc', () => {
@@ -30,7 +30,7 @@ test('URL Michelin ou absence datée, jamais un blanc', () => {
   const without = entries.filter((e) => !e[3].includes('guide.michelin.com'));
   assert.equal(withUrls.length, 102);
   assert.equal((meta.match(/https:\/\/guide\.michelin\.com\//g) ?? []).length, 104);
-  assert.equal(without.length, 24);
+  assert.equal(without.length, 25);
   for (const e of without) {
     assert.match(e[4], /michelin: '(Pas de fiche Michelin actuelle|Pas de fiche Michelin —|Lien Michelin non récupéré)/, e[1]);
     assert.match(e[4], /22\/12\/2026/, e[1]);
@@ -47,7 +47,7 @@ test('statuts de contact : fermées, historique, sans établissement nommés', (
   ].sort());
   assert.deepEqual(byStatus('historique').sort(), ['marc-veyrat-megeve', 'nicolas-le-tirrand-ville-blanche-rospez'].sort());
   assert.deepEqual(byStatus('sans-etablissement'), ['edouard-loubet-capelongue-grizzly']);
-  assert.equal(byStatus('actif').length, 119); // 126 fiches - 4 fermées - 2 historique - 1 sans établissement
+  assert.equal(byStatus('actif').length, 120); // 127 fiches - 4 fermées - 2 historique - 1 sans établissement
 });
 
 test('aucune fermée/historique avec tel: cliquable, rangée partagée partout', () => {
@@ -116,9 +116,43 @@ test('contacts cœur 1.5.4 : 26 monographies d’origine vérifiées, correction
     assert.ok(chefs.includes(frag), frag);
   }
   const martinez = chefs.slice(chefs.indexOf("id: 'virgilio-martinez'"));
-  assert.match(martinez.slice(0, 400), /stars: 2,/);
+  assert.match(martinez.slice(0, 400), /stars: 0,/);
   const bacquie = chefs.slice(chefs.indexOf("id: 'christophe-bacquie'"));
   assert.match(bacquie.slice(0, 400), /stars: 2,/);
+});
+
+const chefBlockById = (id) => {
+  const marker = `    id: '${id}',`;
+  const start = chefs.indexOf(marker);
+  assert.notEqual(start, -1, `fiche introuvable : ${id}`);
+  const rest = chefs.slice(start + marker.length);
+  const nextRel = rest.search(/\r?\n {4}id: '|\r?\n\];/);
+  return nextRel === -1 ? chefs.slice(start) : chefs.slice(start, start + marker.length + nextRel);
+};
+
+test('co-directions rattachées à la bonne fiche par identifiant (audit point 1)', () => {
+  const caminada = chefBlockById('andreas-caminada');
+  const renaut = chefBlockById('emmanuel-renaut');
+  const arzak = chefBlockById('elena-arzak');
+  const smyth = chefBlockById('clare-smyth');
+
+  assert.ok(caminada.includes("role: 'Chef 3 Étoiles Michelin — co-direction avec Marcel Skibba',"));
+  assert.ok(!renaut.includes('Marcel Skibba'), 'Marcel Skibba ne doit pas figurer dans la fiche emmanuel-renaut');
+  assert.ok(renaut.includes("role: 'Chef 3 Étoiles Michelin',"));
+
+  assert.ok(arzak.includes("role: 'Co-cheffe 3 Étoiles Michelin avec Juan Mari Arzak',"));
+  assert.ok(!smyth.includes('Juan Mari Arzak'), 'Juan Mari Arzak ne doit pas figurer dans la fiche clare-smyth');
+  assert.ok(smyth.includes("role: 'Cheffe 3 Étoiles Michelin',"));
+
+  const allIds = [...chefs.matchAll(/^ {4}id: '([^']+)',/gm)].map((m) => m[1]);
+  assert.deepEqual(
+    allIds.filter((id) => chefBlockById(id).includes('Marcel Skibba')),
+    ['andreas-caminada'],
+  );
+  assert.deepEqual(
+    allIds.filter((id) => chefBlockById(id).includes('Juan Mari Arzak')),
+    ['elena-arzak'],
+  );
 });
 
 test('hors Michelin 1.8.0 : michelinUrls vides, absence datée, téléphone Wolfgat absent dit', () => {
