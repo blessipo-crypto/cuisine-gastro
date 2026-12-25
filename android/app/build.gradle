@@ -9,8 +9,8 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         // Alignés à la main sur package.json (source unique, voir src/version.ts),
         // gardés par tests/version.test.mjs. versionCode : +1 à chaque version.
-        versionCode 32
-        versionName "1.10.3"
+        versionCode 33
+        versionName "1.10.4"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

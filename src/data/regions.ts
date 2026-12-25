@@ -42,11 +42,12 @@ export const FRANCE_REGION_DEFINITIONS: RegionDefinition[] = [
   {
     name: 'Provence-Alpes-Côte d’Azur & Monaco',
     zone: 'France',
-    subtitle: 'Bouches-du-Rhône, Var, Alpes-Maritimes & Principauté de Monaco',
+    subtitle: 'Bouches-du-Rhône, Var, Vaucluse, Alpes-Maritimes & Principauté de Monaco',
     departments: [
       { code: '06', name: 'Alpes-Maritimes' },
       { code: '13', name: 'Bouches-du-Rhône' },
       { code: '83', name: 'Var' },
+      { code: '84', name: 'Vaucluse' },
       { code: 'MC', name: 'Principauté de Monaco' },
     ],
   },
@@ -116,8 +117,11 @@ export const FRANCE_REGION_DEFINITIONS: RegionDefinition[] = [
   {
     name: 'Hauts-de-France',
     zone: 'France',
-    subtitle: 'Flandres & Nord',
-    departments: [{ code: '59', name: 'Nord' }],
+    subtitle: 'Flandres, Nord & Pas-de-Calais',
+    departments: [
+      { code: '59', name: 'Nord' },
+      { code: '62', name: 'Pas-de-Calais' },
+    ],
   },
   {
     name: 'Corse',
@@ -166,6 +170,7 @@ const FRENCH_DEPT_TO_REGION: Record<string, string> = {
   '06': 'Provence-Alpes-Côte d’Azur & Monaco',
   '13': 'Provence-Alpes-Côte d’Azur & Monaco',
   '83': 'Provence-Alpes-Côte d’Azur & Monaco',
+  '84': 'Provence-Alpes-Côte d’Azur & Monaco',
   MC: 'Provence-Alpes-Côte d’Azur & Monaco',
   '44': 'Pays de la Loire',
   '85': 'Pays de la Loire',
@@ -184,6 +189,7 @@ const FRENCH_DEPT_TO_REGION: Record<string, string> = {
   '76': 'Normandie',
   '41': 'Centre-Val de Loire',
   '59': 'Hauts-de-France',
+  '62': 'Hauts-de-France',
   '2A': 'Corse',
   '2B': 'Corse',
 };
@@ -194,6 +200,8 @@ export function resolveChefRegion(chef: Pick<Chef, 'departmentCode' | 'country' 
     return FRENCH_DEPT_TO_REGION[chef.departmentCode] ?? 'Autres Régions de France';
   }
   switch (chef.country) {
+    case 'Monaco':
+      return 'Provence-Alpes-Côte d’Azur & Monaco';
     case 'Espagne':
       return 'Espagne & Péninsule Ibérique';
     case 'Italie':
@@ -215,6 +223,7 @@ export function resolveChefRegion(chef: Pick<Chef, 'departmentCode' | 'country' 
     case 'Japon':
     case 'Corée du Sud':
     case 'Hong Kong':
+    case 'Chine (RAS Hong Kong)':
       return 'Asie de l’Est';
     case 'Singapour':
     case 'Thaïlande':
